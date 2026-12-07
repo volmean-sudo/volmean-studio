@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Volmean Studio — VFX Passes &amp; 3D Relighting for Windows</title>
-  <meta name="description" content="Extract 15 studio-grade VFX passes, relight frames interactively in 3D, and export directly to Blender, Nuke, After Effects, and Fusion. Built for rotoscoped anime and live-action footage on Windows with NVIDIA CUDA." />
-  <meta property="og:title" content="Volmean Studio — VFX Passes &amp; 3D Relighting for Windows" />
-  <meta property="og:description" content="Extract 15 VFX passes, relight in interactive 3D with custom HDRIs, and export EXR, ProRes 4444, GLB meshes, and compositor scripts locally on NVIDIA GPUs." />
+  <title>Volmean Studio — AI VFX Passes &amp; 3D Relighting for Windows</title>
+  <meta name="description" content="AI-assisted VFX pass extraction and 3D relighting for Windows with NVIDIA CUDA GPUs (4-8 GB Low VRAM to 16 GB+ High VRAM). Export 15 editable AOVs to Blender, Nuke, After Effects, and Fusion." />
+  <meta property="og:title" content="Volmean Studio — AI VFX Passes &amp; 3D Relighting for Windows" />
+  <meta property="og:description" content="Extract 15 editable VFX passes, test 3D lighting locally with custom HDRIs, and export EXR, ProRes 4444, GLB meshes, and compositor scripts on NVIDIA GPUs." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#070b16" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,7 +37,8 @@
 
       <nav id="siteNav" class="site-nav" aria-label="Primary">
         <a href="#passes">Passes</a>
-        <a href="#pipeline">Pipeline</a>
+        <a href="#companions">Plugins</a>
+        <a href="#limitations">Limits</a>
         <a href="#download">Download</a>
         <a href="#specs">Specs</a>
         <a href="#faq">FAQ</a>
@@ -63,9 +64,9 @@
       <div class="container">
         <div class="hero-top">
           <p class="eyebrow">WINDOWS 10 / 11 · NVIDIA CUDA · COMMERCIAL <span id="heroVersionTag" class="num">v3.10.24</span></p>
-          <h1>Studio-grade VFX passes and 3D relighting from a single frame.</h1>
+          <h1>VFX passes and 3D relighting from a single frame.</h1>
           <p class="hero-lead">
-            Built for rotoscoped anime characters and live-action camera plates. Extract 15 production AOVs on your own NVIDIA GPU, relight shots in real-time 3D, and export ready-to-comp scenes for Blender, Nuke, After Effects, and Fusion.
+            Built as a compositing accelerator for rotoscoped anime characters and live-action footage. Estimate 15 editable AOVs locally on your NVIDIA GPU, test 3D lighting with custom HDRIs, and export directly to Blender, Nuke, After Effects, and Fusion.
           </p>
           <div class="hero-ctas">
             <a id="heroBuyBtn" href="#download" class="btn btn-primary btn-lg">Buy Commercial License &mdash; <span id="heroPriceSpan" class="num">$49</span></a>
@@ -74,17 +75,17 @@
           <p class="hero-meta">
             <span>One-time purchase</span>
             <span class="meta-sep" aria-hidden="true"></span>
+            <span>4&ndash;8 GB Low VRAM &amp; High-VRAM modes</span>
+            <span class="meta-sep" aria-hidden="true"></span>
             <span>Up to 2 Windows PCs</span>
             <span class="meta-sep" aria-hidden="true"></span>
-            <span>14-day offline grace</span>
-            <span class="meta-sep" aria-hidden="true"></span>
-            <span>Runs 100% locally</span>
+            <span>Runs offline locally</span>
           </p>
         </div>
 
         <div id="passInspector" class="inspector" aria-label="Interactive VFX pass comparison">
           <div class="inspector-bar">
-            <span class="inspector-caption">INTERACTIVE AOV WIPE &middot; DRAG ACROSS FRAME OR SELECT PASS</span>
+            <span class="inspector-caption">PASS WIPE INSPECTOR &middot; DRAG TO COMPARE</span>
             <div class="inspector-tabs" role="tablist" aria-label="Extracted pass layers">
               <button id="tabNormal" class="pass-tab" type="button" role="tab" aria-selected="true" data-pass="normal">OpenGL Normal</button>
               <button id="tabDepth" class="pass-tab" type="button" role="tab" aria-selected="false" data-pass="depth">Linear Z-Depth</button>
@@ -92,10 +93,15 @@
             </div>
           </div>
 
+          <div id="previewNoticeBar" class="preview-notice">
+            <span id="previewBadgeTag" class="preview-notice-tag">ILLUSTRATIVE PREVIEW · REAL APP CAPTURES PENDING</span>
+            <span id="previewDisclaimerText">Illustrative preview artwork &mdash; real unretouched Volmean Studio test renders will replace these frames before launch.</span>
+          </div>
+
           <div id="wipeStage" class="wipe-stage">
-            <img id="wipeBaseImg" class="wipe-img" src="./assets/hero-beauty.jpg" alt="Volmean Studio 3D relit anime character beauty pass" />
-            <img id="wipePassImg" class="wipe-img wipe-overlay" src="./assets/pass-normal.jpg" alt="Extracted OpenGL tangent-space 3D surface normal pass" />
-            <span class="wipe-tag wipe-tag-left">3D Relit Beauty</span>
+            <img id="wipeBaseImg" class="wipe-img" src="./assets/hero-beauty.jpg" alt="Volmean Studio illustrative anime character 3D relit preview frame" />
+            <img id="wipePassImg" class="wipe-img wipe-overlay" src="./assets/pass-normal.jpg" alt="Illustrative OpenGL tangent-space surface normal pass preview" />
+            <span id="wipeLeftLabel" class="wipe-tag wipe-tag-left">3D Relit Beauty</span>
             <span id="wipeRightLabel" class="wipe-tag wipe-tag-right">OpenGL Normal</span>
             <div id="wipeHandle" class="wipe-handle" aria-hidden="true">
               <div class="wipe-knob">
@@ -109,7 +115,7 @@
           </div>
 
           <div class="inspector-foot">
-            <div id="inspectorReadout"><strong>OpenGL Normal (+Y up)</strong> &mdash; Grain-free MoGe-2 / Lotus-D surface normals with crease detail and zero patch-grid seams.</div>
+            <div id="inspectorReadout"><strong>OpenGL Normal (+Y up)</strong> &mdash; AI-estimated MoGe-2 / Lotus-D surface normals for 3D relighting; fine folds and complex hair may still need comp cleanup.</div>
             <div class="mono num" id="wipePercent">54% / 46%</div>
           </div>
         </div>
@@ -121,7 +127,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">15 Production AOVs</p>
+            <p class="section-kicker">15 Compositing AOVs</p>
             <h2>Tuned for both cel-shaded anime and live-action footage.</h2>
             <p class="section-sub">Switch pipeline profiles between rotoscoped 2D animation and real camera plates so lighting separation, line preservation, and depth behave predictably.</p>
           </div>
@@ -134,75 +140,75 @@
         <div id="modeSummaryPanel" class="mode-summary">
           <div>
             <h3 id="modeSummaryTitle" class="mode-summary-title">Anime / 2D Profile &mdash; Built for Rotoscoped Characters</h3>
-            <p id="modeSummaryDesc" class="mode-summary-desc">Extracts shadow-lifted shading from AI appearance estimation while keeping your character's original Lab chroma, dark paint, and ink strokes intact.</p>
+            <p id="modeSummaryDesc" class="mode-summary-desc">Estimates shadow-lifted base brightness from AI appearance models while keeping your character's original Lab chroma, dark paint, and ink strokes intact.</p>
           </div>
           <ul id="modeHighlights" class="mode-highlights">
-            <li>Anime2Sketch ink detection merged with classic edge pass</li>
-            <li>2s &amp; 3s held-frame motion stabilization + fast-pan cut protection</li>
-            <li>MoGe-2 / Lotus-D normals without blocky lattice artifacts</li>
+            <li>Anime2Sketch ink detection combined with classic line extraction</li>
+            <li>2s &amp; 3s held-frame motion handling with fast-pan cut protection</li>
+            <li>MoGe-2 / Lotus-D normals smoothed to reduce patch-grid artifacts</li>
           </ul>
         </div>
 
         <div class="aov-directory">
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Base Color (Albedo)</h3><span class="aov-tag">16-bit / EXR</span></div>
-            <p class="aov-desc">Delighted flat colour preserving original hue, dark ink lines in anime, and 80% AI-guided delighting on real plates.</p>
+            <p class="aov-desc">Delighted flat colour keeping original hue and dark ink lines in anime, or 80% AI-guided delighting on real plates.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Diffuse Shading</h3><span class="aov-tag">HDR Lightmap</span></div>
-            <p class="aov-desc">Isolated light-vs-shadow map stored in HDR EXR (albedo &times; shading reconstructs the frame cleanly).</p>
+            <p class="aov-desc">Estimated light-vs-shadow map stored in HDR EXR so albedo &times; shading approximates the source frame in comp.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Normal Map</h3><span class="aov-tag">OpenGL / DX</span></div>
-            <p class="aov-desc">Tangent-space 3D surface normals via MoGe-2, Lotus-D, or StableNormal with one-click Blender (+Y) or DirectX (&minus;Y).</p>
+            <p class="aov-desc">Tangent-space 3D surface normals via MoGe-2, Lotus-D, or StableNormal with Blender (+Y) or DirectX (&minus;Y) orientation.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Z-Depth</h3><span class="aov-tag">16-bit / EXR</span></div>
-            <p class="aov-desc">Linear metric or disparity depth with affine temporal lock to prevent focus breathing across video shots.</p>
+            <p class="aov-desc">Estimated metric or disparity depth with affine temporal lock to reduce focus breathing across video shots.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Ambient Occlusion</h3><span class="aov-tag">Silhouette Clean</span></div>
-            <p class="aov-desc">Contact shadows inside folds and crevices without muddy dark halos bleeding onto the background behind subjects.</p>
+            <p class="aov-desc">Crevice contact shadows designed to avoid heavy dark halos bleeding onto backgrounds behind rotoscoped subjects.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Specular</h3><span class="aov-tag">Highlights</span></div>
-            <p class="aov-desc">Focused specular kicks—eye catchlights, metallic glints, rim lights, and bright reflections separated from broad bounce.</p>
+            <p class="aov-desc">Separates focused specular highlights—eye catchlights, glints, and rim lights—from broader diffuse bounce.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Roughness</h3><span class="aov-tag">PBR Map</span></div>
-            <p class="aov-desc">Micro-surface sheen map calibrated for Blender Principled BSDF and physically based relighting shaders.</p>
+            <p class="aov-desc">AI-estimated micro-surface sheen map formatted for Blender Principled BSDF and physically based relighting setups.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Metallic</h3><span class="aov-tag">PBR Map</span></div>
-            <p class="aov-desc">Isolates conductive armour, blades, and fixtures while filtering false metal detections on dark hair or matte walls.</p>
+            <p class="aov-desc">Masks reflective armour and blades while filtering common false positives on dark hair or saturated paint.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Line Art</h3><span class="aov-tag">Anime2Sketch</span></div>
-            <p class="aov-desc">Combines Anime2Sketch ink strokes with controllable sensitivity and invert toggles for clean comp line overlays.</p>
+            <p class="aov-desc">Combines Anime2Sketch ink strokes with adjustable sensitivity and invert controls for comp line overlays.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Motion Vectors</h3><span class="aov-tag">RAFT Flow</span></div>
-            <p class="aov-desc">High-refinement optical flow R/G displacement for Nuke VectorBlur, motion trails, and optical retime workflows.</p>
+            <p class="aov-desc">Optical flow R/G displacement channels for Nuke VectorBlur, motion trails, and optical retime workflows.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">World Position</h3><span class="aov-tag">32F Metric</span></div>
-            <p class="aov-desc">Raw camera-space XYZ point pass computed directly from ungraded depth for 3D volumetric masks and fog.</p>
+            <p class="aov-desc">Camera-space XYZ point pass computed from raw ungraded depth for 3D volumetric masks and atmospheric depth cues.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Curvature</h3><span class="aov-tag">Crease Map</span></div>
-            <p class="aov-desc">Convex ridge and concave cavity mask derived from smoothed AI normals for rim wear and cel-edge styling.</p>
+            <p class="aov-desc">Convex ridge and concave cavity pass derived from smoothed AI normals for edge wear and cel rim masking.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Edge Matte</h3><span class="aov-tag">Foreground</span></div>
-            <p class="aov-desc">Crisp rim contour matte locked to foreground boundaries for selective glow, light-wrap, and fringe cleanup.</p>
+            <p class="aov-desc">Rim contour matte around foreground boundaries for selective light-wrap, glow, and edge cleanup.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Clean Plate</h3><span class="aov-tag">LaMa 2.5D</span></div>
-            <p class="aov-desc">LaMa-inpainted background fill behind rotoscoped or masked foreground subjects for zero-stretch 2.5D camera moves.</p>
+            <p class="aov-desc">LaMa-inpainted background fill behind rotoscoped or masked foreground subjects to help reduce edge stretch in 2.5D.</p>
           </article>
           <article class="aov-item">
             <div class="aov-top"><h3 class="aov-name">Glow / Emissive</h3><span class="aov-tag">Optional</span></div>
-            <p class="aov-desc">Chroma-smoothed emissive light source isolation without 8&times;8 video block stairs. Off by default; enable anytime.</p>
+            <p class="aov-desc">Chroma-smoothed emissive isolation to reduce 8&times;8 video compression stair-steps. Off by default; enable anytime.</p>
           </article>
         </div>
       </div>
@@ -214,8 +220,8 @@
         <div class="section-head">
           <div>
             <p class="section-kicker">Cleared Open Weights &amp; DCC Bridges</p>
-            <h2>Commercial-safe AI models and instant compositor exports.</h2>
-            <p class="section-sub">The Commercial Edition removes every non-commercial research weight and ships exclusively with permissively licensed models alongside direct multi-DCC project generators.</p>
+            <h2>Commercial-safe AI models and compositor project exports.</h2>
+            <p class="section-sub">The Commercial Edition leaves out research weights with non-commercial licenses and generates ready-to-wire comp setups alongside every render pass.</p>
           </div>
         </div>
 
@@ -225,11 +231,11 @@
             <p class="panel-lead">Downloaded on demand with resumable HTTP Range transfers directly into your local cache—no cloud uploads.</p>
             <ul class="model-list">
               <li class="model-row">
-                <div><span class="model-name">Microsoft MoGe-2 Large</span><span class="model-role">Default 3D depth &amp; grain-free normals</span></div>
+                <div><span class="model-name">Microsoft MoGe-2 Large</span><span class="model-role">Default 3D depth &amp; normals</span></div>
                 <span class="license-pill">MIT</span>
               </li>
               <li class="model-row">
-                <div><span class="model-name">Lotus-D v2.0 &amp; Normal v1.1</span><span class="model-role">Deterministic temporal video depth &amp; normals</span></div>
+                <div><span class="model-name">Lotus-D v2.0 &amp; Normal v1.1</span><span class="model-role">Temporally steady video depth &amp; normals (lightweight option for 4&ndash;6 GB GPUs)</span></div>
                 <span class="license-pill">Apache 2.0</span>
               </li>
               <li class="model-row">
@@ -237,7 +243,7 @@
                 <span class="license-pill">Apache 2.0</span>
               </li>
               <li class="model-row">
-                <div><span class="model-name">StableNormal (1024px 2-Stage)</span><span class="model-role">Optional high-frequency surface normals</span></div>
+                <div><span class="model-name">StableNormal (1024px 2-Stage)</span><span class="model-role">Optional heavy normal model (7.2 GB; best suited to 8 GB+ GPUs)</span></div>
                 <span class="license-pill">Apache 2.0</span>
               </li>
               <li class="model-row">
@@ -249,7 +255,7 @@
                 <span class="license-pill">MIT / Apache 2.0</span>
               </li>
               <li class="model-row">
-                <div><span class="model-name">BiRefNet HR-Matting &amp; SAM ViT-Huge</span><span class="model-role">Auto hair-strand alpha &amp; click-to-mask isolation</span></div>
+                <div><span class="model-name">BiRefNet HR-Matting &amp; SAM ViT-Huge</span><span class="model-role">Auto subject cutout &amp; interactive click-to-mask</span></div>
                 <span class="license-pill">MIT / Apache 2.0</span>
               </li>
             </ul>
@@ -257,12 +263,12 @@
 
           <div class="panel">
             <h3>3D Relighting &amp; Export Pipeline</h3>
-            <p class="panel-lead">Iterate with key, rim, fill, spot lights, and custom EXR/HDR environments in the desktop viewport before rendering.</p>
+            <p class="panel-lead">Preview key, rim, fill, spot lights, and custom EXR/HDR environments in the desktop viewport before rendering.</p>
 
             <div class="export-groups">
               <div class="export-block">
                 <h4>Deliverable Formats</h4>
-                <p>Export a single hero frame or full timeline ranges with automatic unfinished-job resume protection.</p>
+                <p>Export a single hero frame or timeline range with automatic unfinished-export resume support.</p>
                 <div class="token-row">
                   <span class="token">16-bit Multi-Layer EXR</span>
                   <span class="token">Apple ProRes 4444</span>
@@ -274,7 +280,7 @@
 
               <div class="export-block">
                 <h4>Auto-Generated DCC Setup Scripts</h4>
-                <p>Writes ready-to-run compositor and 3D scene scripts linking every extracted pass into your node graph or shader.</p>
+                <p>Writes ready-to-edit scripts that link extracted passes into your node graph or shader network.</p>
                 <div class="token-row">
                   <span class="token">Blender</span>
                   <span class="token">Foundry Nuke</span>
@@ -284,10 +290,87 @@
               </div>
 
               <div class="export-block">
-                <h4>Native Windows Desktop Experience</h4>
-                <p>Self-contained Windows app window with persistent rig state, native file pickers, Low-VRAM 6&ndash;8 GB mode, and tokenless encrypted updates.</p>
+                <h4>Native Windows Desktop App</h4>
+                <p>Desktop window with persistent lighting rig state, native pickers, Low-VRAM (4&ndash;8 GB) / High-VRAM quality modes, and tokenless encrypted updates.</p>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Included DCC Companions: Blender Add-on & After Effects Panel -->
+    <section id="companions" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Included DCC Companions</p>
+            <h2>Dedicated Blender Add-on and After Effects Panel built in.</h2>
+            <p class="section-sub">Both companion tools are packaged inside the Windows installer alongside per-export setup scripts for Nuke and DaVinci Fusion.</p>
+          </div>
+        </div>
+
+        <div class="companions-grid">
+          <article class="panel">
+            <div class="companion-head">
+              <h3>Blender Add-on &mdash; Volmean Studio Importer</h3>
+              <span class="companion-ver num">Blender 3.6 &ndash; 4.x+</span>
+            </div>
+            <p class="panel-lead">Sidebar importer under <code>View3D &gt; Sidebar (N) &gt; Volmean Studio</code> that turns exported passes into a relightable 2.5D plane.</p>
+            <code class="companion-path">blender_addon\volmean_studio_addon.py</code>
+            <ul class="companion-list">
+              <li><span>One-click <strong>Open Export Folder&hellip;</strong> detection across ProRes 4444, 16-bit PNG sequences, and EXR over 11 PBR/2.5D pass slots.</span></li>
+              <li><span>Live viewport sliders for <strong>3D Depth Displace</strong>, <strong>Edge Smooth</strong>, <strong>Normal Relief</strong>, <strong>Roughness</strong>, <strong>Glow / Emissive</strong>, <strong>Line Art</strong>, <strong>AO Shadows</strong>, <strong>Edge Trim</strong>, and <strong>Side-Wall Cull</strong>.</span></li>
+              <li><span>One-click <strong>EEVEE / Cycles GPU</strong> switching, <strong>Frame Camera</strong> lens matching, and <strong>3-Point Studio Lights</strong> (Key, Rim, Fill).</span></li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <div class="companion-head">
+              <h3>After Effects Panel &mdash; Volmean Studio AE Panel</h3>
+              <span class="companion-ver num">AE CC 2019 &ndash; 2025+</span>
+            </div>
+            <p class="panel-lead">Dockable ScriptUI panel under <code>Window &gt; Volmean_Studio_AE_Panel.jsx</code> (plus per-export <code>load_in_after_effects.jsx</code>).</p>
+            <code class="companion-path">after_effects_plugin\Volmean_Studio_AE_Panel.jsx</code>
+            <ul class="companion-list">
+              <li><span>Scans any export folder (ProRes 4444, 16-bit PNG sequences, Multi-Layer EXR) and builds a <strong>16 bpc or 32 bpc HDR</strong> <code>_VFX_Relight</code> comp in one click.</span></li>
+              <li><span>Wires hidden <code>DATA</code> driver layers (Surface Normals for Normality/Relight, Z-Depth, Motion Vectors for RSMB, Position, Curvature, PBR maps) and applies <code>+2.0 stop</code> linear Shading gain for Real Footage.</span></li>
+              <li><span>Built-in quick actions: 1-click <strong>Add Depth DOF</strong> (Camera Lens Blur linked to Z-Depth) and <strong>Toggle DATA Shy</strong> layer cleanup.</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="companions-note"><strong>Bundled inside Setup.exe:</strong> Both the Blender Add-on and After Effects Panel ship directly inside the Windows installation folder—no separate download or extra add-on purchase required. Automated setup scripts for <strong>Foundry Nuke</strong> and <strong>DaVinci Fusion</strong> are also written into each export folder.</p>
+      </div>
+    </section>
+
+    <!-- AI Limitations & Honest Expectations -->
+    <section id="limitations" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Honest Expectations</p>
+            <h2>Known AI limits and practical compositing notes.</h2>
+            <p class="section-sub">Volmean Studio is designed as a fast local pre-comp accelerator, not a magical replacement for hand-built 3D CG geometry. Knowing where AI inference struggles helps set the right expectations.</p>
+          </div>
+        </div>
+
+        <div class="limits-grid">
+          <div class="limits-item">
+            <h3>AI estimation is not pixel-perfect CG</h3>
+            <p>Monocular depth, normals, and PBR passes are inferred from single 2D images—there is no multi-camera 3D scan behind them. Results can soften silhouettes or misread perspective on ambiguous shots and are not guaranteed error-free.</p>
+          </div>
+          <div class="limits-item">
+            <h3>Complex shots still need comp touch-up</h3>
+            <p>Heavy motion blur, glass reflections, semi-transparent smoke/FX, dense overlapping hair, extreme dark noise, or occluded limbs can produce artifacts or subtle video flicker that require standard garbage mattes or grading in Nuke, After Effects, or Blender.</p>
+          </div>
+          <div class="limits-item">
+            <h3>Source footage clarity matters</h3>
+            <p>Clean rotoscoped character plates (with alpha) and sharp live-action frames produce noticeably cleaner depth and normals than heavily compressed 8-bit web video, smeared frames, or noisy low-light clips.</p>
+          </div>
+          <div class="limits-item">
+            <h3>Built to give artists manual override</h3>
+            <p>Rather than locking you into one final bake, every AOV exports as its own editable 16-bit PNG / EXR / ProRes layer alongside black/white/gamma depth controls, normal strength, temporal depth lock, and <code>Keep original colours</code> sliders.</p>
           </div>
         </div>
       </div>
@@ -315,6 +398,7 @@
             <ul class="check-list">
               <li id="licenseSeats">Up to 2 Windows PCs (non-concurrent)</li>
               <li id="licenseGrace">14-day offline grace period between 7-day checks</li>
+              <li>Includes bundled Blender Add-on, After Effects Panel &amp; Nuke/Fusion scripts</li>
               <li>Full commercial ownership of exported passes, meshes, and relit renders</li>
               <li>Windows DPAPI machine-bound encrypted license storage</li>
               <li id="licenseUpdates">Free 3.x updates via built-in tokenless updater</li>
@@ -333,9 +417,9 @@
             </div>
             <p id="installerNote" class="price-note">Resumable setup with NVIDIA GPU &amp; disk pre-check.</p>
             <ul class="check-list">
-              <li>Verifies Windows 10/11 (64-bit), NVIDIA CUDA driver, VRAM, and 25 GB free space before downloading packages</li>
+              <li>Verifies Windows 10/11 (64-bit), NVIDIA CUDA driver, VRAM tier (4 GB+), and 25 GB free disk space before downloading</li>
               <li>Resumes interrupted Python runtime, dependency, and model weight downloads via checkpoints and HTTP Range (.part)</li>
-              <li>Clean uninstaller preserves or purges your model cache on choice</li>
+              <li>Clean uninstaller lets you keep or purge your downloaded model cache</li>
             </ul>
             <div class="panel-cta-row">
               <a id="downloadInstallerBtn" href="#download" class="btn btn-secondary btn-lg">Download Setup.exe</a>
@@ -367,14 +451,14 @@
       </div>
     </section>
 
-    <!-- System Requirements -->
+    <!-- System Requirements & VRAM Tiers -->
     <section id="specs" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Workstation Requirements</p>
-            <h2>Engineered specifically for NVIDIA CUDA GPUs.</h2>
-            <p class="section-sub">All AI depth, normal, PBR material, and optical flow passes execute locally on CUDA. CPU-only systems are blocked during setup to prevent unusable multi-gigabyte downloads.</p>
+            <p class="section-kicker">Workstation Requirements &amp; VRAM Modes</p>
+            <h2>Scales from 4&ndash;8 GB Low VRAM to High-VRAM GPUs.</h2>
+            <p class="section-sub">All AI depth, normal, PBR material, and optical flow models run locally on NVIDIA CUDA. CPU-only systems are blocked upfront during installation.</p>
           </div>
         </div>
 
@@ -386,19 +470,47 @@
           </div>
           <div class="spec-cell">
             <div class="spec-label">Graphics (Required)</div>
-            <div class="spec-value">NVIDIA CUDA GPU</div>
-            <p class="spec-detail">8 GB+ VRAM recommended. 6&ndash;8 GB supported cleanly with Low VRAM mode (4 GB minimum).</p>
+            <div class="spec-value">NVIDIA CUDA GPU (4 GB+)</div>
+            <p class="spec-detail">4&ndash;6 GB works with a warning; 6&ndash;8 GB runs Low VRAM mode; 10&ndash;16 GB+ unlocks High VRAM quality.</p>
           </div>
           <div class="spec-cell">
             <div class="spec-label">Disk Storage</div>
             <div class="spec-value">25 GB+ Free Space</div>
-            <p class="spec-detail">For the CUDA runtime plus on-demand open-weight model cache.</p>
+            <p class="spec-detail">For the Python CUDA runtime (~6 GB) plus on-demand AI model cache (~6&ndash;15 GB).</p>
           </div>
           <div class="spec-cell">
             <div class="spec-label">Connectivity</div>
             <div class="spec-value">14-Day Offline Grace</div>
             <p class="spec-detail">Internet needed for initial setup, activation, and 7-day periodic license check.</p>
           </div>
+        </div>
+
+        <div id="vramTiers" class="vram-tiers-wrap">
+          <p class="vram-tiers-title">Built-In GPU Quality &amp; Memory Modes</p>
+          <div class="vram-tiers">
+            <article class="vram-tier-card">
+              <div class="vram-tier-head">
+                <h3 class="vram-tier-name">Low VRAM Mode</h3>
+                <span class="vram-tier-badge num">4&ndash;8 GB GPU</span>
+              </div>
+              <p class="vram-tier-desc">Auto-enabled below 10 GB VRAM. Streams one AI model at a time with CPU offload, VAE tiling, and capped diffusion resolution to prevent CUDA Out-of-Memory errors. <strong>6&ndash;8 GB</strong> runs all standard workflows; <strong>4&ndash;6 GB</strong> runs with lighter normal models (<code>Lotus-D</code> / <code>MoGe-2</code>).</p>
+            </article>
+            <article class="vram-tier-card">
+              <div class="vram-tier-head">
+                <h3 class="vram-tier-name">Studio Pro</h3>
+                <span class="vram-tier-badge num">10&ndash;12 GB+ GPU</span>
+              </div>
+              <p class="vram-tier-desc">Standard 1024px pipeline with active VRAM residency management so loaded models stay warm on GPU across previews and timeline exports instead of swapping every pass.</p>
+            </article>
+            <article class="vram-tier-card">
+              <div class="vram-tier-head">
+                <h3 class="vram-tier-name">Ultra Max (High VRAM)</h3>
+                <span class="vram-tier-badge num">12&ndash;16 GB+ GPU</span>
+              </div>
+              <p class="vram-tier-desc">High-VRAM preset running 8-step 2&times; ensemble Marigold PBR/lighting passes alongside full-resolution geometry and 1536px BiRefNet matting when headroom is available.</p>
+            </article>
+          </div>
+          <p class="hybrid-note">Includes <strong>Hybrid GPU + CPU</strong> mode (on by default) to return idle weights to system RAM and offload secondary tasks like LaMa / OpenCV passes so your GPU stays cool and quiet.</p>
         </div>
       </div>
     </section>
@@ -415,6 +527,14 @@
 
         <div class="faq-list">
           <details class="faq-item">
+            <summary>Are the AI-generated passes completely artifact-free?</summary>
+            <div class="faq-answer">No. All passes are AI estimations from 2D pixels rather than ground-truth 3D renders. Clean rotoscoped characters and well-lit footage give strong results, while heavy motion blur, transparency/glass, fine overlapping hair, low-light noise, or extreme angles can still show softness or slight flicker and benefit from compositor touch-up.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I run Volmean Studio on a 4 GB, 6 GB, or 8 GB GPU—and what about High VRAM cards?</summary>
+            <div class="faq-answer">Yes, as long as it is a Windows NVIDIA CUDA card. <strong>Low VRAM mode</strong> is selected automatically below 10 GB VRAM to load one model at a time and prevent memory crashes: <strong>6&ndash;8 GB</strong> completes full workflows reliably, while <strong>4&ndash;6 GB</strong> works (with an installer warning) using lighter normal models like Lotus-D or MoGe-2. On <strong>12&ndash;16 GB+</strong> cards, <strong>Studio Pro</strong> and <strong>Ultra Max (High VRAM)</strong> keep models cached in VRAM and enable 2&times; ensemble diffusion steps.</div>
+          </details>
+          <details class="faq-item">
             <summary>How does the 2-PC license and offline grace period work?</summary>
             <div class="faq-answer">A single Commercial Edition key lets you activate Volmean Studio on up to two Windows computers you own or control (non-concurrent use). The app re-verifies periodically every 7 days and continues running for up to 14 days offline when disconnected.</div>
           </details>
@@ -429,10 +549,6 @@
           <details class="faq-item">
             <summary>What happens if my internet drops during installation or model downloads?</summary>
             <div class="faq-answer">Both <code>Setup.exe</code> and the built-in model/update downloader save step checkpoints (<code>setup_state.json</code>) and resume partial downloads via HTTP Range (<code>.part</code>) so you never lose gigabytes of progress.</div>
-          </details>
-          <details class="faq-item">
-            <summary>Why is an NVIDIA GPU strictly required?</summary>
-            <div class="faq-answer">Diffusion and transformer geometry inference across 15 AOVs is orders of magnitude too slow on CPUs. The installer checks your NVIDIA card and driver upfront so systems without CUDA acceleration never waste bandwidth downloading weights they cannot run smoothly.</div>
           </details>
           <details class="faq-item">
             <summary>How are payments, invoices, and refunds handled?</summary>

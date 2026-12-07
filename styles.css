@@ -374,6 +374,32 @@ input {
   background: rgba(12, 18, 34, 0.85);
 }
 
+.preview-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(251, 191, 36, 0.08);
+  font-size: 12.5px;
+  color: #fde68a;
+}
+
+.preview-notice[hidden] {
+  display: none;
+}
+
+.preview-notice-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  font-weight: 600;
+}
+
 .inspector-caption {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -803,6 +829,87 @@ input {
 }
 
 /* ==========================================================================
+   Included DCC Companions (Blender Add-on & After Effects Panel)
+   ========================================================================== */
+.companions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.companion-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 6px;
+}
+
+.companion-head h3 {
+  margin: 0;
+}
+
+.companion-ver {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--acc);
+  background: var(--acc-soft);
+  border: 1px solid rgba(var(--acc-rgb), 0.28);
+  padding: 2px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.companion-path {
+  display: inline-block;
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--tx-3);
+  background: rgba(7, 11, 22, 0.65);
+  border: 1px solid var(--line);
+  padding: 4px 9px;
+  border-radius: 6px;
+  word-break: break-all;
+}
+
+.companion-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 13.5px;
+  color: var(--tx-2);
+}
+
+.companion-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.companion-list li::before {
+  content: "—";
+  font-family: var(--font-mono);
+  color: var(--acc);
+  flex-shrink: 0;
+}
+
+.companions-note {
+  margin: 18px 0 0;
+  padding: 14px 18px;
+  background: rgba(12, 18, 34, 0.72);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: 13.5px;
+  color: var(--tx-2);
+}
+
+/* ==========================================================================
    Download & Commercial License
    ========================================================================== */
 .download-grid {
@@ -964,7 +1071,34 @@ input {
 }
 
 /* ==========================================================================
-   Specs Grid
+   AI Limitations & Realistic Expectations
+   ========================================================================== */
+.limits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 24px 0;
+}
+
+.limits-item h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--tx-1);
+  letter-spacing: -0.015em;
+}
+
+.limits-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--tx-2);
+}
+
+/* ==========================================================================
+   Specs Grid & VRAM Tiers
    ========================================================================== */
 .specs-grid {
   display: grid;
@@ -997,6 +1131,73 @@ input {
   margin: 0;
   font-size: 13.5px;
   color: var(--tx-2);
+}
+
+.vram-tiers-wrap {
+  margin-top: 32px;
+}
+
+.vram-tiers-title {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--acc);
+}
+
+.vram-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.vram-tier-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 20px 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.vram-tier-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.vram-tier-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--tx-1);
+}
+
+.vram-tier-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--tx-2);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.vram-tier-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--tx-2);
+}
+
+.hybrid-note {
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  color: var(--tx-3);
 }
 
 /* ==========================================================================
@@ -1195,8 +1396,11 @@ input {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .pipeline-grid,
+  .companions-grid,
   .download-grid,
-  .mode-summary {
+  .mode-summary,
+  .limits-grid,
+  .vram-tiers {
     grid-template-columns: minmax(0, 1fr);
   }
   .specs-grid {

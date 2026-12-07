@@ -8,45 +8,46 @@
   var links = cfg.links || {};
   var pricing = cfg.pricing || {};
   var installer = cfg.installer || {};
+  var showcase = cfg.showcase || {};
 
-  var PASS_DATA = {
+  var DEFAULT_PASS_DATA = {
     normal: {
       img: "./assets/pass-normal.jpg",
-      alt: "Extracted OpenGL tangent-space 3D surface normal pass",
+      alt: "Illustrative OpenGL tangent-space surface normal pass preview",
       label: "OpenGL Normal",
-      readout: "<strong>OpenGL Normal (+Y up)</strong> &mdash; Grain-free MoGe-2 / Lotus-D surface normals with crease detail and zero patch-grid seams."
+      readout: "<strong>OpenGL Normal (+Y up)</strong> &mdash; AI-estimated MoGe-2 / Lotus-D surface normals for 3D relighting; fine folds and complex hair may still need comp cleanup."
     },
     depth: {
       img: "./assets/pass-depth.jpg",
-      alt: "Extracted linear Z-Depth grayscale AOV pass",
+      alt: "Illustrative linear Z-Depth pass preview",
       label: "Linear Z-Depth",
-      readout: "<strong>Linear Z-Depth (16-bit / EXR)</strong> &mdash; Clean foreground edge separation with zero halo bleeding and temporal affine depth lock."
+      readout: "<strong>Linear Z-Depth (16-bit / EXR)</strong> &mdash; Monocular AI depth map with edge refinement and temporal lock; thin overlapping strands can exhibit softness."
     },
     lineart: {
       img: "./assets/pass-lineart.jpg",
-      alt: "Extracted Anime2Sketch ink line art pass",
+      alt: "Illustrative Anime2Sketch ink line art pass preview",
       label: "Anime2Sketch Line Art",
-      readout: "<strong>Anime2Sketch Line Art (MIT)</strong> &mdash; Crisp anime hair, collar, and fold ink strokes isolated cleanly from cel shading."
+      readout: "<strong>Anime2Sketch Line Art (MIT)</strong> &mdash; Hybrid AI + classic edge ink extraction; fine textures or screen tones may require sensitivity tuning."
     }
   };
 
   var MODE_DATA = {
     anime: {
       title: "Anime / 2D Profile \u2014 Built for Rotoscoped Characters",
-      desc: "Extracts shadow-lifted shading from AI appearance estimation while keeping your character's original Lab chroma, dark paint, and ink strokes intact.",
+      desc: "Estimates shadow-lifted base brightness from AI appearance models while keeping your character's original Lab chroma, dark paint, and ink strokes intact.",
       bullets: [
-        "Anime2Sketch ink detection merged with classic edge pass",
-        "2s & 3s held-frame motion stabilization + fast-pan cut protection",
-        "MoGe-2 / Lotus-D normals without blocky lattice artifacts"
+        "Anime2Sketch ink detection combined with classic line extraction",
+        "2s & 3s held-frame motion handling with fast-pan cut protection",
+        "MoGe-2 / Lotus-D normals smoothed to reduce patch-grid artifacts"
       ]
     },
     real: {
       title: "Real Footage Profile \u2014 Calibrated for Camera Plates",
-      desc: "Uses 80% AI-guided delighting, true HDR lightmap Shading (photo / albedo), and camera-FOV metric World Position so walls and floors stay flat.",
+      desc: "Uses 80% AI-guided delighting, HDR lightmap Shading (photo / albedo), and camera-FOV metric World Position so walls and floors track evenly.",
       bullets: [
-        "Real-highlight Specular without broad bounce contamination",
-        "Silhouette-clean AO and Edge Matte locked to foreground objects",
-        "High-refinement RAFT optical flow motion vectors"
+        "Focused specular highlight separation without broad bounce bleed",
+        "Silhouette-aware AO and foreground-locked Edge Matte",
+        "Optical flow motion vectors (heavy motion blur still needs comp prep)"
       ]
     }
   };
@@ -73,12 +74,20 @@
     return s.charAt(0).toLowerCase() === "v" ? s : "v" + s;
   }
 
+  function getPassSpecs() {
+    var src = (showcase && showcase.passes) ? showcase.passes : {};
+    return {
+      normal: src.normal || DEFAULT_PASS_DATA.normal,
+      depth: src.depth || DEFAULT_PASS_DATA.depth,
+      lineart: src.lineart || DEFAULT_PASS_DATA.lineart
+    };
+  }
+
   function hydrateConfig() {
     var verTag = formatVer(cfg.version || "3.10.24");
     var supportEmail = links.supportEmail || "volmean@gmail.com";
 
-    var verTargets = ["headerVerBadge", "heroVersionTag", "installerVersion", "footerVersion"];
-    verTargets.forEach(function (id) {
+    ["headerVerBadge", "heroVersionTag", "installerVersion", "footerVersion"].forEach(function (id) {
       var el = byId(id);
       if (el) el.textContent = verTag;
     });
@@ -113,6 +122,31 @@
     if (byId("licenseSeats") && pricing.seats) byId("licenseSeats").textContent = pricing.seats;
     if (byId("licenseGrace") && pricing.offlineGrace) byId("licenseGrace").textContent = pricing.offlineGrace;
     if (byId("licenseUpdates") && pricing.updates) byId("licenseUpdates").textContent = pricing.updates;
+
+    // Showcase capture status & paths
+    var noticeBar = byId("previewNoticeBar");
+    if (noticeBar) {
+      if (showcase.isRealCapture === true) {
+        noticeBar.hidden = true;
+      } else {
+        noticeBar.hidden = false;
+        if (byId("previewBadgeTag") && showcase.badge) {
+          byId("previewBadgeTag").textContent = showcase.badge;
+        }
+        if (byId("previewDisclaimerText") && showcase.disclaimer) {
+          byId("previewDisclaimerText").textContent = showcase.disclaimer;
+        }
+      }
+    }
+
+    var baseImgEl = byId("wipeBaseImg");
+    if (baseImgEl && showcase.baseImg) {
+      baseImgEl.src = showcase.baseImg;
+      if (showcase.baseAlt) baseImgEl.alt = showcase.baseAlt;
+    }
+    if (byId("wipeLeftLabel") && showcase.leftLabel) {
+      byId("wipeLeftLabel").textContent = showcase.leftLabel;
+    }
 
     ["footerSupportLink", "noticeSupportLink"].forEach(function (id) {
       var el = byId(id);
@@ -166,8 +200,7 @@
       }
     });
 
-    var dlButtons = ["heroDownloadBtn", "downloadInstallerBtn"];
-    dlButtons.forEach(function (id) {
+    ["heroDownloadBtn", "downloadInstallerBtn"].forEach(function (id) {
       var el = byId(id);
       if (!el) return;
       if (dlUrl) {
@@ -217,6 +250,19 @@
     var tabs = document.querySelectorAll(".pass-tab");
     if (!range || !passImg || !handle) return;
 
+    function applyPass(key, activeTab) {
+      var specs = getPassSpecs();
+      var spec = specs[key] || DEFAULT_PASS_DATA[key];
+      if (!spec) return;
+      tabs.forEach(function (t) {
+        t.setAttribute("aria-selected", t === activeTab ? "true" : "false");
+      });
+      passImg.src = spec.img;
+      passImg.alt = spec.alt;
+      if (rightLabel) rightLabel.textContent = spec.label;
+      if (readout) readout.innerHTML = spec.readout;
+    }
+
     function setPosition(val) {
       var clamped = Math.max(5, Math.min(95, Number(val) || 54));
       passImg.style.clipPath = "inset(0 0 0 " + clamped + "%)";
@@ -230,19 +276,13 @@
 
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
-        var key = tab.getAttribute("data-pass");
-        var spec = PASS_DATA[key];
-        if (!spec) return;
-        tabs.forEach(function (t) {
-          t.setAttribute("aria-selected", t === tab ? "true" : "false");
-        });
-        passImg.src = spec.img;
-        passImg.alt = spec.alt;
-        if (rightLabel) rightLabel.textContent = spec.label;
-        if (readout) readout.innerHTML = spec.readout;
+        applyPass(tab.getAttribute("data-pass"), tab);
       });
     });
 
+    if (tabs.length) {
+      applyPass(tabs[0].getAttribute("data-pass") || "normal", tabs[0]);
+    }
     setPosition(range.value);
   }
 
