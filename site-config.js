@@ -7,7 +7,7 @@
  * visitors a clean "coming soon / contact support" modal.
  */
 window.VOLMEAN_SITE_CONFIG = {
-  version: "3.10.25",
+  version: "3.10.26",
   released: "2026-12-07",
   edition: "Commercial Edition",
 
@@ -37,7 +37,7 @@ window.VOLMEAN_SITE_CONFIG = {
   links: {
     // Fallback checkout URL if plan-specific pricing.monthly/annual.buyUrl is blank
     buyUrl: "",
-    // Example: "https://updates.volmeanstudio.com/Volmean_Studio_v3.10.25_Setup.exe"
+    // Example: "https://updates.volmeanstudio.com/Volmean_Studio_v3.10.26_Setup.exe"
     downloadInstallerUrl: "",
     // Optional: Public Cloudflare R2 / CDN URL of latest_commercial.json for live version/SHA-256 sync
     // Example: "https://updates.volmeanstudio.com/latest_commercial.json"
@@ -46,7 +46,7 @@ window.VOLMEAN_SITE_CONFIG = {
   },
 
   installer: {
-    filename: "Volmean_Studio_v3.10.25_Setup.exe",
+    filename: "Volmean_Studio_v3.10.26_Setup.exe",
     sha256: "Published on release",
     sizeLabel: "Windows 10 / 11 (64-bit) Installer",
     note: "Resumable setup with NVIDIA GPU & disk pre-check"

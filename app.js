@@ -72,7 +72,7 @@
   }
 
   function formatVer(ver) {
-    var s = String(ver || "3.10.25").trim();
+    var s = String(ver || "3.10.26").trim();
     return s.charAt(0).toLowerCase() === "v" ? s : "v" + s;
   }
 
@@ -137,7 +137,7 @@
   }
 
   function hydrateConfig() {
-    var verTag = formatVer(cfg.version || "3.10.25");
+    var verTag = formatVer(cfg.version || "3.10.26");
     var supportEmail = links.supportEmail || "volmean@gmail.com";
 
     ["headerVerBadge", "heroVersionTag", "installerVersion", "footerVersion"].forEach(function (id) {
@@ -466,6 +466,44 @@
     });
   }
 
+  function initAovFilter() {
+    var buttons = document.querySelectorAll(".aov-filter-btn[data-aov-cat]");
+    var items = document.querySelectorAll(".aov-item[data-cat]");
+    if (!buttons.length || !items.length) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cat = btn.getAttribute("data-aov-cat") || "lighting";
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        items.forEach(function (item) {
+          var show = cat === "all" || item.getAttribute("data-cat") === cat;
+          item.hidden = !show;
+        });
+      });
+    });
+  }
+
+  function initWorkflowTabs() {
+    var tabs = document.querySelectorAll(".wf-tab[data-wf-tab]");
+    var pluginsPanel = byId("wfPanelPlugins");
+    var modelsPanel = byId("wfPanelModels");
+    if (!tabs.length || !pluginsPanel || !modelsPanel) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var key = tab.getAttribute("data-wf-tab");
+        if (key !== "plugins" && key !== "models") return;
+        tabs.forEach(function (t) {
+          t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        });
+        pluginsPanel.hidden = key !== "plugins";
+        modelsPanel.hidden = key !== "models";
+      });
+    });
+  }
+
   function initBillingSwitch() {
     var buttons = document.querySelectorAll(".billing-btn");
     if (!buttons.length) return;
@@ -485,6 +523,8 @@
     initBillingSwitch();
     initWipeInspector();
     initModeSwitcher();
+    initAovFilter();
+    initWorkflowTabs();
     initCopySha();
     initModals();
     initMobileNav();

@@ -553,7 +553,7 @@ input {
    Sections Common
    ========================================================================== */
 .section {
-  padding: 68px 0;
+  padding: 58px 0;
   border-top: 1px solid var(--line);
 }
 
@@ -563,7 +563,7 @@ input {
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 34px;
+  margin-bottom: 26px;
 }
 
 .section-kicker {
@@ -673,6 +673,38 @@ input {
   font-family: var(--font-mono);
 }
 
+.aov-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.aov-filter-btn {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  color: var(--tx-2);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.aov-filter-btn:hover {
+  color: var(--tx-1);
+  border-color: var(--line-strong);
+}
+
+.aov-filter-btn[aria-selected="true"] {
+  background: var(--acc-soft);
+  border-color: rgba(var(--acc-rgb), 0.32);
+  color: var(--tx-1);
+}
+
 .aov-directory {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -680,9 +712,12 @@ input {
 }
 
 .aov-item {
-  padding: 18px 18px 18px 0;
+  padding: 18px 22px 18px 0;
   border-bottom: 1px solid var(--line);
-  padding-right: 22px;
+}
+
+.aov-item[hidden] {
+  display: none;
 }
 
 .aov-top {
@@ -716,12 +751,41 @@ input {
 }
 
 /* ==========================================================================
-   Pipeline & Commercial Models
+   Unified Workflow: DCC Plugins, Exports & Commercial AI Models
    ========================================================================== */
-.pipeline-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+.wf-tabs {
+  display: inline-flex;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 4px;
+  gap: 4px;
+}
+
+.wf-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--tx-2);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.wf-tab:hover {
+  color: var(--tx-1);
+}
+
+.wf-tab[aria-selected="true"] {
+  background: var(--acc-soft);
+  color: var(--tx-1);
+}
+
+.wf-panel[hidden] {
+  display: none;
 }
 
 .panel {
@@ -785,37 +849,11 @@ input {
   white-space: nowrap;
 }
 
-.export-groups {
-  display: grid;
-  gap: 18px;
-}
-
-.export-block {
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-
-.export-block h4 {
-  margin: 0 0 8px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--tx-3);
-}
-
-.export-block p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--tx-2);
-}
-
 .token-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .token {
@@ -828,9 +866,6 @@ input {
   border-radius: 6px;
 }
 
-/* ==========================================================================
-   Included DCC Companions (Blender Add-on & After Effects Panel)
-   ========================================================================== */
 .companions-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -899,13 +934,32 @@ input {
   flex-shrink: 0;
 }
 
-.companions-note {
-  margin: 18px 0 0;
-  padding: 14px 18px;
+.workflow-strip {
+  margin-top: 20px;
+  padding: 20px 24px;
   background: rgba(12, 18, 34, 0.72);
   border: 1px solid var(--line);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 20px 28px;
+  align-items: start;
+}
+
+.wf-strip-col h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tx-3);
+}
+
+.wf-strip-col p {
+  margin: 0;
   font-size: 13.5px;
+  line-height: 1.55;
   color: var(--tx-2);
 }
 
@@ -1124,29 +1178,53 @@ input {
 }
 
 /* ==========================================================================
-   AI Limitations & Realistic Expectations
+   Honest AI Expectations Callout (Nested in #specs)
    ========================================================================== */
-.limits-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 28px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 24px 0;
+.limits-callout {
+  margin-top: 32px;
+  padding: 24px 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-.limits-item h3 {
-  margin: 0 0 8px;
-  font-size: 16px;
+.limits-callout-head {
+  margin-bottom: 18px;
+}
+
+.limits-callout-head .section-kicker {
+  margin-bottom: 4px;
+}
+
+.limits-callout-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--tx-1);
+}
+
+.limits-callout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.limits-item h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--tx-1);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 .limits-item p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 13.5px;
+  line-height: 1.58;
   color: var(--tx-2);
 }
 
@@ -1448,11 +1526,11 @@ input {
   .aov-directory {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .pipeline-grid,
   .companions-grid,
+  .workflow-strip,
   .download-grid,
   .mode-summary,
-  .limits-grid,
+  .limits-callout-grid,
   .vram-tiers {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1488,7 +1566,7 @@ input {
     padding: 36px 0 48px;
   }
   .section {
-    padding: 48px 0;
+    padding: 44px 0;
   }
   .aov-directory,
   .steps-strip,
@@ -1498,6 +1576,9 @@ input {
   .aov-item,
   .spec-cell {
     padding-right: 0;
+  }
+  .limits-callout {
+    padding: 20px;
   }
   .wipe-tag {
     font-size: 11px;
@@ -1518,7 +1599,10 @@ input {
   }
   .btn,
   .pass-tab,
-  .mode-btn {
+  .mode-btn,
+  .aov-filter-btn,
+  .wf-tab,
+  .billing-btn {
     transition: none;
   }
 }
