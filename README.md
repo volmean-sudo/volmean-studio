@@ -1,15 +1,15 @@
 # Volmean Studio — Product & Download Website
 
-Static, zero-server commercial landing & download website for **Volmean Studio (`v3.10.25`)**.
+Static, zero-server commercial landing & download website for **Volmean Studio (`v3.10.26`)**.
 
 ## Structure
 
-- `index.html` — Semantic landing page, interactive VFX pass wipe inspector, 15-pass AOV directory, commercial-safe model specs, download & licensing section, specs, FAQ, and EULA modal.
+- `index.html` — Semantic landing page, 4-step pipeline hub & Canvas 2D interactive 3D relight shader demo, 15-pass AOV directory, commercial-safe model specs, download & licensing section, specs, FAQ, EULA modal, and Changelog / Privacy / Refund modals.
 - `styles.css` — Midnight Rose styling layer (Vanilla CSS, responsive 360px–1440px+).
-- `app.js` — Interactive split-compare wiper, mode switcher, live `manifestUrl` hydration, clipboard copy, and modal controllers.
+- `app.js` — Interactive 3D relight & OpenGL Normal/Z-Depth/AO shader canvas, mode switcher, live `manifestUrl` hydration, clipboard copy, scroll-spy nav, and modal controllers.
 - `site-config.js` — **Single configuration file** for version, price, Gumroad/Polar link, `Setup.exe` download URL, SHA-256 checksum, and optional `latest_commercial.json` feed.
 - `EULA.txt` — Commercial End-User License Agreement synced from the main studio repository.
-- `assets/` — Optimized `1280x720` VFX pass comparison frames.
+- `assets/` & `favicon.ico` — Official Midnight Rose desktop app icon assets synced from the main studio repository.
 
 ## Going Live
 

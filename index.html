@@ -77,40 +77,83 @@
           </p>
         </div>
 
-        <div id="passInspector" class="inspector" aria-label="Interactive VFX pass comparison">
-          <div class="inspector-bar">
-            <span class="inspector-caption">PASS WIPE INSPECTOR &middot; DRAG TO COMPARE</span>
-            <div class="inspector-tabs" role="tablist" aria-label="Extracted pass layers">
-              <button id="tabNormal" class="pass-tab" type="button" role="tab" aria-selected="true" data-pass="normal">OpenGL Normal</button>
-              <button id="tabDepth" class="pass-tab" type="button" role="tab" aria-selected="false" data-pass="depth">Linear Z-Depth</button>
-              <button id="tabLineart" class="pass-tab" type="button" role="tab" aria-selected="false" data-pass="lineart">Ink Line Art</button>
+        <div id="pipelineShowcase" class="pipeline-hub" aria-label="End-to-end VFX pipeline and interactive 3D relight shader demo">
+          <div class="pipeline-hub-bar">
+            <span class="pipeline-caption">END-TO-END LOCAL PIPELINE &middot; ZERO CLOUD UPLOAD</span>
+            <div class="pipeline-tabs" role="tablist" aria-label="Interactive shader preview modes">
+              <button id="shaderTabRelit" class="pass-tab" type="button" role="tab" aria-selected="true" data-shader-mode="relit">3D Relit</button>
+              <button id="shaderTabNormal" class="pass-tab" type="button" role="tab" aria-selected="false" data-shader-mode="normal">OpenGL Normal</button>
+              <button id="shaderTabDepth" class="pass-tab" type="button" role="tab" aria-selected="false" data-shader-mode="depth">Linear Z-Depth</button>
+              <button id="shaderTabAo" class="pass-tab" type="button" role="tab" aria-selected="false" data-shader-mode="ao">Ambient Occlusion</button>
             </div>
           </div>
 
-          <div id="previewNoticeBar" class="preview-notice">
-            <span id="previewBadgeTag" class="preview-notice-tag">ILLUSTRATIVE PREVIEW · REAL APP CAPTURES PENDING</span>
-            <span id="previewDisclaimerText">Illustrative preview artwork &mdash; real unretouched Volmean Studio test renders will replace these frames before launch.</span>
-          </div>
+          <div class="pipeline-hub-body">
+            <ol class="pipeline-steps" aria-label="4-step Volmean Studio workflow">
+              <li class="pipe-step is-active" data-pipe-step="1">
+                <span class="pipe-step-num num">01</span>
+                <div class="pipe-step-content">
+                  <div class="pipe-step-title">Source Plate</div>
+                  <p class="pipe-step-desc">Drop <code>MP4</code>, <code>ProRes</code>, or <code>PNG</code> sequences with zero-copy disk streaming, <code>Anime / 2D</code> or <code>Real Footage</code> profiles, and optional Auto Subject Cutout.</p>
+                </div>
+              </li>
+              <li class="pipe-step" data-pipe-step="2">
+                <span class="pipe-step-num num">02</span>
+                <div class="pipe-step-content">
+                  <div class="pipe-step-title">15 Editable AOVs</div>
+                  <p class="pipe-step-desc">Local NVIDIA CUDA extraction (<code>4&ndash;8 GB Low VRAM</code> to <code>16 GB+ High VRAM</code>) for Albedo, Shading, Specular, PBR, Normals, 16-bit Z-Depth, AO, Position, Curvature, Line Art &amp; Motion Vectors.</p>
+                  <a class="pipe-step-link" href="#passes">Browse all 15 passes &rarr;</a>
+                </div>
+              </li>
+              <li class="pipe-step" data-pipe-step="3">
+                <span class="pipe-step-num num">03</span>
+                <div class="pipe-step-content">
+                  <div class="pipe-step-title">Local 3D Relighting</div>
+                  <p class="pipe-step-desc">Position Point, Spot, and Directional lights with custom <code>.hdr</code> / <code>.exr</code> HDRIs on a 2.5D displaced mesh with self-shadows&mdash;render relit MP4 or ProRes directly.</p>
+                </div>
+              </li>
+              <li class="pipe-step" data-pipe-step="4">
+                <span class="pipe-step-num num">04</span>
+                <div class="pipe-step-content">
+                  <div class="pipe-step-title">DCC &amp; Comp Handoff</div>
+                  <p class="pipe-step-desc">Export 16-bit Multi-Layer EXR, ProRes 4444, and <code>.GLB</code> / <code>.OBJ</code> meshes with direct Blender (<code>.py</code>), After Effects (<code>.jsx</code>), and auto-generated Nuke &amp; Fusion comp scripts.</p>
+                  <a class="pipe-step-link" href="#plugins" data-open-wf="plugins">Download plugins &rarr;</a>
+                </div>
+              </li>
+            </ol>
 
-          <div id="wipeStage" class="wipe-stage">
-            <img id="wipeBaseImg" class="wipe-img" src="./assets/hero-beauty.jpg" alt="Volmean Studio illustrative anime character 3D relit preview frame" />
-            <img id="wipePassImg" class="wipe-img wipe-overlay" src="./assets/pass-normal.jpg" alt="Illustrative OpenGL tangent-space surface normal pass preview" />
-            <span id="wipeLeftLabel" class="wipe-tag wipe-tag-left">3D Relit Beauty</span>
-            <span id="wipeRightLabel" class="wipe-tag wipe-tag-right">OpenGL Normal</span>
-            <div id="wipeHandle" class="wipe-handle" aria-hidden="true">
-              <div class="wipe-knob">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 3 12 9 6" />
-                  <polyline points="15 6 21 12 15 18" />
-                </svg>
+            <div class="relight-stage-col">
+              <div class="relight-canvas-wrap">
+                <canvas id="relightDemoCanvas" width="320" height="320" role="img" aria-label="Interactive 3D relighting and OpenGL normal, Z-Depth, and AO shader demo"></canvas>
+                <span id="relightStageBadge" class="relight-badge">3D RELIT &middot; DRAG LIGHT</span>
+              </div>
+              <div class="relight-controls">
+                <div id="lightSwatches" class="light-swatches" role="group" aria-label="Key light color preset">
+                  <button class="light-swatch" type="button" data-light-color="#f4a7c9" aria-pressed="true" aria-label="Rose key light">
+                    <span class="swatch-dot" style="background:#f4a7c9"></span>
+                    <span>Rose</span>
+                  </button>
+                  <button class="light-swatch" type="button" data-light-color="#f8fafc" aria-pressed="false" aria-label="Daylight key light">
+                    <span class="swatch-dot" style="background:#f8fafc"></span>
+                    <span>Daylight</span>
+                  </button>
+                  <button class="light-swatch" type="button" data-light-color="#7dd3fc" aria-pressed="false" aria-label="Cyan key light">
+                    <span class="swatch-dot" style="background:#7dd3fc"></span>
+                    <span>Cyan</span>
+                  </button>
+                  <button class="light-swatch" type="button" data-light-color="#fbbf24" aria-pressed="false" aria-label="Amber key light">
+                    <span class="swatch-dot" style="background:#fbbf24"></span>
+                    <span>Amber</span>
+                  </button>
+                </div>
+                <div id="relightReadout" class="relight-readout mono num">Key Light (-0.42, +0.44, +0.79)</div>
               </div>
             </div>
-            <input id="wipeRange" class="wipe-range" type="range" min="5" max="95" value="54" aria-label="Adjust split wipe position between Beauty frame and extracted VFX pass" />
           </div>
 
-          <div class="inspector-foot">
-            <div id="inspectorReadout"><strong>OpenGL Normal (+Y up)</strong> &mdash; AI-estimated surface normals for 3D relighting; fine folds and complex hair may still need comp cleanup.</div>
-            <div class="mono num" id="wipePercent">54% / 46%</div>
+          <div class="pipeline-hub-foot">
+            <div id="pipelineFootNote"><strong>Interactive Shader Demo</strong> &mdash; Drag across the sculpted orb to move the 3D key light or switch live OpenGL Normal, Z-Depth, and AO passes.</div>
+            <div class="mono pipeline-foot-tag">REAL GPU FOOTAGE CAPTURES AT LAUNCH</div>
           </div>
         </div>
       </div>
@@ -352,7 +395,13 @@
               <h3>Install Dockable AE Panel (.jsx)</h3>
               <ol class="guide-steps">
                 <li>Download <code>Volmean_Studio_AE_Panel.jsx</code> from the <strong>Plugins &amp; Downloads</strong> tab.</li>
-                <li>Copy it into <code>C:\Program Files\Adobe\Adobe After Effects &lt;Version&gt;\Support Files\Scripts\ScriptUI Panels\</code> and restart After Effects.</li>
+                <li>
+                  Copy it into your After Effects ScriptUI Panels folder and restart After Effects:
+                  <div class="path-copy-box">
+                    <code id="aePathCode">C:\Program Files\Adobe\Adobe After Effects &lt;Version&gt;\Support Files\Scripts\ScriptUI Panels\</code>
+                    <button type="button" class="copy-btn" data-copy-target="aePathCode">Copy Path</button>
+                  </div>
+                </li>
                 <li>Open <code>Window &gt; Volmean_Studio_AE_Panel.jsx</code> to dock it&mdash;or test once without installing via <code>File &gt; Scripts &gt; Run Script File...</code>.</li>
               </ol>
             </article>
@@ -573,8 +622,12 @@
         </div>
 
         <div class="legal-bar">
-          <span>Review the full Commercial End-User License Agreement (including CreativeML OpenRAIL++-M &amp; FFmpeg GPLv3 separate-program notices).</span>
-          <button id="openEulaBtn" class="btn btn-secondary btn-sm" type="button">Read Commercial EULA</button>
+          <span>Review our Commercial EULA, local-first privacy commitment, refund policy, and recent release notes.</span>
+          <div class="legal-bar-actions">
+            <button id="openEulaBtn" class="btn btn-secondary btn-sm" type="button">Commercial EULA</button>
+            <button id="openPrivacyBtn" class="btn btn-ghost btn-sm" type="button" data-open-info="privacy">Privacy &amp; Refunds</button>
+            <button id="openChangelogBtn" class="btn btn-ghost btn-sm" type="button" data-open-info="changelog">Changelog</button>
+          </div>
         </div>
       </div>
     </section>
@@ -587,6 +640,9 @@
         <span>&copy; 2026 Volmean Studio &middot; Republic of Turkey &middot; <span id="footerVersion" class="num">v3.10.26</span></span>
       </div>
       <div class="footer-links">
+        <button id="footerChangelogBtn" class="footer-link-btn" type="button" data-open-info="changelog">Changelog</button>
+        <button id="footerPrivacyBtn" class="footer-link-btn" type="button" data-open-info="privacy">Privacy</button>
+        <button id="footerRefundBtn" class="footer-link-btn" type="button" data-open-info="refund">Refund Policy</button>
         <button id="footerEulaBtn" class="footer-link-btn" type="button">EULA</button>
         <a id="footerSupportLink" href="mailto:volmean@gmail.com">volmean@gmail.com</a>
       </div>
@@ -606,16 +662,84 @@
     </div>
   </div>
 
-  <!-- Unconfigured Checkout / Download Notice Modal -->
+  <!-- Info Modal: Changelog, Privacy Policy, Refund & Cancellation -->
+  <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="infoModalTitle">Release Notes &amp; Policies</h3>
+        <button id="closeInfoBtn" class="modal-close" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-tabs" role="tablist" aria-label="Information sections">
+        <button id="infoTabChangelog" class="modal-tab" type="button" role="tab" aria-selected="true" data-info-tab="changelog">Changelog</button>
+        <button id="infoTabPrivacy" class="modal-tab" type="button" role="tab" aria-selected="false" data-info-tab="privacy">Privacy Policy</button>
+        <button id="infoTabRefund" class="modal-tab" type="button" role="tab" aria-selected="false" data-info-tab="refund">Refund &amp; Cancellation</button>
+      </div>
+      <div class="modal-body">
+        <div id="infoPanelChangelog" class="info-panel" role="tabpanel" aria-labelledby="infoTabChangelog">
+          <div class="changelog-entry">
+            <div class="changelog-ver"><span class="num">v3.10.26</span> <span>Latest Release</span></div>
+            <ul class="info-list">
+              <li>Commercial subscription licensing across up to 2 Windows workstations (7-day periodic online check, 14-day offline grace).</li>
+              <li>Midnight Rose glass primary controls and official multi-layer app icon across the desktop workspace and website.</li>
+              <li>Standalone companion downloads for Blender (<code>.py</code>) and After Effects (<code>.jsx</code>) separated cleanly from <code>Setup.exe</code>, plus signed update manifest support.</li>
+            </ul>
+          </div>
+          <div class="changelog-entry">
+            <div class="changelog-ver"><span class="num">v3.10.25</span> <span>After Effects Panel</span></div>
+            <ul class="info-list">
+              <li>Added dockable ScriptUI panel (<code>Volmean_Studio_AE_Panel.jsx</code>) building 16/32 bpc HDR <code>_VFX_Relight</code> comps with hidden <code>DATA</code> drivers and 1-click Depth DOF.</li>
+            </ul>
+          </div>
+          <div class="changelog-entry">
+            <div class="changelog-ver"><span class="num">v3.10.24 &ndash; v3.10.23</span> <span>Commercial Release Prep</span></div>
+            <ul class="info-list">
+              <li>Finalized Commercial EULA, resumable setup &amp; model downloader with upfront NVIDIA GPU and free disk checks, and commercial-cleared AI model weights.</li>
+            </ul>
+          </div>
+          <div class="changelog-entry">
+            <div class="changelog-ver"><span class="num">v3.10.22 &ndash; v3.10.21</span> <span>GPU &amp; Engine Fixes</span></div>
+            <ul class="info-list">
+              <li>Low-VRAM &amp; Hybrid GPU+CPU stability improvements, MoGe-2 joint depth/normal optimizations, and Marigold device/VAE reliability fixes.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="infoPanelPrivacy" class="info-panel" role="tabpanel" aria-labelledby="infoTabPrivacy" hidden>
+          <ul class="info-list">
+            <li><strong>Local-First Processing:</strong> All video clips, image plates, extracted AOV passes, 2.5D meshes, and relit renders remain 100% on your Windows workstation and are never uploaded to Volmean Studio servers.</li>
+            <li><strong>Zero Ad Tracking:</strong> Neither this website nor the desktop application uses advertising cookies, behavioral analytics, or third-party ad trackers.</li>
+            <li><strong>Licensing Telemetry:</strong> Subscription activation stores an encrypted local token and performs a lightweight online license check every 7 days (with 14-day offline grace inside your paid term).</li>
+            <li><strong>Checkout &amp; Billing Records:</strong> Payment processing, VAT/sales tax invoicing, and payment methods are handled directly by the Merchant of Record shown at checkout.</li>
+            <li><strong>Privacy Inquiries:</strong> Contact <a href="mailto:volmean@gmail.com" style="color:var(--acc);text-decoration:underline;">volmean@gmail.com</a> (Volmean Studio, Republic of Turkey).</li>
+          </ul>
+        </div>
+
+        <div id="infoPanelRefund" class="info-panel" role="tabpanel" aria-labelledby="infoTabRefund" hidden>
+          <ul class="info-list">
+            <li><strong>Cancel Auto-Renewal Anytime:</strong> Monthly (<code>$7/mo</code>) and Annual (<code>$59/yr</code>) plans can be canceled anytime from your Merchant of Record receipt or billing portal. Access remains active until the end of the current paid period and locks afterward until renewed.</li>
+            <li><strong>Permanent Ownership of Exports:</strong> Every image, AOV pass, 2.5D mesh, and relit video generated during an active subscription stays permanently yours for personal and client commercial work (EULA Section 6.7), even if you cancel later.</li>
+            <li><strong>Refunds &amp; Invoices:</strong> Refund eligibility and VAT/sales tax invoices are managed through our Merchant of Record according to the policy displayed on checkout. Upon refund or chargeback, the subscription key is immediately deactivated.</li>
+            <li><strong>Billing Support:</strong> Reach out to <a href="mailto:volmean@gmail.com" style="color:var(--acc);text-decoration:underline;">volmean@gmail.com</a> with your order receipt for help.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Launch / Early Access Notice Modal -->
   <div id="linkNoticeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" hidden>
     <div class="modal-card modal-card-sm">
       <div class="modal-head">
-        <h3 id="noticeTitle">Release Link Pending</h3>
+        <h3 id="noticeTitle">Launching Soon</h3>
         <button id="closeNoticeBtn" class="modal-close" type="button" aria-label="Close dialog">&times;</button>
       </div>
       <div class="modal-body">
-        <p id="noticeBody" style="margin-top:0;">This release URL has not been published in <code>site-config.js</code> yet.</p>
-        <p style="margin-bottom:0;">Need direct access or launch updates? Contact <a id="noticeSupportLink" href="mailto:volmean@gmail.com" style="color:var(--acc);text-decoration:underline;">volmean@gmail.com</a>.</p>
+        <p id="noticeBody" style="margin-top:0;">Public checkout and installer downloads are preparing for launch.</p>
+        <p style="margin-bottom:0;">Want launch notification or early-access updates? Email <a id="noticeSupportLink" href="mailto:volmean@gmail.com" style="color:var(--acc);text-decoration:underline;">volmean@gmail.com</a>.</p>
+        <div class="modal-actions">
+          <a id="noticeMailBtn" class="btn btn-primary btn-sm" href="mailto:volmean@gmail.com?subject=Volmean%20Studio%20Launch%20Notification">Notify Me at Launch &rarr;</a>
+          <button id="noticeDismissBtn" class="btn btn-secondary btn-sm" type="button">Close</button>
+        </div>
       </div>
     </div>
   </div>
