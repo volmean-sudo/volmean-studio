@@ -42,6 +42,8 @@ window.VOLMEAN_SITE_CONFIG = {
     // Optional: Public Cloudflare R2 / CDN URL of latest_commercial.json for live version/SHA-256 sync
     // Example: "https://updates.volmeanstudio.com/latest_commercial.json"
     manifestUrl: "",
+    blenderPluginUrl: "./downloads/volmean_studio_addon.py",
+    afterEffectsPluginUrl: "./downloads/Volmean_Studio_AE_Panel.jsx",
     supportEmail: "volmean@gmail.com"
   },
 

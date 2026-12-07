@@ -36,9 +36,11 @@
       </a>
 
       <nav id="siteNav" class="site-nav" aria-label="Primary">
+        <a href="#limitations">Expectations</a>
         <a href="#passes">Passes</a>
-        <a href="#workflow">Workflow</a>
-        <a href="#specs">Specs &amp; Limits</a>
+        <a href="#plugins" data-open-wf="plugins">Plugins</a>
+        <a href="#setup-guide" data-open-wf="guide">Setup Guide</a>
+        <a href="#specs">Specs</a>
         <a href="#download">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -120,7 +122,38 @@
       </div>
     </section>
 
-    <!-- 2. 15 Compositing AOVs with Profile Switch & Category Tabs -->
+    <!-- 2. Prominent Framed Honest Expectations Callout -->
+    <section id="limitations" class="section section-expectations">
+      <div class="container">
+        <div class="expectations-frame">
+          <div class="expectations-head">
+            <span class="expectations-pill">READ BEFORE SUBSCRIBING &middot; HONEST EXPECTATIONS</span>
+            <h2>What AI passes can&mdash;and cannot&mdash;replace.</h2>
+            <p class="expectations-lead">Volmean Studio is built as a fast local compositing accelerator, not a replacement for hand-built 3D CG geometry.</p>
+          </div>
+          <div class="expectations-grid">
+            <div class="expectations-item">
+              <h3>Estimated from 2D pixels, not 3D scans</h3>
+              <p>Monocular AI depth, normals, and PBR passes have no multi-camera geometry behind them&mdash;silhouettes can soften and results are not error-free.</p>
+            </div>
+            <div class="expectations-item">
+              <h3>Complex shots still need comp cleanup</h3>
+              <p>Heavy motion blur, glass reflections, semi-transparent FX, overlapping hair, or noisy low-light video can introduce artifacts or subtle flicker.</p>
+            </div>
+            <div class="expectations-item">
+              <h3>Clean source footage makes a big difference</h3>
+              <p>Sharp rotoscoped character plates (with alpha) and crisp camera frames produce cleaner normals and depth than smeared or compressed 8-bit web video.</p>
+            </div>
+            <div class="expectations-item">
+              <h3>Full manual control on every exported pass</h3>
+              <p>Nothing bakes irreversibly: tune depth range, temporal lock, and <code>Keep original colours</code>, then refine individual 16-bit / EXR layers in your comp.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 15 Compositing AOVs with Profile Switch & Category Tabs -->
     <section id="passes" class="section">
       <div class="container">
         <div class="section-head">
@@ -224,17 +257,18 @@
       </div>
     </section>
 
-    <!-- 3. Unified Workflow: DCC Plugins, Exports & Commercial AI Models -->
+    <!-- 4. Tabbed Hub: Plugins & Downloads | Setup Guide | Commercial AI Models -->
     <section id="workflow" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Workflow &amp; Cleared Stack</p>
-            <h2>Built for Blender, After Effects, Nuke, and Fusion.</h2>
-            <p class="section-sub">Bundled companion plugins, resumable multi-format exports, and 100% commercially cleared open AI weights running offline on your GPU.</p>
+            <p class="section-kicker">Plugins, Setup &amp; Cleared Stack</p>
+            <h2>Optional DCC plugins, step-by-step setup, and cleared AI models.</h2>
+            <p class="section-sub">Download only the companion plugins you need for your compositor, follow the quick setup guide, or inspect our commercially cleared model stack.</p>
           </div>
-          <div class="wf-tabs" role="tablist" aria-label="Workflow components">
-            <button id="wfTabPlugins" class="wf-tab" type="button" role="tab" aria-selected="true" data-wf-tab="plugins">DCC Plugins &amp; Exports</button>
+          <div class="wf-tabs" role="tablist" aria-label="Workflow sections">
+            <button id="wfTabPlugins" class="wf-tab" type="button" role="tab" aria-selected="true" data-wf-tab="plugins">Plugins &amp; Downloads</button>
+            <button id="wfTabGuide" class="wf-tab" type="button" role="tab" aria-selected="false" data-wf-tab="guide">Setup Guide</button>
             <button id="wfTabModels" class="wf-tab" type="button" role="tab" aria-selected="false" data-wf-tab="models">Commercial AI Models</button>
           </div>
         </div>
@@ -247,12 +281,16 @@
                 <span class="companion-ver num">Blender 3.6 &ndash; 4.x+</span>
               </div>
               <p class="panel-lead">Sidebar importer under <code>View3D &gt; Sidebar (N) &gt; Volmean Studio</code> turning exported passes into a relightable 2.5D plane.</p>
-              <code class="companion-path">blender_addon\volmean_studio_addon.py</code>
+              <code class="companion-path">volmean_studio_addon.py &middot; 30 KB</code>
               <ul class="companion-list">
                 <li><span>One-click <strong>Open Export Folder&hellip;</strong> detection across ProRes 4444, 16-bit PNG sequences, and EXR over 11 PBR/2.5D slots.</span></li>
                 <li><span>Live sliders for <strong>3D Depth Displace</strong>, <strong>Edge Smooth</strong>, <strong>Normal Relief</strong>, <strong>Roughness</strong>, <strong>Glow</strong>, <strong>Line Art</strong>, and <strong>Side-Wall Cull</strong>.</span></li>
                 <li><span>One-click <strong>EEVEE / Cycles GPU</strong> switching, <strong>Frame Camera</strong> lens matching, and <strong>3-Point Studio Lights</strong>.</span></li>
               </ul>
+              <div class="panel-cta-row">
+                <a id="downloadBlenderBtn" href="./downloads/volmean_studio_addon.py" download="volmean_studio_addon.py" class="btn btn-primary btn-sm">Download Blender Add-on (.py)</a>
+                <button type="button" class="btn btn-ghost btn-sm" data-open-wf="guide">Install Guide &rarr;</button>
+              </div>
             </article>
 
             <article class="panel">
@@ -260,20 +298,24 @@
                 <h3>After Effects Panel &mdash; Volmean Studio AE Panel</h3>
                 <span class="companion-ver num">AE CC 2019 &ndash; 2025+</span>
               </div>
-              <p class="panel-lead">Dockable ScriptUI panel under <code>Window &gt; Volmean_Studio_AE_Panel.jsx</code> (plus per-export <code>load_in_after_effects.jsx</code>).</p>
-              <code class="companion-path">after_effects_plugin\Volmean_Studio_AE_Panel.jsx</code>
+              <p class="panel-lead">Dockable ScriptUI panel under <code>Window &gt; Volmean_Studio_AE_Panel.jsx</code> (or run standalone via File &gt; Scripts).</p>
+              <code class="companion-path">Volmean_Studio_AE_Panel.jsx &middot; 27 KB</code>
               <ul class="companion-list">
                 <li><span>Scans any export folder (ProRes 4444, 16-bit PNG sequences, Multi-Layer EXR) and builds a <strong>16 bpc or 32 bpc HDR</strong> <code>_VFX_Relight</code> comp.</span></li>
                 <li><span>Wires hidden <code>DATA</code> driver layers (Normals, Z-Depth, Motion Vectors for RSMB, Position, Curvature) and <code>+2.0 stop</code> Real Footage gain.</span></li>
                 <li><span>Built-in quick actions: 1-click <strong>Add Depth DOF</strong> (Camera Lens Blur + Z-Depth) and <strong>Toggle DATA Shy</strong> layer cleanup.</span></li>
               </ul>
+              <div class="panel-cta-row">
+                <a id="downloadAeBtn" href="./downloads/Volmean_Studio_AE_Panel.jsx" download="Volmean_Studio_AE_Panel.jsx" class="btn btn-primary btn-sm">Download AE Panel (.jsx)</a>
+                <button type="button" class="btn btn-ghost btn-sm" data-open-wf="guide">Install Guide &rarr;</button>
+              </div>
             </article>
           </div>
 
           <div class="workflow-strip">
             <div class="wf-strip-col">
               <h4>Deliverable Export Formats</h4>
-              <p>Export a single hero frame or timeline range with persistent 3D lighting rig state and unfinished-export resume:</p>
+              <p>Export a single hero frame or timeline range with persistent 3D lighting rig state and automatic resume:</p>
               <div class="token-row">
                 <span class="token">16-bit Multi-Layer EXR</span>
                 <span class="token">Apple ProRes 4444</span>
@@ -283,9 +325,53 @@
               </div>
             </div>
             <div class="wf-strip-col">
-              <h4>Included in Setup.exe &amp; Compositor Scripts</h4>
-              <p>Both the Blender Add-on and After Effects Panel ship directly inside your Windows install folder—no separate download or extra add-on fee. Every export also writes ready-to-wire scripts for <strong>Foundry Nuke</strong> and <strong>DaVinci Fusion</strong>.</p>
+              <h4>Standalone Downloads &amp; Auto-Generated Scripts</h4>
+              <p>Download only the companion tools your pipeline uses&mdash;no mandatory bundle clutter. Per-export setup scripts for <strong>Foundry Nuke</strong> and <strong>DaVinci Fusion</strong> are also written automatically inside every export folder.</p>
             </div>
+          </div>
+        </div>
+
+        <div id="wfPanelGuide" class="wf-panel" role="tabpanel" aria-labelledby="wfTabGuide" hidden>
+          <div class="guide-grid">
+            <article class="panel guide-card">
+              <div class="guide-step-kicker num">01 / WINDOWS APP</div>
+              <h3>Volmean Studio Desktop Setup</h3>
+              <ol class="guide-steps">
+                <li>Download and run <code>Volmean_Studio_Setup.exe</code>, accept the EULA, and choose your install directory.</li>
+                <li>Let the guided setup verify your Windows 10/11 OS, NVIDIA GPU, and free disk space while downloading core models (resumes automatically if interrupted).</li>
+                <li>Launch Volmean Studio from your desktop shortcut and paste your active subscription key once to activate your workstation.</li>
+              </ol>
+            </article>
+
+            <article class="panel guide-card">
+              <div class="guide-step-kicker num">02 / BLENDER ADD-ON</div>
+              <h3>Install Blender Importer (.py)</h3>
+              <ol class="guide-steps">
+                <li>Download <code>volmean_studio_addon.py</code> from the <strong>Plugins &amp; Downloads</strong> tab.</li>
+                <li>In Blender <strong>3.6 &ndash; 4.x+</strong>, open <code>Edit &gt; Preferences &gt; Add-ons &gt; Install...</code> and select the downloaded <code>.py</code> file.</li>
+                <li>Tick <strong>Volmean Studio Importer</strong>, press <code>N</code> in the 3D Viewport to open the sidebar, and click <strong>Open Export Folder&hellip;</strong>.</li>
+              </ol>
+            </article>
+
+            <article class="panel guide-card">
+              <div class="guide-step-kicker num">03 / AFTER EFFECTS PANEL</div>
+              <h3>Install Dockable AE Panel (.jsx)</h3>
+              <ol class="guide-steps">
+                <li>Download <code>Volmean_Studio_AE_Panel.jsx</code> from the <strong>Plugins &amp; Downloads</strong> tab.</li>
+                <li>Copy it into <code>C:\Program Files\Adobe\Adobe After Effects &lt;Version&gt;\Support Files\Scripts\ScriptUI Panels\</code> and restart After Effects.</li>
+                <li>Open <code>Window &gt; Volmean_Studio_AE_Panel.jsx</code> to dock it&mdash;or test once without installing via <code>File &gt; Scripts &gt; Run Script File...</code>.</li>
+              </ol>
+            </article>
+
+            <article class="panel guide-card">
+              <div class="guide-step-kicker num">04 / NUKE &amp; FUSION</div>
+              <h3>Open Auto-Generated Comp Scripts</h3>
+              <ol class="guide-steps">
+                <li>In Export Studio, leave <strong>Nuke Setup</strong> or <strong>Fusion Setup</strong> checked alongside your chosen image/video passes.</li>
+                <li>Open your finished export folder to find the generated compositor loader script right beside your rendered passes.</li>
+                <li>Drag or open the script inside <strong>Foundry Nuke</strong> or <strong>DaVinci Fusion</strong> to wire every pass automatically.</li>
+              </ol>
+            </article>
           </div>
         </div>
 
@@ -328,14 +414,14 @@
       </div>
     </section>
 
-    <!-- 4. System Requirements, VRAM Modes & Honest AI Limits -->
+    <!-- 5. System Requirements & VRAM Modes -->
     <section id="specs" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Requirements, VRAM Modes &amp; Honest Limits</p>
+            <p class="section-kicker">Workstation Requirements &amp; VRAM Modes</p>
             <h2>Runs from 4&ndash;8 GB Low VRAM up to 16 GB+ GPUs.</h2>
-            <p class="section-sub">Check your hardware headroom and realistic AI compositing expectations before downloading.</p>
+            <p class="section-sub">Check your hardware headroom before downloading.</p>
           </div>
         </div>
 
@@ -389,35 +475,10 @@
           </div>
           <p class="hybrid-note">Includes <strong>Hybrid GPU + CPU</strong> mode (on by default) to free idle GPU memory back to system RAM and offload secondary background passes.</p>
         </div>
-
-        <div id="limitations" class="limits-callout">
-          <div class="limits-callout-head">
-            <p class="section-kicker">Honest Expectations</p>
-            <h3>What AI passes can and cannot replace</h3>
-          </div>
-          <div class="limits-callout-grid">
-            <div class="limits-item">
-              <h4>Estimated from 2D pixels, not 3D geometry</h4>
-              <p>Monocular AI depth, normals, and PBR passes have no multi-camera 3D scan behind them—silhouettes can soften and results are not error-free.</p>
-            </div>
-            <div class="limits-item">
-              <h4>Complex shots still need comp cleanup</h4>
-              <p>Heavy motion blur, glass reflections, semi-transparent FX, overlapping hair, or dark video noise can introduce artifacts that need mattes or grading in comp.</p>
-            </div>
-            <div class="limits-item">
-              <h4>Clean input footage helps noticeably</h4>
-              <p>Sharp rotoscoped character plates (with alpha) and crisp camera frames produce cleaner normals and depth than smeared or heavily compressed 8-bit web video.</p>
-            </div>
-            <div class="limits-item">
-              <h4>Manual control on every exported pass</h4>
-              <p>Nothing bakes irreversibly: tweak depth black/white/gamma, temporal lock, and <code>Keep original colours</code>, then adjust individual 16-bit / EXR layers in your comp.</p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- 5. Pricing, Subscription & Windows Installer -->
+    <!-- 6. Pricing, Subscription & Windows Installer -->
     <section id="download" class="section">
       <div class="container">
         <div class="section-head">
@@ -464,7 +525,7 @@
             <p id="installerNote" class="price-note">Resumable setup with NVIDIA GPU &amp; disk pre-check.</p>
             <ul class="check-list">
               <li>Checks Windows 10/11 (64-bit), NVIDIA GPU, and free disk space upfront before installing</li>
-              <li>Automatically resumes downloads if your connection drops—never restart from scratch</li>
+              <li>Automatically resumes downloads if your connection drops&mdash;never restart from scratch</li>
               <li>Clean uninstaller with the option to keep or remove downloaded AI models</li>
             </ul>
             <div class="panel-cta-row">
@@ -477,27 +538,14 @@
           </div>
         </div>
 
-        <div class="steps-strip">
-          <div class="step-item">
-            <div class="step-num num">01 / INSTALL</div>
-            <h4>Run Setup.exe on Windows</h4>
-            <p>Accept the EULA, pick an install folder, and let the guided installer set up your workspace and core models automatically.</p>
-          </div>
-          <div class="step-item">
-            <div class="step-num num">02 / ACTIVATE</div>
-            <h4>Enter Your Subscription Key</h4>
-            <p>Launch Volmean Studio and paste your active subscription key once to unlock your workstation.</p>
-          </div>
-          <div class="step-item">
-            <div class="step-num num">03 / COMP &amp; RELIGHT</div>
-            <h4>Extract Passes &amp; Export</h4>
-            <p>Drop a character plate or video clip, preview 3D lighting with custom HDRIs, and export directly to your compositor.</p>
-          </div>
+        <div class="guide-link-bar">
+          <span>Need step-by-step installation instructions for Windows, Blender, or After Effects?</span>
+          <button id="openGuideFromDownloadBtn" class="btn btn-secondary btn-sm" type="button" data-open-wf="guide">Open Setup Guide &rarr;</button>
         </div>
       </div>
     </section>
 
-    <!-- 6. FAQ & Legal -->
+    <!-- 7. FAQ & Legal -->
     <section id="faq" class="section">
       <div class="container">
         <div class="section-head">
@@ -514,11 +562,11 @@
           </details>
           <details class="faq-item">
             <summary>Do I own full commercial rights to my exported passes and relit videos?</summary>
-            <div class="faq-answer">Yes. As stated in EULA Section 6.7, images, AOV passes, 2.5D meshes, and relit renders you generate while subscribed belong permanently to you for personal or client commercial film, animation, and VFX projects—even if you later cancel—subject to your rights in the source footage and the CreativeML OpenRAIL++-M ethical use restrictions in Section 6.3. An active subscription is only required to launch and run the application.</div>
+            <div class="faq-answer">Yes. As stated in EULA Section 6.7, images, AOV passes, 2.5D meshes, and relit renders you generate while subscribed belong permanently to you for personal or client commercial film, animation, and VFX projects&mdash;even if you later cancel&mdash;subject to your rights in the source footage and the CreativeML OpenRAIL++-M ethical use restrictions in Section 6.3. An active subscription is only required to launch and run the application.</div>
           </details>
           <details class="faq-item">
             <summary>How do billing, cancellation, invoices, and refunds work?</summary>
-            <div class="faq-answer">Choose Monthly ($7/mo) or Annual ($59/yr) billing—checkout, sales tax / VAT invoicing, and refunds are handled by our Merchant of Record (listed on checkout). You can cancel auto-renewal anytime; access continues through the end of your paid period and locks afterward until renewed. Upon refund or chargeback, the subscription key is immediately deactivated.</div>
+            <div class="faq-answer">Choose Monthly ($7/mo) or Annual ($59/yr) billing&mdash;checkout, sales tax / VAT invoicing, and refunds are handled by our Merchant of Record (listed on checkout). You can cancel auto-renewal anytime; access continues through the end of your paid period and locks afterward until renewed. Upon refund or chargeback, the subscription key is immediately deactivated.</div>
           </details>
           <details class="faq-item">
             <summary>What happens if my internet drops during setup or model downloads?</summary>
@@ -526,7 +574,7 @@
           </details>
           <details class="faq-item">
             <summary>Are AI passes artifact-free, and do 4&ndash;8 GB GPUs work reliably?</summary>
-            <div class="faq-answer">AI passes are single-frame estimations rather than ground-truth 3D CG—complex shots (heavy motion blur, glass, tangled hair, or noisy low-light video) can still need compositor cleanup. On hardware, any Windows NVIDIA CUDA card with 4 GB+ runs: below 10 GB VRAM activates <strong>Low VRAM mode</strong> automatically (6&ndash;8 GB finishes standard shots cleanly; 4&ndash;6 GB works with an installer warning using lighter built-in normal presets).</div>
+            <div class="faq-answer">AI passes are single-frame estimations rather than ground-truth 3D CG&mdash;complex shots (heavy motion blur, glass, tangled hair, or noisy low-light video) can still need compositor cleanup. On hardware, any Windows NVIDIA CUDA card with 4 GB+ runs: below 10 GB VRAM activates <strong>Low VRAM mode</strong> automatically (6&ndash;8 GB finishes standard shots cleanly; 4&ndash;6 GB works with an installer warning using lighter built-in normal presets).</div>
           </details>
         </div>
 

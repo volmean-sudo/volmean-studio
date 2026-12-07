@@ -191,6 +191,15 @@
       byId("wipeLeftLabel").textContent = showcase.leftLabel;
     }
 
+    var blenderBtn = byId("downloadBlenderBtn");
+    if (blenderBtn && links.blenderPluginUrl) {
+      blenderBtn.href = links.blenderPluginUrl;
+    }
+    var aeBtn = byId("downloadAeBtn");
+    if (aeBtn && links.afterEffectsPluginUrl) {
+      aeBtn.href = links.afterEffectsPluginUrl;
+    }
+
     ["footerSupportLink", "noticeSupportLink"].forEach(function (id) {
       var el = byId(id);
       if (el) {
@@ -491,20 +500,62 @@
 
   function initWorkflowTabs() {
     var tabs = document.querySelectorAll(".wf-tab[data-wf-tab]");
-    var pluginsPanel = byId("wfPanelPlugins");
-    var modelsPanel = byId("wfPanelModels");
-    if (!tabs.length || !pluginsPanel || !modelsPanel) return;
+    var panels = {
+      plugins: byId("wfPanelPlugins"),
+      guide: byId("wfPanelGuide"),
+      models: byId("wfPanelModels")
+    };
+    var workflowSection = byId("workflow");
+    var nav = byId("siteNav");
+    var toggle = byId("navMenuBtn");
+    if (!tabs.length || !panels.plugins || !panels.guide || !panels.models) return;
+
+    function activateWorkflowTab(key, shouldScroll) {
+      if (!panels[key]) return;
+      tabs.forEach(function (t) {
+        t.setAttribute("aria-selected", t.getAttribute("data-wf-tab") === key ? "true" : "false");
+      });
+      Object.keys(panels).forEach(function (k) {
+        panels[k].hidden = k !== key;
+      });
+      if (nav && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
+      }
+      if (shouldScroll && workflowSection) {
+        workflowSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
 
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
-        var key = tab.getAttribute("data-wf-tab");
-        if (key !== "plugins" && key !== "models") return;
-        tabs.forEach(function (t) {
-          t.setAttribute("aria-selected", t === tab ? "true" : "false");
-        });
-        pluginsPanel.hidden = key !== "plugins";
-        modelsPanel.hidden = key !== "models";
+        activateWorkflowTab(tab.getAttribute("data-wf-tab"), false);
       });
+    });
+
+    document.querySelectorAll("[data-open-wf]").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        var key = el.getAttribute("data-open-wf");
+        if (!panels[key]) return;
+        e.preventDefault();
+        activateWorkflowTab(key, true);
+        if (window.history && window.history.replaceState) {
+          var h = key === "guide" ? "#setup-guide" : (key === "models" ? "#models" : "#plugins");
+          window.history.replaceState(null, "", h);
+        }
+      });
+    });
+
+    function syncFromHash(shouldScroll) {
+      var hash = (window.location.hash || "").toLowerCase();
+      if (hash === "#plugins") activateWorkflowTab("plugins", shouldScroll);
+      else if (hash === "#setup-guide") activateWorkflowTab("guide", shouldScroll);
+      else if (hash === "#models") activateWorkflowTab("models", shouldScroll);
+    }
+
+    syncFromHash(true);
+    window.addEventListener("hashchange", function () {
+      syncFromHash(true);
     });
   }
 

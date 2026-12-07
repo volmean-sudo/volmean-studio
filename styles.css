@@ -188,7 +188,7 @@ input {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 20px;
 }
 
 .site-nav a {
@@ -987,6 +987,84 @@ input {
   color: var(--tx-2);
 }
 
+.companions-grid .panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.companions-grid .panel-cta-row {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+/* Setup Guide Tab */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.guide-step-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--acc);
+  margin-bottom: 6px;
+}
+
+.guide-card h3 {
+  margin-bottom: 14px;
+}
+
+.guide-steps {
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  counter-reset: guide-step;
+  display: grid;
+  gap: 11px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--tx-2);
+}
+
+.guide-steps li {
+  counter-increment: guide-step;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.guide-steps li::before {
+  content: counter(guide-step);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  background: var(--acc-soft);
+  border: 1px solid rgba(var(--acc-rgb), 0.3);
+  color: var(--acc);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.guide-steps code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--tx-1);
+  background: rgba(7, 11, 22, 0.72);
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 5px;
+  word-break: break-word;
+}
+
 /* ==========================================================================
    Download & Commercial License
    ========================================================================== */
@@ -1182,87 +1260,100 @@ input {
   margin-top: auto;
 }
 
-.steps-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  border-top: 1px solid var(--line);
-  padding-top: 24px;
-}
-
-.step-item {
-  padding-right: 14px;
-}
-
-.step-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--acc);
-  margin-bottom: 6px;
-}
-
-.step-item h4 {
-  margin: 0 0 6px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--tx-1);
-}
-
-.step-item p {
-  margin: 0;
+.guide-link-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
   font-size: 13.5px;
   color: var(--tx-2);
 }
 
 /* ==========================================================================
-   Honest AI Expectations Callout (Nested in #specs)
+   Prominent Honest Expectations Banner (Promoted Right Below Hero)
    ========================================================================== */
-.limits-callout {
-  margin-top: 32px;
-  padding: 24px 26px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+.section-expectations {
+  padding: 36px 0 48px;
 }
 
-.limits-callout-head {
-  margin-bottom: 18px;
+.expectations-frame {
+  position: relative;
+  padding: 28px 30px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.08) 0%, rgba(16, 23, 42, 0.88) 44%, rgba(240, 168, 200, 0.09) 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(253, 230, 138, 0.28),
+    inset 0 0 0 1px rgba(240, 168, 200, 0.08),
+    0 22px 48px -28px rgba(0, 0, 0, 0.88);
 }
 
-.limits-callout-head .section-kicker {
-  margin-bottom: 4px;
+.expectations-head {
+  margin-bottom: 20px;
 }
 
-.limits-callout-head h3 {
-  margin: 0;
-  font-size: 18px;
+.expectations-pill {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--tx-1);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
 }
 
-.limits-callout-grid {
+.expectations-head h2 {
+  margin: 0 0 8px;
+}
+
+.expectations-lead {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--tx-2);
+  max-width: 66ch;
+}
+
+.expectations-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px 28px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 
-.limits-item h4 {
+.expectations-item h3 {
   margin: 0 0 6px;
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 600;
   color: var(--tx-1);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
-.limits-item p {
+.expectations-item p {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.58;
   color: var(--tx-2);
+}
+
+.expectations-item code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--tx-1);
+  background: rgba(7, 11, 22, 0.7);
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 5px;
 }
 
 /* ==========================================================================
@@ -1564,10 +1655,11 @@ input {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .companions-grid,
+  .guide-grid,
   .workflow-strip,
   .download-grid,
   .mode-summary,
-  .limits-callout-grid,
+  .expectations-grid,
   .vram-tiers {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1605,17 +1697,19 @@ input {
   .section {
     padding: 44px 0;
   }
+  .section-expectations {
+    padding: 28px 0 38px;
+  }
+  .expectations-frame {
+    padding: 20px;
+  }
   .aov-directory,
-  .steps-strip,
   .specs-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .aov-item,
   .spec-cell {
     padding-right: 0;
-  }
-  .limits-callout {
-    padding: 20px;
   }
   .wipe-tag {
     font-size: 11px;
