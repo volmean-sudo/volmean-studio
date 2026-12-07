@@ -686,15 +686,17 @@ input {
 }
 
 .mode-highlights li {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
+  position: relative;
+  padding-left: 18px;
 }
 
 .mode-highlights li::before {
   content: "—";
   color: var(--acc);
   font-family: var(--font-mono);
+  position: absolute;
+  left: 0;
+  top: 0;
 }
 
 .aov-filter-bar {
@@ -779,6 +781,8 @@ input {
    ========================================================================== */
 .wf-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   background: var(--bg-elev);
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
@@ -817,6 +821,7 @@ input {
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   padding: 26px;
+  min-width: 0;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
@@ -946,16 +951,17 @@ input {
 }
 
 .companion-list li {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
+  position: relative;
+  padding-left: 19px;
 }
 
 .companion-list li::before {
   content: "—";
   font-family: var(--font-mono);
   color: var(--acc);
-  flex-shrink: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
 }
 
 .workflow-strip {
@@ -1032,9 +1038,9 @@ input {
 
 .guide-steps li {
   counter-increment: guide-step;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
+  position: relative;
+  padding-left: 32px;
+  min-height: 22px;
 }
 
 .guide-steps li::before {
@@ -1051,7 +1057,9 @@ input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  position: absolute;
+  left: 0;
+  top: 1px;
 }
 
 .guide-steps code {
@@ -1062,7 +1070,8 @@ input {
   border: 1px solid var(--line);
   padding: 1px 6px;
   border-radius: 5px;
-  word-break: break-word;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 /* ==========================================================================
@@ -1171,9 +1180,8 @@ input {
 }
 
 .check-list li {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
+  position: relative;
+  padding-left: 22px;
 }
 
 .check-list li::before {
@@ -1181,7 +1189,9 @@ input {
   color: var(--acc);
   font-weight: 700;
   font-size: 13px;
-  flex-shrink: 0;
+  position: absolute;
+  left: 0;
+  top: 1px;
 }
 
 .installer-meta {
@@ -1721,6 +1731,28 @@ input {
   }
   .wipe-tag-right {
     right: 10px;
+  }
+}
+
+@media (max-width: 540px) {
+  .container {
+    width: min(var(--max-w), calc(100% - 28px));
+  }
+  .header-inner {
+    gap: 10px;
+  }
+  .brand {
+    gap: 8px;
+    font-size: 15px;
+  }
+  .brand-ver {
+    display: none;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  .panel {
+    padding: 20px;
   }
 }
 
