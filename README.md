@@ -9,7 +9,8 @@ Static, zero-server commercial landing & download website for **Volmean Studio (
 - `app.js` — Interactive 3D relight & OpenGL Normal/Z-Depth/AO shader canvas, mode switcher, live `manifestUrl` hydration, clipboard copy, scroll-spy nav, and modal controllers.
 - `site-config.js` — **Single configuration file** for version, price, Gumroad/Polar link, `Setup.exe` download URL, SHA-256 checksum, and optional `latest_commercial.json` feed.
 - `EULA.txt` — Commercial End-User License Agreement synced from the main studio repository.
-- `assets/` & `favicon.ico` — Official Midnight Rose desktop app icon assets synced from the main studio repository.
+- `assets/` & `favicon.ico` — Official Midnight Rose desktop app icon assets and `1200×630` Open Graph / Twitter social sharing card (`assets/og-card.png`).
+- `robots.txt` & `sitemap.xml` — Search engine crawl and canonical indexing metadata.
 
 ## Going Live
 
