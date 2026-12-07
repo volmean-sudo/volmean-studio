@@ -47,7 +47,7 @@ window.VOLMEAN_SITE_CONFIG = {
 
   installer: {
     filename: "Volmean_Studio_v3.10.26_Setup.exe",
-    sha256: "Published on release",
+    sha256: "",
     sizeLabel: "Windows 10 / 11 (64-bit) Installer",
     note: "Resumable setup with NVIDIA GPU & disk pre-check"
   },
@@ -65,7 +65,7 @@ window.VOLMEAN_SITE_CONFIG = {
         img: "./assets/pass-normal.jpg",
         alt: "Illustrative OpenGL tangent-space surface normal pass preview",
         label: "OpenGL Normal",
-        readout: "<strong>OpenGL Normal (+Y up)</strong> &mdash; AI-estimated MoGe-2 / Lotus-D surface normals for 3D relighting; fine folds and complex hair may still need comp cleanup."
+        readout: "<strong>OpenGL Normal (+Y up)</strong> &mdash; AI-estimated surface normals for 3D relighting; fine folds and complex hair may still need comp cleanup."
       },
       depth: {
         img: "./assets/pass-depth.jpg",
@@ -75,9 +75,9 @@ window.VOLMEAN_SITE_CONFIG = {
       },
       lineart: {
         img: "./assets/pass-lineart.jpg",
-        alt: "Illustrative Anime2Sketch ink line art pass preview",
-        label: "Anime2Sketch Line Art",
-        readout: "<strong>Anime2Sketch Line Art (MIT)</strong> &mdash; Hybrid AI + classic edge ink extraction; fine textures or screen tones may require sensitivity tuning."
+        alt: "Illustrative ink line art pass preview",
+        label: "Ink Line Art",
+        readout: "<strong>Ink Line Art</strong> &mdash; Hybrid AI and classic edge ink extraction; fine textures or screen tones may require sensitivity tuning."
       }
     }
   }

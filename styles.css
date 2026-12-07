@@ -973,6 +973,11 @@ input {
   margin-bottom: 24px;
 }
 
+.download-grid .panel {
+  display: flex;
+  flex-direction: column;
+}
+
 .billing-switch {
   display: inline-flex;
   background: var(--bg-elev);
@@ -1108,6 +1113,10 @@ input {
   border-radius: var(--r-sm);
 }
 
+.sha-box[hidden] {
+  display: none;
+}
+
 .tx-muted {
   color: var(--tx-3);
 }
@@ -1143,6 +1152,10 @@ input {
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
+}
+
+.download-grid .panel-cta-row {
+  margin-top: auto;
 }
 
 .steps-strip {

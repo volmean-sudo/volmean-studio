@@ -87,7 +87,7 @@
             <div class="inspector-tabs" role="tablist" aria-label="Extracted pass layers">
               <button id="tabNormal" class="pass-tab" type="button" role="tab" aria-selected="true" data-pass="normal">OpenGL Normal</button>
               <button id="tabDepth" class="pass-tab" type="button" role="tab" aria-selected="false" data-pass="depth">Linear Z-Depth</button>
-              <button id="tabLineart" class="pass-tab" type="button" role="tab" aria-selected="false" data-pass="lineart">Anime2Sketch Line Art</button>
+              <button id="tabLineart" class="pass-tab" type="button" role="tab" aria-selected="false" data-pass="lineart">Ink Line Art</button>
             </div>
           </div>
 
@@ -113,7 +113,7 @@
           </div>
 
           <div class="inspector-foot">
-            <div id="inspectorReadout"><strong>OpenGL Normal (+Y up)</strong> &mdash; AI-estimated MoGe-2 / Lotus-D surface normals for 3D relighting; fine folds and complex hair may still need comp cleanup.</div>
+            <div id="inspectorReadout"><strong>OpenGL Normal (+Y up)</strong> &mdash; AI-estimated surface normals for 3D relighting; fine folds and complex hair may still need comp cleanup.</div>
             <div class="mono num" id="wipePercent">54% / 46%</div>
           </div>
         </div>
@@ -141,9 +141,9 @@
             <p id="modeSummaryDesc" class="mode-summary-desc">Estimates shadow-lifted base brightness from AI appearance models while keeping your character's original Lab chroma, dark paint, and ink strokes intact.</p>
           </div>
           <ul id="modeHighlights" class="mode-highlights">
-            <li>Anime2Sketch ink detection combined with classic line extraction</li>
+            <li>AI ink detection combined with classic edge line extraction</li>
             <li>2s &amp; 3s held-frame motion handling with fast-pan cut protection</li>
-            <li>MoGe-2 / Lotus-D normals smoothed to reduce patch-grid artifacts</li>
+            <li>Smoothed surface normals tuned to reduce patch-grid artifacts</li>
           </ul>
         </div>
 
@@ -180,7 +180,7 @@
           <!-- Geometry & Depth (5) -->
           <article class="aov-item" data-cat="geometry" hidden>
             <div class="aov-top"><h3 class="aov-name">Normal Map</h3><span class="aov-tag">OpenGL / DX</span></div>
-            <p class="aov-desc">Tangent-space surface normals via MoGe-2, Lotus-D, or StableNormal with OpenGL (+Y) or DirectX (&minus;Y) orientation.</p>
+            <p class="aov-desc">Tangent-space 3D surface normals with OpenGL (+Y) or DirectX (&minus;Y) orientation.</p>
           </article>
           <article class="aov-item" data-cat="geometry" hidden>
             <div class="aov-top"><h3 class="aov-name">Z-Depth</h3><span class="aov-tag">16-bit / EXR</span></div>
@@ -201,11 +201,11 @@
 
           <!-- Matte & Motion (5) -->
           <article class="aov-item" data-cat="utility" hidden>
-            <div class="aov-top"><h3 class="aov-name">Line Art</h3><span class="aov-tag">Anime2Sketch</span></div>
-            <p class="aov-desc">Hybrid Anime2Sketch ink strokes with adjustable sensitivity and invert controls for comp line overlays.</p>
+            <div class="aov-top"><h3 class="aov-name">Line Art</h3><span class="aov-tag">Ink &amp; Edges</span></div>
+            <p class="aov-desc">Hybrid AI and classic edge ink strokes with adjustable sensitivity and invert controls for comp overlays.</p>
           </article>
           <article class="aov-item" data-cat="utility" hidden>
-            <div class="aov-top"><h3 class="aov-name">Motion Vectors</h3><span class="aov-tag">RAFT Flow</span></div>
+            <div class="aov-top"><h3 class="aov-name">Motion Vectors</h3><span class="aov-tag">Optical Flow</span></div>
             <p class="aov-desc">Optical flow R/G displacement channels for Nuke VectorBlur, RSMB trails, and retime workflows.</p>
           </article>
           <article class="aov-item" data-cat="utility" hidden>
@@ -213,8 +213,8 @@
             <p class="aov-desc">Rim contour matte around foreground boundaries for selective light-wrap and edge cleanup.</p>
           </article>
           <article class="aov-item" data-cat="utility" hidden>
-            <div class="aov-top"><h3 class="aov-name">Clean Plate</h3><span class="aov-tag">LaMa 2.5D</span></div>
-            <p class="aov-desc">LaMa-inpainted background fill behind masked subjects to reduce edge stretching in 2.5D relighting.</p>
+            <div class="aov-top"><h3 class="aov-name">Clean Plate</h3><span class="aov-tag">2.5D Inpaint</span></div>
+            <p class="aov-desc">AI-inpainted background fill behind masked subjects to reduce edge stretching in 2.5D relighting.</p>
           </article>
           <article class="aov-item" data-cat="utility" hidden>
             <div class="aov-top"><h3 class="aov-name">Glow / Emissive</h3><span class="aov-tag">Optional</span></div>
@@ -292,7 +292,7 @@
         <div id="wfPanelModels" class="wf-panel" role="tabpanel" aria-labelledby="wfTabModels" hidden>
           <div class="panel">
             <h3>Commercial-Cleared AI Model Stack</h3>
-            <p class="panel-lead">Research-only or non-commercial weights are omitted from the Commercial Edition. Approved open weights download on demand from their official public repositories via resumable HTTP Range transfers.</p>
+            <p class="panel-lead">Research-only or non-commercial weights are omitted from the Commercial Edition. Approved open weights download on demand from their official public repositories with automatic resume support.</p>
             <ul class="model-list">
               <li class="model-row">
                 <div><span class="model-name">Microsoft MoGe-2 Large</span><span class="model-role">Default 3D geometry depth &amp; normals</span></div>
@@ -343,7 +343,7 @@
           <div class="spec-cell">
             <div class="spec-label">Operating System</div>
             <div class="spec-value">Windows 10 / 11 (64-bit)</div>
-            <p class="spec-detail">Native desktop app with pinned Python 3.13 &amp; PyTorch CUDA runtime.</p>
+            <p class="spec-detail">Native 64-bit desktop app with a self-contained GPU runtime.</p>
           </div>
           <div class="spec-cell">
             <div class="spec-label">Graphics (Required)</div>
@@ -353,7 +353,7 @@
           <div class="spec-cell">
             <div class="spec-label">Disk Storage</div>
             <div class="spec-value">25 GB+ Free Space</div>
-            <p class="spec-detail">Python CUDA runtime (~6 GB) plus on-demand AI model cache (~6&ndash;15 GB).</p>
+            <p class="spec-detail">App runtime (~6 GB) plus on-demand AI models (~6&ndash;15 GB).</p>
           </div>
           <div class="spec-cell">
             <div class="spec-label">Connectivity</div>
@@ -370,7 +370,7 @@
                 <h3 class="vram-tier-name">Low VRAM Mode</h3>
                 <span class="vram-tier-badge num">4&ndash;8 GB GPU</span>
               </div>
-              <p class="vram-tier-desc">Auto-enabled below 10 GB VRAM. Loads one model at a time with CPU offload and VAE tiling: <strong>6&ndash;8 GB</strong> completes full workflows reliably; <strong>4&ndash;6 GB</strong> runs lighter normal models (<code>Lotus-D</code> / <code>MoGe-2</code>).</p>
+              <p class="vram-tier-desc">Auto-enabled below 10 GB VRAM. Loads one model at a time with smart memory offload and tiling: <strong>6&ndash;8 GB</strong> completes full workflows reliably; <strong>4&ndash;6 GB</strong> works using lighter built-in normal modes.</p>
             </article>
             <article class="vram-tier-card">
               <div class="vram-tier-head">
@@ -384,10 +384,10 @@
                 <h3 class="vram-tier-name">Ultra Max (High VRAM)</h3>
                 <span class="vram-tier-badge num">12&ndash;16 GB+ GPU</span>
               </div>
-              <p class="vram-tier-desc">High-VRAM preset running 8-step 2&times; ensemble Marigold PBR/lighting passes alongside full-resolution geometry and 1536px BiRefNet matting.</p>
+              <p class="vram-tier-desc">High-VRAM preset running 8-step 2&times; ensemble PBR/lighting passes alongside full-resolution geometry and high-res subject matting.</p>
             </article>
           </div>
-          <p class="hybrid-note">Includes <strong>Hybrid GPU + CPU</strong> mode (on by default) to return idle weights to RAM and offload secondary tasks like LaMa / OpenCV passes.</p>
+          <p class="hybrid-note">Includes <strong>Hybrid GPU + CPU</strong> mode (on by default) to free idle GPU memory back to system RAM and offload secondary background passes.</p>
         </div>
 
         <div id="limitations" class="limits-callout">
@@ -447,7 +447,7 @@
               <li id="licenseUpdates">All updates (3.x, 4.x+) included while subscribed</li>
               <li id="licenseGrace">14-day offline grace within your active subscription</li>
               <li>Active subscription required to run; exported passes, meshes &amp; renders stay yours permanently</li>
-              <li>Windows DPAPI machine-bound encrypted activation storage</li>
+              <li>Encrypted local activation tied to your workstation</li>
             </ul>
             <div class="panel-cta-row">
               <a id="buyLicenseBtn" href="#download" class="btn btn-primary btn-lg">Subscribe Now</a>
@@ -463,15 +463,15 @@
             </div>
             <p id="installerNote" class="price-note">Resumable setup with NVIDIA GPU &amp; disk pre-check.</p>
             <ul class="check-list">
-              <li>Checks Windows 10/11 (64-bit), NVIDIA CUDA driver, VRAM tier (4 GB+), and 25 GB disk space before downloading</li>
-              <li>Resumes interrupted Python runtime, dependency, and model weight downloads via checkpoints and HTTP Range (.part)</li>
-              <li>Clean uninstaller lets you keep or purge your downloaded AI model cache</li>
+              <li>Checks Windows 10/11 (64-bit), NVIDIA GPU, and free disk space upfront before installing</li>
+              <li>Automatically resumes downloads if your connection drops—never restart from scratch</li>
+              <li>Clean uninstaller with the option to keep or remove downloaded AI models</li>
             </ul>
             <div class="panel-cta-row">
               <a id="downloadInstallerBtn" href="#download" class="btn btn-secondary btn-lg">Download Setup.exe</a>
             </div>
-            <div class="sha-box">
-              <span class="sha-value"><span class="tx-muted">SHA-256:</span> <span id="installerSha" class="num">Published on release</span></span>
+            <div id="shaBox" class="sha-box" hidden>
+              <span class="sha-value"><span class="tx-muted">SHA-256:</span> <span id="installerSha" class="num"></span></span>
               <button id="copyShaBtn" class="copy-btn" type="button">Copy</button>
             </div>
           </div>
@@ -481,12 +481,12 @@
           <div class="step-item">
             <div class="step-num num">01 / INSTALL</div>
             <h4>Run Setup.exe on Windows</h4>
-            <p>Accept the EULA, pick an install folder, and let the resumable helper configure Python 3.13, PyTorch CUDA, and core models.</p>
+            <p>Accept the EULA, pick an install folder, and let the guided installer set up your workspace and core models automatically.</p>
           </div>
           <div class="step-item">
             <div class="step-num num">02 / ACTIVATE</div>
             <h4>Enter Your Subscription Key</h4>
-            <p>Launch Volmean Studio and paste your active subscription key once. Your activation is encrypted locally via Windows DPAPI.</p>
+            <p>Launch Volmean Studio and paste your active subscription key once to unlock your workstation.</p>
           </div>
           <div class="step-item">
             <div class="step-num num">03 / COMP &amp; RELIGHT</div>
@@ -522,11 +522,11 @@
           </details>
           <details class="faq-item">
             <summary>What happens if my internet drops during setup or model downloads?</summary>
-            <div class="faq-answer">Both <code>Setup.exe</code> and the built-in model/update downloader save step checkpoints (<code>setup_state.json</code>) and resume partial transfers via HTTP Range (<code>.part</code>) so interrupted connections never restart gigabytes of downloads from zero.</div>
+            <div class="faq-answer">Both <code>Setup.exe</code> and the built-in updater save progress automatically and resume interrupted downloads right where they left off, so you never lose progress on large files.</div>
           </details>
           <details class="faq-item">
             <summary>Are AI passes artifact-free, and do 4&ndash;8 GB GPUs work reliably?</summary>
-            <div class="faq-answer">AI passes are single-frame estimations rather than ground-truth 3D CG—complex shots (heavy motion blur, glass, tangled hair, or noisy low-light video) can still need compositor cleanup. On hardware, any Windows NVIDIA CUDA card with 4 GB+ runs: below 10 GB VRAM activates <strong>Low VRAM mode</strong> automatically (6&ndash;8 GB finishes standard shots cleanly; 4&ndash;6 GB works with a warning using lighter normal models like Lotus-D or MoGe-2).</div>
+            <div class="faq-answer">AI passes are single-frame estimations rather than ground-truth 3D CG—complex shots (heavy motion blur, glass, tangled hair, or noisy low-light video) can still need compositor cleanup. On hardware, any Windows NVIDIA CUDA card with 4 GB+ runs: below 10 GB VRAM activates <strong>Low VRAM mode</strong> automatically (6&ndash;8 GB finishes standard shots cleanly; 4&ndash;6 GB works with an installer warning using lighter built-in normal presets).</div>
           </details>
         </div>
 

@@ -15,7 +15,7 @@
       img: "./assets/pass-normal.jpg",
       alt: "Illustrative OpenGL tangent-space surface normal pass preview",
       label: "OpenGL Normal",
-      readout: "<strong>OpenGL Normal (+Y up)</strong> &mdash; AI-estimated MoGe-2 / Lotus-D surface normals for 3D relighting; fine folds and complex hair may still need comp cleanup."
+      readout: "<strong>OpenGL Normal (+Y up)</strong> &mdash; AI-estimated surface normals for 3D relighting; fine folds and complex hair may still need comp cleanup."
     },
     depth: {
       img: "./assets/pass-depth.jpg",
@@ -25,9 +25,9 @@
     },
     lineart: {
       img: "./assets/pass-lineart.jpg",
-      alt: "Illustrative Anime2Sketch ink line art pass preview",
-      label: "Anime2Sketch Line Art",
-      readout: "<strong>Anime2Sketch Line Art (MIT)</strong> &mdash; Hybrid AI + classic edge ink extraction; fine textures or screen tones may require sensitivity tuning."
+      alt: "Illustrative ink line art pass preview",
+      label: "Ink Line Art",
+      readout: "<strong>Ink Line Art</strong> &mdash; Hybrid AI and classic edge ink extraction; fine textures or screen tones may require sensitivity tuning."
     }
   };
 
@@ -36,9 +36,9 @@
       title: "Anime / 2D Profile \u2014 Built for Rotoscoped Characters",
       desc: "Estimates shadow-lifted base brightness from AI appearance models while keeping your character's original Lab chroma, dark paint, and ink strokes intact.",
       bullets: [
-        "Anime2Sketch ink detection combined with classic line extraction",
+        "AI ink detection combined with classic edge line extraction",
         "2s & 3s held-frame motion handling with fast-pan cut protection",
-        "MoGe-2 / Lotus-D normals smoothed to reduce patch-grid artifacts"
+        "Smoothed surface normals tuned to reduce patch-grid artifacts"
       ]
     },
     real: {
@@ -154,8 +154,12 @@
     if (byId("installerNote") && installer.note) {
       byId("installerNote").textContent = installer.note;
     }
-    if (byId("installerSha") && installer.sha256) {
-      byId("installerSha").textContent = installer.sha256;
+    var shaVal = (installer.sha256 || "").trim();
+    var shaBox = byId("shaBox");
+    var hasRealSha = /^[0-9a-f]{64}$/i.test(shaVal);
+    if (shaBox) shaBox.hidden = !hasRealSha;
+    if (byId("installerSha") && hasRealSha) {
+      byId("installerSha").textContent = shaVal;
     }
 
     if (byId("licenseSeats") && pricing.seats) byId("licenseSeats").textContent = pricing.seats;
