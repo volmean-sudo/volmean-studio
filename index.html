@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Volmean Studio — AI VFX Passes &amp; 3D Relighting for Windows</title>
-  <meta name="description" content="AI-assisted VFX pass extraction and 3D relighting for Windows with NVIDIA CUDA GPUs (4-8 GB Low VRAM to 16 GB+ High VRAM). Export 15 editable AOVs to Blender, Nuke, After Effects, and Fusion." />
+  <title>Volmean Studio — Local Video VFX Passes &amp; 3D Relighting</title>
+  <meta name="description" content="Extract 15 editable VFX passes and 3D relighting straight from video—100% local on Windows NVIDIA CUDA GPUs starting at 4 GB VRAM with zero cloud upload or render credits. Ready for Blender, After Effects, Nuke, and Fusion." />
   <link rel="canonical" href="https://volmean-sudo.github.io/volmean-studio/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:site_name" content="Volmean Studio" />
   <meta property="og:url" content="https://volmean-sudo.github.io/volmean-studio/" />
-  <meta property="og:title" content="Volmean Studio — AI VFX Passes &amp; 3D Relighting for Windows" />
-  <meta property="og:description" content="Extract 15 editable VFX passes locally on NVIDIA CUDA GPUs, test 3D lighting with custom HDRIs, and export EXR, ProRes 4444, GLB meshes, and Blender/AE/Nuke scripts." />
+  <meta property="og:title" content="Volmean Studio — Local Video VFX Passes &amp; 3D Relighting" />
+  <meta property="og:description" content="Turn video clips into 15 editable VFX passes and 3D relighting locally on NVIDIA CUDA GPUs—runs even on 4 GB VRAM with zero cloud upload or render credits." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://volmean-sudo.github.io/volmean-studio/assets/og-card.png" />
   <meta property="og:image:type" content="image/png" />
@@ -18,8 +18,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Volmean Studio interactive 3D relight, OpenGL Normal, Linear Z-Depth, and Ambient Occlusion VFX passes showcase" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Volmean Studio — AI VFX Passes &amp; 3D Relighting for Windows" />
-  <meta name="twitter:description" content="15 editable AOVs extracted locally on your NVIDIA CUDA GPU — zero cloud upload. Exports for Blender, After Effects, Nuke, and Fusion." />
+  <meta name="twitter:title" content="Volmean Studio — Local Video VFX Passes &amp; 3D Relighting" />
+  <meta name="twitter:description" content="15 editable VFX passes and 3D relighting straight from video. 100% local on 4 GB+ NVIDIA CUDA GPUs—zero cloud upload or render credits." />
   <meta name="twitter:image" content="https://volmean-sudo.github.io/volmean-studio/assets/og-card.png" />
   <meta name="twitter:image:alt" content="Volmean Studio 3D relighting and VFX AOV passes card" />
   <meta name="theme-color" content="#070b16" />
@@ -36,7 +36,7 @@
     "softwareVersion": "3.10.26",
     "url": "https://volmean-sudo.github.io/volmean-studio/",
     "image": "https://volmean-sudo.github.io/volmean-studio/assets/og-card.png",
-    "description": "Local NVIDIA CUDA AI VFX pass extraction and 3D relighting desktop workstation tool exporting 15 editable AOVs to Blender, After Effects, Nuke, and Fusion.",
+    "description": "Local Windows NVIDIA CUDA video-to-VFX pass extraction and 3D relighting workstation running from 4 GB VRAM up to 16 GB+ with zero cloud upload or render credits, exporting 15 editable AOVs to Blender, After Effects, Nuke, and Fusion.",
     "publisher": {
       "@type": "Organization",
       "name": "Volmean Studio"
@@ -62,8 +62,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=3.10.26-3" />
-  <script src="./site-config.js?v=3.10.26-3"></script>
+  <link rel="stylesheet" href="./styles.css?v=3.10.26-4" />
+  <script src="./site-config.js?v=3.10.26-4"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
@@ -148,25 +148,25 @@
       <div class="container">
         <div class="hero-top">
           <p class="eyebrow">VOLMEAN STUDIO &middot; <span id="heroVersionTag" class="num">v3.10.26</span></p>
-          <h1>VFX passes &amp; 3D relighting from a single frame.</h1>
+          <h1>VFX passes &amp; 3D relighting straight from video.</h1>
           <p class="hero-lead">
-            Local NVIDIA CUDA pass extraction &amp; 3D relighting for anime and live-action &mdash; straight to Blender, AE, Nuke &amp; Fusion.
+            100% local on NVIDIA CUDA &mdash; runs even on 4 GB VRAM with zero cloud upload or render credits. Export directly to Blender, AE, Nuke &amp; Fusion.
           </p>
           <div class="hero-ctas">
             <a id="heroBuyBtn" href="#download" class="btn btn-primary btn-lg"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span>Start Subscription &mdash; <span id="heroPriceSpan" class="num">$59/yr</span></span></a>
             <a id="heroDownloadBtn" href="#download" class="btn btn-secondary btn-lg"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Download Setup.exe</span></a>
           </div>
           <div class="hero-chips">
+            <span class="hero-chip"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg><span>Video &amp; Sequences</span></span>
+            <span class="hero-chip"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>Runs on 4 GB+ VRAM</span></span>
+            <span class="hero-chip"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>100% Local &middot; No Credits</span></span>
             <span class="hero-chip"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span>$7/mo &middot; $59/yr</span></span>
-            <span class="hero-chip"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>4&ndash;16 GB CUDA</span></span>
-            <span class="hero-chip"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><span>Up to 2 PCs</span></span>
-            <span class="hero-chip"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>100% Local</span></span>
           </div>
         </div>
 
         <div id="pipelineShowcase" class="pipeline-hub" aria-label="End-to-end VFX pipeline and interactive 3D relight shader demo">
           <div class="pipeline-hub-bar">
-            <span class="pipeline-caption">END-TO-END LOCAL PIPELINE &middot; ZERO CLOUD UPLOAD</span>
+            <span class="pipeline-caption">VIDEO-TO-VFX LOCAL PIPELINE &middot; 4 GB+ VRAM &middot; ZERO CLOUD UPLOAD</span>
             <div class="pipeline-tabs" role="tablist" aria-label="Interactive shader preview modes">
               <button id="shaderTabRelit" class="pass-tab" type="button" role="tab" aria-selected="true" data-shader-mode="relit">3D Relit</button>
               <button id="shaderTabNormal" class="pass-tab" type="button" role="tab" aria-selected="false" data-shader-mode="normal">OpenGL Normal</button>
@@ -181,7 +181,7 @@
                 <span class="pipe-step-num num"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg><span>01</span></span>
                 <div class="pipe-step-content">
                   <div class="pipe-step-head">
-                    <div class="pipe-step-title">Source Plate</div>
+                    <div class="pipe-step-title">Source Video / Plate</div>
                   </div>
                   <p class="pipe-step-desc"><code>MP4</code> &middot; <code>ProRes</code> &middot; <code>PNG</code> &middot; Anime / Real &middot; Auto Subject Cutout</p>
                 </div>
@@ -985,6 +985,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=3.10.26-3"></script>
+  <script src="./app.js?v=3.10.26-4"></script>
 </body>
 </html>

@@ -32,7 +32,7 @@
 
   var VIEW_META = {
     overview: {
-      title: "Volmean Studio \u2014 AI VFX Passes & 3D Relighting for Windows",
+      title: "Volmean Studio \u2014 Local Video VFX Passes & 3D Relighting",
       label: "Overview",
       hash: "#overview",
       subnav: []
