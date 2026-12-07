@@ -11,21 +11,21 @@
 
   var MODE_DATA = {
     anime: {
-      title: "Anime / 2D Profile \u2014 Built for Rotoscoped Characters",
-      desc: "Estimates shadow-lifted base brightness from AI appearance models while keeping your character's original Lab chroma, dark paint, and ink strokes intact.",
+      title: "Anime / 2D Profile \u2014 Rotoscoped Characters",
+      desc: "Shadow-lifted albedo estimation while keeping original Lab chroma, dark paint, and ink strokes intact.",
       bullets: [
-        "AI ink detection combined with classic edge line extraction",
-        "2s & 3s held-frame motion handling with fast-pan cut protection",
-        "Smoothed surface normals tuned to reduce patch-grid artifacts"
+        "AI + classic edge ink detection",
+        "2s/3s held-frame handling & cut protection",
+        "Smoothed normals to suppress patch artifacts"
       ]
     },
     real: {
-      title: "Real Footage Profile \u2014 Calibrated for Camera Plates",
-      desc: "Uses 80% AI-guided delighting, HDR lightmap Shading (photo / albedo), and camera-FOV metric World Position so walls and floors track evenly.",
+      title: "Real Footage Profile \u2014 Live-Action Plates",
+      desc: "80% AI-guided delighting, HDR lightmap shading, and metric World Position for real scenes.",
       bullets: [
-        "Focused specular highlight separation without broad bounce bleed",
-        "Silhouette-aware AO and foreground-locked Edge Matte",
-        "Optical flow motion vectors (heavy motion blur still needs comp prep)"
+        "Focused specular highlight separation",
+        "Silhouette-clean AO & foreground Edge Matte",
+        "Optical-flow motion vectors for comp retime/blur"
       ]
     }
   };
@@ -42,10 +42,10 @@
       label: "Passes",
       hash: "#passes",
       subnav: [
-        { key: "lighting", label: "Lighting & PBR" },
-        { key: "geometry", label: "Geometry & Depth" },
-        { key: "utility", label: "Matte & Motion" },
-        { key: "all", label: "All 15" }
+        { key: "lighting", label: "Lighting & PBR", icon: "bulb" },
+        { key: "geometry", label: "Geometry & Depth", icon: "cube" },
+        { key: "utility", label: "Matte & Motion", icon: "motion" },
+        { key: "all", label: "All 15", icon: "layers" }
       ]
     },
     ecosystem: {
@@ -53,9 +53,9 @@
       label: "Plugins & Guide",
       hash: "#plugins",
       subnav: [
-        { key: "plugins", label: "Plugins & Downloads", hash: "#plugins" },
-        { key: "guide", label: "Setup Guide", hash: "#setup-guide" },
-        { key: "models", label: "Commercial AI Models", hash: "#models" }
+        { key: "plugins", label: "Plugins & Downloads", icon: "plug", hash: "#plugins" },
+        { key: "guide", label: "Setup Guide", icon: "book", hash: "#setup-guide" },
+        { key: "models", label: "AI Models", icon: "shield", hash: "#models" }
       ]
     },
     specs: {
@@ -63,8 +63,8 @@
       label: "Specs",
       hash: "#specs",
       subnav: [
-        { key: "hardware", label: "Hardware Requirements", targetId: "specs", hash: "#specs" },
-        { key: "vram", label: "VRAM Modes", targetId: "vramTiers", hash: "#vram" }
+        { key: "hardware", label: "Requirements", icon: "monitor", targetId: "specs", hash: "#specs" },
+        { key: "vram", label: "VRAM Modes", icon: "chip", targetId: "vramTiers", hash: "#vram" }
       ]
     },
     pricing: {
@@ -72,8 +72,8 @@
       label: "Pricing & FAQ",
       hash: "#pricing",
       subnav: [
-        { key: "plans", label: "Plans & Installer", targetId: "download", hash: "#pricing" },
-        { key: "faq", label: "FAQ & Legal", targetId: "faq", hash: "#faq" }
+        { key: "plans", label: "Plans & Installer", icon: "tag", targetId: "download", hash: "#pricing" },
+        { key: "faq", label: "FAQ & Legal", icon: "help", targetId: "faq", hash: "#faq" }
       ]
     }
   };
@@ -442,19 +442,19 @@
     var MODE_COPY = {
       relit: {
         badge: "3D RELIT \u00b7 DRAG LIGHT",
-        foot: "<strong>Interactive Shader Demo</strong> &mdash; Drag across the sculpted orb to move the 3D key light or inspect OpenGL Normal, Z-Depth, and AO passes."
+        foot: "<strong>Interactive Shader</strong> &mdash; Drag orb to move 3D light or switch passes."
       },
       normal: {
         badge: "OPENGL NORMAL (+Y UP)",
-        foot: "<strong>OpenGL Normal (+Y up)</strong> &mdash; Per-pixel 3D surface orientation vectors powering HDRI reflections, rim highlights, and self-shadow relighting."
+        foot: "<strong>OpenGL Normal (+Y up)</strong> &mdash; Per-pixel 3D surface vectors for relighting."
       },
       depth: {
         badge: "LINEAR Z-DEPTH (16-BIT)",
-        foot: "<strong>Linear Z-Depth</strong> &mdash; Camera-space depth gradient driving 2.5D displacement, Depth-of-Field lens blur, and volumetric fog masks."
+        foot: "<strong>Linear Z-Depth</strong> &mdash; Camera-space depth map for 2.5D &amp; DOF."
       },
       ao: {
         badge: "AMBIENT OCCLUSION",
-        foot: "<strong>Ambient Occlusion</strong> &mdash; Soft cavity and contact shadows around sculpted seams and silhouettes ready for compositor multiply passes."
+        foot: "<strong>Ambient Occlusion</strong> &mdash; Soft cavity &amp; contact shadows ready for comp."
       }
     };
 
@@ -927,14 +927,12 @@
   function initAovFilter() {
     var buttons = document.querySelectorAll(".aov-filter-btn[data-aov-cat]");
     var items = document.querySelectorAll(".aov-item[data-cat]");
-    if (!buttons.length || !items.length) return;
+    if (!items.length) return;
 
     setAovCatFn = function (cat) {
-      var valid = false;
-      buttons.forEach(function (b) {
-        if (b.getAttribute("data-aov-cat") === cat) valid = true;
-      });
-      if (!valid) cat = "lighting";
+      if (cat !== "lighting" && cat !== "geometry" && cat !== "utility" && cat !== "all") {
+        cat = "lighting";
+      }
       currentAovCat = cat;
       buttons.forEach(function (b) {
         b.setAttribute("aria-selected", b.getAttribute("data-aov-cat") === cat ? "true" : "false");
@@ -962,7 +960,7 @@
       guide: byId("wfPanelGuide"),
       models: byId("wfPanelModels")
     };
-    if (!tabs.length || !panels.plugins || !panels.guide || !panels.models) return;
+    if (!panels.plugins || !panels.guide || !panels.models) return;
 
     activateWfTabFn = function (key, updateUrl) {
       if (!panels[key]) key = "plugins";
@@ -1022,6 +1020,17 @@
       });
     }
 
+    function createIconSvg(iconName) {
+      var svgNS = "http://www.w3.org/2000/svg";
+      var svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", "ic");
+      svg.setAttribute("aria-hidden", "true");
+      var use = document.createElementNS(svgNS, "use");
+      use.setAttribute("href", "#i-" + iconName);
+      svg.appendChild(use);
+      return svg;
+    }
+
     function updateContextBar(viewKey, activeSubKey) {
       var meta = VIEW_META[viewKey];
       if (!contextBar || !meta || viewKey === "overview") {
@@ -1054,7 +1063,10 @@
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "subnav-pill" + (activeItem && item.key === activeItem.key ? " is-active" : "");
-          btn.textContent = item.label;
+          if (item.icon) {
+            btn.appendChild(createIconSvg(item.icon));
+          }
+          btn.appendChild(document.createTextNode(item.label));
           btn.setAttribute("aria-pressed", activeItem && item.key === activeItem.key ? "true" : "false");
           btn.addEventListener("click", function () {
             if (viewKey === "passes" && setAovCatFn) {
