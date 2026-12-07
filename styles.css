@@ -23,6 +23,10 @@
   --acc-soft: rgba(240, 168, 200, 0.13);
   --on-acc: #2a1422;
   --grad: linear-gradient(135deg, #f8c6dc 0%, #f0a8c8 55%, #e195bb 100%);
+  --rose-glass: linear-gradient(135deg, rgba(248, 198, 220, 0.30) 0%, rgba(240, 168, 200, 0.22) 52%, rgba(225, 149, 187, 0.16) 100%);
+  --rose-glass-hover: linear-gradient(135deg, rgba(248, 198, 220, 0.40) 0%, rgba(240, 168, 200, 0.31) 52%, rgba(225, 149, 187, 0.24) 100%);
+  --rose-glass-active: linear-gradient(135deg, rgba(248, 198, 220, 0.24) 0%, rgba(240, 168, 200, 0.18) 52%, rgba(225, 149, 187, 0.14) 100%);
+  --rose-glass-tx: #fdf2f7;
   --ok: #34d399;
 
   --font-sans: "Plus Jakarta Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -233,7 +237,7 @@ input {
   min-height: 42px;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.14s ease, filter 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.14s ease, filter 0.16s ease, background 0.18s ease, border-color 0.16s ease, box-shadow 0.18s ease;
   white-space: nowrap;
 }
 
@@ -254,13 +258,33 @@ input {
 }
 
 .btn-primary {
-  background: var(--grad);
-  color: var(--on-acc);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px -10px rgba(240, 168, 200, 0.45);
+  background: var(--rose-glass);
+  color: var(--rose-glass-tx);
+  border-color: rgba(248, 198, 220, 0.44);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  text-shadow: 0 1px 2px rgba(15, 8, 18, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(240, 168, 200, 0.14),
+    0 10px 28px -12px rgba(240, 168, 200, 0.42);
 }
 
 .btn-primary:hover {
-  filter: brightness(1.04);
+  background: var(--rose-glass-hover);
+  border-color: rgba(248, 198, 220, 0.64);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    inset 0 -1px 0 rgba(240, 168, 200, 0.20),
+    0 12px 32px -10px rgba(240, 168, 200, 0.56);
+}
+
+.btn-primary:active {
+  background: var(--rose-glass-active);
+  box-shadow:
+    inset 0 1px 3px rgba(7, 11, 22, 0.35),
+    0 4px 14px -8px rgba(240, 168, 200, 0.36);
 }
 
 .btn-secondary {
