@@ -54,6 +54,9 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
@@ -61,6 +64,10 @@ body {
   background-color: var(--bg);
   overflow-x: hidden;
   position: relative;
+}
+
+main {
+  flex: 1;
 }
 
 /* Quiet radial atmosphere + subtle studio film grain (no grid lines, no particles) */
@@ -236,6 +243,222 @@ input {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+
+/* ==========================================================================
+   Hierarchical View Layout, Breadcrumb Context Bar, Portal Cards & Pager
+   ========================================================================== */
+.view-context-bar {
+  position: sticky;
+  top: 68px;
+  z-index: 30;
+  background: rgba(10, 15, 30, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.view-context-bar[hidden] {
+  display: none;
+}
+
+.view-context-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 11px 0;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--tx-3);
+}
+
+.crumb-root {
+  color: var(--tx-2);
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.crumb-root:hover {
+  color: var(--acc);
+}
+
+.crumb-sep {
+  opacity: 0.5;
+}
+
+.crumb-parent {
+  color: var(--tx-2);
+  font-weight: 500;
+}
+
+.crumb-current {
+  color: var(--tx-1);
+  font-weight: 600;
+}
+
+.view-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.subnav-pill {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--tx-2);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.subnav-pill:hover {
+  color: var(--tx-1);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--line-strong);
+}
+
+.subnav-pill.is-active {
+  color: var(--tx-1);
+  background: var(--acc-soft);
+  border-color: rgba(var(--acc-rgb), 0.36);
+}
+
+.view-page[hidden] {
+  display: none;
+}
+
+.view-page {
+  animation: viewFadeIn 0.2s ease;
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-page > .section:first-child {
+  border-top: 0;
+  padding-top: 34px;
+}
+
+.section-explore {
+  padding-top: 46px;
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.portal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  min-width: 0;
+}
+
+.portal-card:hover {
+  border-color: rgba(var(--acc-rgb), 0.42);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -24px rgba(var(--acc-rgb), 0.35);
+}
+
+.portal-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--acc);
+  background: var(--acc-soft);
+  border: 1px solid rgba(var(--acc-rgb), 0.28);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.portal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--tx-1);
+  letter-spacing: -0.015em;
+}
+
+.portal-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--tx-2);
+}
+
+.portal-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--acc);
+}
+
+.view-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 0 46px;
+  border-top: 1px solid var(--line);
+}
+
+.pager-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--tx-2);
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.pager-btn:hover {
+  color: var(--tx-1);
+  border-color: rgba(var(--acc-rgb), 0.44);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pager-btn-next {
+  border-color: rgba(var(--acc-rgb), 0.34);
+  color: var(--tx-1);
 }
 
 /* ==========================================================================
@@ -1963,6 +2186,13 @@ body.modal-open {
   .header-actions .btn-ghost {
     display: none;
   }
+  .view-context-inner {
+    padding: 10px 0;
+    gap: 8px;
+  }
+  .view-page > .section:first-child {
+    padding-top: 26px;
+  }
   .hero {
     padding: 36px 0 48px;
   }
@@ -1974,6 +2204,9 @@ body.modal-open {
   }
   .expectations-frame {
     padding: 20px;
+  }
+  .portal-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .pipeline-hub-body {
     padding: 16px;
@@ -2024,16 +2257,29 @@ body.modal-open {
   .legal-bar-actions {
     width: 100%;
   }
+  .view-pager {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pager-btn {
+    justify-content: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .view-page {
+    animation: none;
+  }
   .btn,
   .pass-tab,
   .pipe-step,
   .light-swatch,
+  .portal-card,
+  .subnav-pill,
+  .pager-btn,
   .mode-btn,
   .aov-filter-btn,
   .wf-tab,

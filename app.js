@@ -30,6 +30,54 @@
     }
   };
 
+  var VIEW_META = {
+    overview: {
+      title: "Volmean Studio \u2014 AI VFX Passes & 3D Relighting for Windows",
+      label: "Overview",
+      hash: "#overview",
+      subnav: []
+    },
+    passes: {
+      title: "Volmean Studio \u2014 15 VFX Passes & Profiles",
+      label: "Passes",
+      hash: "#passes",
+      subnav: [
+        { key: "lighting", label: "Lighting & PBR" },
+        { key: "geometry", label: "Geometry & Depth" },
+        { key: "utility", label: "Matte & Motion" },
+        { key: "all", label: "All 15" }
+      ]
+    },
+    ecosystem: {
+      title: "Volmean Studio \u2014 Plugins, Setup Guide & AI Models",
+      label: "Plugins & Guide",
+      hash: "#plugins",
+      subnav: [
+        { key: "plugins", label: "Plugins & Downloads", hash: "#plugins" },
+        { key: "guide", label: "Setup Guide", hash: "#setup-guide" },
+        { key: "models", label: "Commercial AI Models", hash: "#models" }
+      ]
+    },
+    specs: {
+      title: "Volmean Studio \u2014 System Specs & VRAM Modes",
+      label: "Specs",
+      hash: "#specs",
+      subnav: [
+        { key: "hardware", label: "Hardware Requirements", targetId: "specs", hash: "#specs" },
+        { key: "vram", label: "VRAM Modes", targetId: "vramTiers", hash: "#vram" }
+      ]
+    },
+    pricing: {
+      title: "Volmean Studio \u2014 Pricing, Download & FAQ",
+      label: "Pricing & FAQ",
+      hash: "#pricing",
+      subnav: [
+        { key: "plans", label: "Plans & Installer", targetId: "download", hash: "#pricing" },
+        { key: "faq", label: "FAQ & Legal", targetId: "faq", hash: "#faq" }
+      ]
+    }
+  };
+
   var INLINE_EULA_FALLBACK = [
     "VOLMEAN STUDIO (COMMERCIAL EDITION) - END-USER LICENSE AGREEMENT (EULA)",
     "Version 1.0 - Seller: Volmean Studio | Contact: volmean@gmail.com | Republic of Turkey",
@@ -44,7 +92,13 @@
   ].join("\n");
 
   var activeBilling = (pricing.defaultBilling === "monthly") ? "monthly" : "annual";
-  var refreshScrollSpyFn = null;
+  var activeView = "overview";
+  var currentAovCat = "lighting";
+  var currentWfTab = "plugins";
+  var navigateToFn = null;
+  var setAovCatFn = null;
+  var activateWfTabFn = null;
+  var updateContextBarFn = null;
 
   function byId(id) {
     return document.getElementById(id);
@@ -318,7 +372,6 @@
     var invR = 1 / R;
 
     for (var py = 0; py < H; py++) {
-      // OpenGL +Y points upward; screen py increases downward
       var yUp = (cy - py) * invR;
       for (var px = 0; px < W; px++) {
         var idx = py * W + px;
@@ -326,7 +379,6 @@
         var r2 = x * x + yUp * yUp;
         var r = Math.sqrt(r2);
 
-        // Floor shadow proxy under the sphere for subtle depth framing
         if (r >= 1.0) {
           var sx = (px - cx) / (R * 1.15);
           var sy = (py - (cy + R * 1.08)) / (R * 0.24);
@@ -336,7 +388,6 @@
           continue;
         }
 
-        // Anti-aliased silhouette edge (~1.5px feather)
         var edgePx = (1.0 - r) * R;
         bufAlpha[idx] = Math.min(1.0, Math.max(0.0, edgePx / 1.5));
 
@@ -345,7 +396,6 @@
         var ny = yUp;
         var nz = z;
 
-        // Sculpted machined bevel ring around r ~ 0.60 with proud inner satin-chrome dome
         var grooveCenter = 0.60;
         var grooveWidth = 0.085;
         var dGroove = (r - grooveCenter) / grooveWidth;
@@ -374,11 +424,8 @@
         bufNy[idx] = ny / nLen;
         bufNz[idx] = nz / nLen;
 
-        // Subtle cavity AO darkening near outer rim contact
         ao *= 0.72 + 0.28 * Math.pow(nz, 0.45);
         bufAo[idx] = Math.max(0.14, Math.min(1.0, ao));
-
-        // Linear Z-Depth in [0..1] (brighter = closer to camera)
         bufDepth[idx] = Math.max(0.05, Math.min(1.0, 0.28 + 0.68 * z + zOffset));
       }
     }
@@ -436,7 +483,6 @@
       var ly = state.ly;
       var lz = state.lz;
 
-      // View vector is +Z (0, 0, 1); compute Blinn-Phong half vector
       var hx = lx;
       var hy = ly;
       var hz = lz + 1.0;
@@ -445,7 +491,6 @@
       hy /= hLen;
       hz /= hLen;
 
-      // Soft cool back-rim vector for separation
       var rxL = 0.55;
       var ryL = 0.45;
       var rzL = -0.70;
@@ -455,7 +500,6 @@
         var a = bufAlpha[i];
 
         if (a <= 0.001) {
-          // Dark slate studio backdrop + soft contact shadow
           var py = Math.floor(i / W);
           var px = i - py * W;
           var bgDist = Math.hypot(px - cx, py - cy) / (W * 0.55);
@@ -497,7 +541,6 @@
           outG = av;
           outB = av;
         } else {
-          // Physically balanced PBR-style studio relighting shader
           var isCore = bufCore[i] === 1;
           var baseR = isCore ? 0.16 : 0.11;
           var baseG = isCore ? 0.19 : 0.15;
@@ -513,7 +556,6 @@
           var rimNdot = Math.max(0.0, 0.35 + 0.65 * (nx * rxL + ny * ryL + nz * rzL));
           var rim = fresnel * rimNdot * 0.65;
 
-          // Cool top ambient + Midnight Rose bounce
           var amb = (0.18 + 0.10 * (ny * 0.5 + 0.5)) * ao;
           var diff = nDotL * (0.45 + 0.55 * ao) * 1.05;
 
@@ -521,7 +563,6 @@
           var cG = baseG * amb + baseG * diff * lRgb[1] * 1.8 + spec * lRgb[1] + rim * 0.52;
           var cB = baseB * amb + baseB * diff * lRgb[2] * 1.8 + spec * lRgb[2] + rim * 0.82;
 
-          // Soft filmic tone-curve & gamma
           cR = Math.pow(cR / (1.0 + cR * 0.45), 0.86);
           cG = Math.pow(cG / (1.0 + cG * 0.45), 0.86);
           cB = Math.pow(cB / (1.0 + cB * 0.45), 0.86);
@@ -531,7 +572,6 @@
           outB = cB * 255;
         }
 
-        // Alpha-blend edge cleanly onto backdrop
         var bgR2 = state.mode === "normal" ? 11 : (state.mode === "ao" ? 18 : 14);
         var bgG2 = state.mode === "normal" ? 15 : (state.mode === "ao" ? 18 : 20);
         var bgB2 = state.mode === "normal" ? 28 : (state.mode === "ao" ? 18 : 34);
@@ -544,7 +584,6 @@
 
       ctx.putImageData(imgData, 0, 0);
 
-      // Draw crisp interactive 3D key light gizmo on top in 3D Relit mode
       if (state.mode === "relit") {
         var gx = cx + state.lx * R * 0.92;
         var gy = cy - state.ly * R * 0.92;
@@ -890,16 +929,28 @@
     var items = document.querySelectorAll(".aov-item[data-cat]");
     if (!buttons.length || !items.length) return;
 
+    setAovCatFn = function (cat) {
+      var valid = false;
+      buttons.forEach(function (b) {
+        if (b.getAttribute("data-aov-cat") === cat) valid = true;
+      });
+      if (!valid) cat = "lighting";
+      currentAovCat = cat;
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-selected", b.getAttribute("data-aov-cat") === cat ? "true" : "false");
+      });
+      items.forEach(function (item) {
+        var show = cat === "all" || item.getAttribute("data-cat") === cat;
+        item.hidden = !show;
+      });
+      if (activeView === "passes" && updateContextBarFn) {
+        updateContextBarFn("passes", cat);
+      }
+    };
+
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var cat = btn.getAttribute("data-aov-cat") || "lighting";
-        buttons.forEach(function (b) {
-          b.setAttribute("aria-selected", b === btn ? "true" : "false");
-        });
-        items.forEach(function (item) {
-          var show = cat === "all" || item.getAttribute("data-cat") === cat;
-          item.hidden = !show;
-        });
+        setAovCatFn(btn.getAttribute("data-aov-cat") || "lighting");
       });
     });
   }
@@ -911,113 +962,260 @@
       guide: byId("wfPanelGuide"),
       models: byId("wfPanelModels")
     };
-    var workflowSection = byId("workflow");
-    var nav = byId("siteNav");
-    var toggle = byId("navMenuBtn");
     if (!tabs.length || !panels.plugins || !panels.guide || !panels.models) return;
 
-    function activateWorkflowTab(key, shouldScroll) {
-      if (!panels[key]) return;
+    activateWfTabFn = function (key, updateUrl) {
+      if (!panels[key]) key = "plugins";
+      currentWfTab = key;
       tabs.forEach(function (t) {
         t.setAttribute("aria-selected", t.getAttribute("data-wf-tab") === key ? "true" : "false");
       });
       Object.keys(panels).forEach(function (k) {
         panels[k].hidden = k !== key;
       });
+      if (activeView === "ecosystem" && updateContextBarFn) {
+        updateContextBarFn("ecosystem", key);
+      }
+      if (updateUrl && activeView === "ecosystem") {
+        var h = key === "guide" ? "#setup-guide" : (key === "models" ? "#models" : "#plugins");
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({ view: "ecosystem", sub: key }, "", h);
+          }
+        } catch (err) {}
+      }
+    };
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        activateWfTabFn(tab.getAttribute("data-wf-tab"), true);
+      });
+    });
+  }
+
+  function initViewRouter() {
+    var viewEls = document.querySelectorAll(".view-page[data-view]");
+    var navLinks = document.querySelectorAll(".site-nav a[data-route]");
+    var contextBar = byId("viewContextBar");
+    var crumbParent = byId("crumbParent");
+    var crumbSubSep = byId("crumbSubSep");
+    var crumbChild = byId("crumbChild");
+    var viewSubnav = byId("viewSubnav");
+    var nav = byId("siteNav");
+    var toggle = byId("navMenuBtn");
+    var header = byId("siteHeader");
+
+    if (!viewEls.length) return;
+
+    function getStickyOffset() {
+      var h = header ? header.offsetHeight : 68;
+      var c = (contextBar && !contextBar.hidden) ? contextBar.offsetHeight : 0;
+      return h + c + 16;
+    }
+
+    function scrollToElement(id) {
+      var el = byId(id);
+      if (!el) return;
+      requestAnimationFrame(function () {
+        var top = window.scrollY + el.getBoundingClientRect().top - getStickyOffset();
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      });
+    }
+
+    function updateContextBar(viewKey, activeSubKey) {
+      var meta = VIEW_META[viewKey];
+      if (!contextBar || !meta || viewKey === "overview") {
+        if (contextBar) contextBar.hidden = true;
+        return;
+      }
+      contextBar.hidden = false;
+      if (crumbParent) crumbParent.textContent = meta.label;
+
+      var subItems = meta.subnav || [];
+      var activeItem = subItems[0] || null;
+      subItems.forEach(function (item) {
+        if (item.key === activeSubKey) activeItem = item;
+      });
+
+      if (crumbChild && crumbSubSep) {
+        if (activeItem) {
+          crumbSubSep.hidden = false;
+          crumbChild.hidden = false;
+          crumbChild.textContent = activeItem.label;
+        } else {
+          crumbSubSep.hidden = true;
+          crumbChild.hidden = true;
+        }
+      }
+
+      if (viewSubnav) {
+        viewSubnav.innerHTML = "";
+        subItems.forEach(function (item) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "subnav-pill" + (activeItem && item.key === activeItem.key ? " is-active" : "");
+          btn.textContent = item.label;
+          btn.setAttribute("aria-pressed", activeItem && item.key === activeItem.key ? "true" : "false");
+          btn.addEventListener("click", function () {
+            if (viewKey === "passes" && setAovCatFn) {
+              setAovCatFn(item.key);
+            } else if (viewKey === "ecosystem" && activateWfTabFn) {
+              activateWfTabFn(item.key, true);
+            } else {
+              updateContextBar(viewKey, item.key);
+              if (item.hash) {
+                try {
+                  if (window.history && window.history.replaceState) {
+                    window.history.replaceState({ view: viewKey, sub: item.key }, "", item.hash);
+                  }
+                } catch (err) {}
+              }
+              if (item.targetId) scrollToElement(item.targetId);
+            }
+          });
+          viewSubnav.appendChild(btn);
+        });
+      }
+    }
+
+    updateContextBarFn = updateContextBar;
+
+    function navigateTo(viewKey, opts) {
+      if (!VIEW_META[viewKey]) viewKey = "overview";
+      opts = opts || {};
+      activeView = viewKey;
+      var meta = VIEW_META[viewKey];
+
+      viewEls.forEach(function (el) {
+        el.hidden = el.getAttribute("data-view") !== viewKey;
+      });
+
+      navLinks.forEach(function (a) {
+        var match = a.getAttribute("data-route") === viewKey;
+        a.classList.toggle("is-active", match);
+        if (match) {
+          a.setAttribute("aria-current", "page");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+
+      var subKey = opts.subKey || "";
+      if (viewKey === "passes") {
+        subKey = subKey || currentAovCat;
+        if (setAovCatFn) setAovCatFn(subKey);
+      } else if (viewKey === "ecosystem") {
+        subKey = subKey || currentWfTab;
+        if (activateWfTabFn) activateWfTabFn(subKey, false);
+      } else if (viewKey === "specs") {
+        subKey = subKey || (opts.scrollTargetId === "vramTiers" ? "vram" : "hardware");
+      } else if (viewKey === "pricing") {
+        subKey = subKey || (opts.scrollTargetId === "faq" ? "faq" : "plans");
+      }
+
+      updateContextBar(viewKey, subKey);
+
       if (nav && nav.classList.contains("open")) {
         nav.classList.remove("open");
         if (toggle) toggle.setAttribute("aria-expanded", "false");
       }
-      if (refreshScrollSpyFn) {
-        refreshScrollSpyFn();
+
+      document.title = meta.title;
+
+      var targetHash = opts.hash || meta.hash;
+      if (viewKey === "ecosystem" && !opts.hash) {
+        targetHash = subKey === "guide" ? "#setup-guide" : (subKey === "models" ? "#models" : "#plugins");
       }
-      if (shouldScroll && workflowSection) {
-        workflowSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (opts.pushHistory && targetHash && window.location.hash !== targetHash) {
+        try {
+          if (window.history && window.history.pushState) {
+            window.history.pushState({ view: viewKey, sub: subKey }, "", targetHash);
+          } else {
+            window.location.hash = targetHash;
+          }
+        } catch (err) {
+          try { window.location.hash = targetHash; } catch (err2) {}
+        }
+      }
+
+      if (opts.scrollTargetId) {
+        scrollToElement(opts.scrollTargetId);
+      } else {
+        window.scrollTo({ top: 0, behavior: "auto" });
       }
     }
 
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        activateWorkflowTab(tab.getAttribute("data-wf-tab"), false);
+    navigateToFn = navigateTo;
+
+    function resolveHash(hashStr) {
+      var h = String(hashStr || "").toLowerCase();
+      if (!h || h === "#" || h === "#overview" || h === "#hero") {
+        return { view: "overview", hash: "#overview" };
+      }
+      if (h === "#limitations") {
+        return { view: "overview", scrollTargetId: "limitations", hash: "#limitations" };
+      }
+      if (h === "#explore") {
+        return { view: "overview", scrollTargetId: "explore", hash: "#explore" };
+      }
+      if (h === "#passes") {
+        return { view: "passes", hash: "#passes" };
+      }
+      if (h === "#plugins" || h === "#workflow") {
+        return { view: "ecosystem", subKey: "plugins", hash: "#plugins" };
+      }
+      if (h === "#setup-guide" || h === "#guide") {
+        return { view: "ecosystem", subKey: "guide", hash: "#setup-guide" };
+      }
+      if (h === "#models") {
+        return { view: "ecosystem", subKey: "models", hash: "#models" };
+      }
+      if (h === "#specs") {
+        return { view: "specs", subKey: "hardware", hash: "#specs" };
+      }
+      if (h === "#vram") {
+        return { view: "specs", subKey: "vram", scrollTargetId: "vramTiers", hash: "#vram" };
+      }
+      if (h === "#pricing" || h === "#download") {
+        return { view: "pricing", subKey: "plans", hash: "#pricing" };
+      }
+      if (h === "#faq") {
+        return { view: "pricing", subKey: "faq", scrollTargetId: "faq", hash: "#faq" };
+      }
+      return { view: "overview", hash: "#overview" };
+    }
+
+    document.querySelectorAll("[data-route]").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        var viewKey = el.getAttribute("data-route");
+        if (!VIEW_META[viewKey]) return;
+        e.preventDefault();
+        navigateTo(viewKey, { pushHistory: true });
       });
     });
 
     document.querySelectorAll("[data-open-wf]").forEach(function (el) {
       el.addEventListener("click", function (e) {
-        var key = el.getAttribute("data-open-wf");
-        if (!panels[key]) return;
+        var wfKey = el.getAttribute("data-open-wf") || "plugins";
+        var hash = wfKey === "guide" ? "#setup-guide" : (wfKey === "models" ? "#models" : "#plugins");
         e.preventDefault();
-        activateWorkflowTab(key, true);
-        if (window.history && window.history.replaceState) {
-          var h = key === "guide" ? "#setup-guide" : (key === "models" ? "#models" : "#plugins");
-          window.history.replaceState(null, "", h);
-        }
+        navigateTo("ecosystem", { subKey: wfKey, hash: hash, pushHistory: true });
       });
     });
 
-    function syncFromHash(shouldScroll) {
-      var hash = (window.location.hash || "").toLowerCase();
-      if (hash === "#plugins") activateWorkflowTab("plugins", shouldScroll);
-      else if (hash === "#setup-guide") activateWorkflowTab("guide", shouldScroll);
-      else if (hash === "#models") activateWorkflowTab("models", shouldScroll);
-    }
-
-    syncFromHash(true);
-    window.addEventListener("hashchange", function () {
-      syncFromHash(true);
-    });
-  }
-
-  function initScrollSpy() {
-    var navLinks = document.querySelectorAll(".site-nav a[href^='#']");
-    var sectionIds = ["limitations", "passes", "workflow", "specs", "download", "faq"];
-    var sections = sectionIds.map(byId).filter(Boolean);
-    var guidePanel = byId("wfPanelGuide");
-    if (!navLinks.length || !sections.length) return;
-
-    var currentSecId = "";
-
-    function setActiveSection(secId) {
-      currentSecId = secId || "";
-      var targetHref = "";
-      if (currentSecId === "workflow") {
-        targetHref = (guidePanel && !guidePanel.hidden) ? "#setup-guide" : "#plugins";
-      } else if (currentSecId) {
-        targetHref = "#" + currentSecId;
-      }
-      navLinks.forEach(function (a) {
-        a.classList.toggle("is-active", targetHref !== "" && a.getAttribute("href") === targetHref);
+    function syncFromHash() {
+      var res = resolveHash(window.location.hash);
+      navigateTo(res.view, {
+        subKey: res.subKey,
+        scrollTargetId: res.scrollTargetId,
+        hash: res.hash,
+        pushHistory: false
       });
     }
 
-    refreshScrollSpyFn = function () {
-      if (currentSecId) setActiveSection(currentSecId);
-    };
-
-    if ("IntersectionObserver" in window) {
-      var observer = new IntersectionObserver(function (entries) {
-        var visible = [];
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) visible.push(entry);
-        });
-        if (!visible.length) return;
-        visible.sort(function (a, b) {
-          return Math.abs(a.boundingClientRect.top - 96) - Math.abs(b.boundingClientRect.top - 96);
-        });
-        setActiveSection(visible[0].target.id);
-      }, {
-        rootMargin: "-22% 0px -60% 0px",
-        threshold: [0, 0.2, 0.5]
-      });
-
-      sections.forEach(function (sec) {
-        observer.observe(sec);
-      });
-    }
-
-    window.addEventListener("scroll", function () {
-      if (window.scrollY < 140) setActiveSection("");
-    }, { passive: true });
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("popstate", syncFromHash);
   }
 
   function initBillingSwitch() {
@@ -1041,9 +1239,9 @@
     initModeSwitcher();
     initAovFilter();
     initWorkflowTabs();
+    initViewRouter();
     initCopyButtons();
     initModals();
     initMobileNav();
-    initScrollSpy();
   });
 })();

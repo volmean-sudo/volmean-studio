@@ -68,7 +68,7 @@
 <body>
   <header id="siteHeader" class="site-header">
     <div class="container header-inner">
-      <a href="#hero" class="brand" aria-label="Volmean Studio home">
+      <a href="#overview" class="brand" data-route="overview" aria-label="Volmean Studio home">
         <span class="brand-mark" aria-hidden="true">
           <img src="./assets/app-icon.png" alt="" width="30" height="30" decoding="async" />
         </span>
@@ -77,13 +77,11 @@
       </a>
 
       <nav id="siteNav" class="site-nav" aria-label="Primary">
-        <a href="#limitations">Expectations</a>
-        <a href="#passes">Passes</a>
-        <a href="#plugins" data-open-wf="plugins">Plugins</a>
-        <a href="#setup-guide" data-open-wf="guide">Setup Guide</a>
-        <a href="#specs">Specs</a>
-        <a href="#download">Pricing</a>
-        <a href="#faq">FAQ</a>
+        <a href="#overview" data-route="overview" class="is-active" aria-current="page">Overview</a>
+        <a href="#passes" data-route="passes">Passes</a>
+        <a href="#plugins" data-route="ecosystem">Plugins &amp; Guide</a>
+        <a href="#specs" data-route="specs">Specs</a>
+        <a href="#pricing" data-route="pricing">Pricing &amp; FAQ</a>
       </nav>
 
       <div class="header-actions">
@@ -100,7 +98,21 @@
   </header>
 
   <main>
-    <!-- 1. Hero & Interactive Split-Compare Inspector -->
+    <div id="viewContextBar" class="view-context-bar" hidden>
+      <div class="container view-context-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="#overview" class="crumb-root" data-route="overview">Volmean Studio</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span id="crumbParent" class="crumb-parent">Passes</span>
+          <span id="crumbSubSep" class="crumb-sep" aria-hidden="true">/</span>
+          <span id="crumbChild" class="crumb-current" aria-current="page">Lighting &amp; PBR</span>
+        </nav>
+        <div id="viewSubnav" class="view-subnav" aria-label="Section sub-navigation"></div>
+      </div>
+    </div>
+
+    <div class="view-page" data-view="overview">
+    <!-- 1. Hero & Interactive 3D Relight Pipeline Showcase -->
     <section id="hero" class="hero">
       <div class="container">
         <div class="hero-top">
@@ -149,7 +161,7 @@
                 <div class="pipe-step-content">
                   <div class="pipe-step-title">15 Editable AOVs</div>
                   <p class="pipe-step-desc">Local NVIDIA CUDA extraction (<code>4&ndash;8 GB Low VRAM</code> to <code>16 GB+ High VRAM</code>) for Albedo, Shading, Specular, PBR, Normals, 16-bit Z-Depth, AO, Position, Curvature, Line Art &amp; Motion Vectors.</p>
-                  <a class="pipe-step-link" href="#passes">Browse all 15 passes &rarr;</a>
+                  <a class="pipe-step-link" href="#passes" data-route="passes">Browse all 15 passes &rarr;</a>
                 </div>
               </li>
               <li class="pipe-step" data-pipe-step="3">
@@ -237,6 +249,49 @@
       </div>
     </section>
 
+    <section id="explore" class="section section-explore">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Explore Volmean Studio</p>
+            <h2>Jump directly into any part of the pipeline.</h2>
+          </div>
+        </div>
+
+        <div class="portal-grid">
+          <a href="#passes" class="portal-card" data-route="passes">
+            <span class="portal-kicker num">01 / PASSES</span>
+            <h3 class="portal-title">15 Editable AOVs &amp; Profiles</h3>
+            <p class="portal-desc">Compare Anime / 2D vs. Real Footage profiles and inspect all 15 lighting, geometry, and motion passes.</p>
+            <span class="portal-cta">Open Passes &rarr;</span>
+          </a>
+
+          <a href="#plugins" class="portal-card" data-open-wf="plugins">
+            <span class="portal-kicker num">02 / ECOSYSTEM</span>
+            <h3 class="portal-title">Plugins, Setup Guide &amp; AI Models</h3>
+            <p class="portal-desc">Download standalone Blender (.py) and After Effects (.jsx) tools, follow install steps, or verify commercial model licenses.</p>
+            <span class="portal-cta">Open Plugins &amp; Guide &rarr;</span>
+          </a>
+
+          <a href="#specs" class="portal-card" data-route="specs">
+            <span class="portal-kicker num">03 / WORKSTATION</span>
+            <h3 class="portal-title">Hardware Specs &amp; VRAM Modes</h3>
+            <p class="portal-desc">Review Windows 10/11 requirements, 4&ndash;8 GB Low VRAM vs. 16 GB+ High VRAM presets, and Hybrid GPU+CPU offload.</p>
+            <span class="portal-cta">Open Specs &rarr;</span>
+          </a>
+
+          <a href="#pricing" class="portal-card" data-route="pricing">
+            <span class="portal-kicker num">04 / COMMERCIAL</span>
+            <h3 class="portal-title">Pricing, Setup.exe &amp; FAQ</h3>
+            <p class="portal-desc">Compare Monthly ($7/mo) and Annual ($59/yr) 2-PC subscriptions, inspect the Windows installer, and read licensing FAQs.</p>
+            <span class="portal-cta">Open Pricing &amp; FAQ &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div class="view-page" data-view="passes" hidden>
     <!-- 3. 15 Compositing AOVs with Profile Switch & Category Tabs -->
     <section id="passes" class="section">
       <div class="container">
@@ -341,6 +396,15 @@
       </div>
     </section>
 
+      <div class="container">
+        <nav class="view-pager" aria-label="Section navigation">
+          <a href="#overview" class="pager-btn" data-route="overview">&larr; Previous: Overview</a>
+          <a href="#plugins" class="pager-btn pager-btn-next" data-route="ecosystem">Next: Plugins &amp; Guide &rarr;</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="view-page" data-view="ecosystem" hidden>
     <!-- 4. Tabbed Hub: Plugins & Downloads | Setup Guide | Commercial AI Models -->
     <section id="workflow" class="section">
       <div class="container">
@@ -504,6 +568,15 @@
       </div>
     </section>
 
+      <div class="container">
+        <nav class="view-pager" aria-label="Section navigation">
+          <a href="#passes" class="pager-btn" data-route="passes">&larr; Previous: Passes</a>
+          <a href="#specs" class="pager-btn pager-btn-next" data-route="specs">Next: Specs &rarr;</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="view-page" data-view="specs" hidden>
     <!-- 5. System Requirements & VRAM Modes -->
     <section id="specs" class="section">
       <div class="container">
@@ -568,6 +641,15 @@
       </div>
     </section>
 
+      <div class="container">
+        <nav class="view-pager" aria-label="Section navigation">
+          <a href="#plugins" class="pager-btn" data-route="ecosystem">&larr; Previous: Plugins &amp; Guide</a>
+          <a href="#pricing" class="pager-btn pager-btn-next" data-route="pricing">Next: Pricing &amp; FAQ &rarr;</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="view-page" data-view="pricing" hidden>
     <!-- 6. Pricing, Subscription & Windows Installer -->
     <section id="download" class="section">
       <div class="container">
@@ -678,6 +760,14 @@
         </div>
       </div>
     </section>
+
+      <div class="container">
+        <nav class="view-pager" aria-label="Section navigation">
+          <a href="#specs" class="pager-btn" data-route="specs">&larr; Previous: Specs</a>
+          <a href="#overview" class="pager-btn pager-btn-next" data-route="overview">Back to Overview &rarr;</a>
+        </nav>
+      </div>
+    </div>
   </main>
 
   <footer id="siteFooter" class="site-footer">
