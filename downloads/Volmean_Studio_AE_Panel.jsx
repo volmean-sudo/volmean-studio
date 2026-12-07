@@ -13,6 +13,9 @@
 
 (function (thisObj) {
     var PANEL_TITLE = "Volmean Studio";
+    var SETTINGS_SECTION = "VolmeanStudio";
+    var SETTINGS_LAST_FOLDER_KEY = "LastExportFolder";
+    var RELIGHT_LAYER_NAME = "CONTROLS - 3D Relight (Ambient / Flip Y)";
 
     var PASS_ALIASES = {
         albedo: ["albedo", "BaseColor", "basecolor"],
@@ -35,17 +38,9 @@
         beauty: ["beauty", "Beauty", "Source"]
     };
 
-    var IMPORT_ORDER = [
-        "motion_vectors",
-        "position",
-        "curvature",
-        "object_mask",
-        "metallic",
-        "roughness",
-        "alpha",
+    var CORE_IMPORT_ORDER = [
         "depth",
         "normal",
-        "beauty",
         "clean_plate",
         "albedo",
         "shading",
@@ -56,11 +51,48 @@
         "emissive"
     ];
 
+    var EXTRA_IMPORT_ORDER = [
+        "motion_vectors",
+        "position",
+        "curvature",
+        "object_mask",
+        "metallic",
+        "roughness",
+        "alpha",
+        "beauty"
+    ];
+
+    var IMPORT_ORDER = CORE_IMPORT_ORDER.concat(EXTRA_IMPORT_ORDER);
+
     var IMAGE_EXT_RE = /\.(png|exr|tif|tiff|tga|jpg|jpeg|webp)$/i;
     var MOVIE_EXT_RE = /\.(mov|mp4|m4v|avi|mkv|webm)$/i;
 
     function trimStr(s) {
         return String(s || "").replace(/^\s+|\s+$/g, "");
+    }
+
+    function loadLastExportFolder() {
+        try {
+            if (app.settings && app.settings.haveSetting(SETTINGS_SECTION, SETTINGS_LAST_FOLDER_KEY)) {
+                var saved = trimStr(app.settings.getSetting(SETTINGS_SECTION, SETTINGS_LAST_FOLDER_KEY));
+                if (saved && new Folder(saved).exists) {
+                    return saved;
+                }
+            }
+        } catch (eLoad) {}
+        return "";
+    }
+
+    function saveLastExportFolder(pathStr) {
+        var clean = trimStr(pathStr);
+        if (!clean) {
+            return;
+        }
+        try {
+            if (app.settings) {
+                app.settings.saveSetting(SETTINGS_SECTION, SETTINGS_LAST_FOLDER_KEY, clean);
+            }
+        } catch (eSave) {}
     }
 
     function arrayContains(arr, val) {
@@ -243,17 +275,36 @@
         return null;
     }
 
-    function scanFolderPasses(baseFolder, preferProres) {
+    function scanFolderPasses(baseFolder, preferProres, includeExtra) {
         var sceneName = deriveSceneName(baseFolder);
-        var foundPasses = [];
+        var corePasses = [];
+        var extraPasses = [];
+        var hasAlbedo = false;
         var maxFrames = 1;
-        for (var i = 0; i < IMPORT_ORDER.length; i++) {
-            var pid = IMPORT_ORDER[i];
+        for (var i = 0; i < CORE_IMPORT_ORDER.length; i++) {
+            var pid = CORE_IMPORT_ORDER[i];
             var asset = resolvePassAsset(baseFolder, sceneName, pid, preferProres);
             if (asset) {
-                foundPasses.push(pid);
+                if (pid === "albedo") {
+                    hasAlbedo = true;
+                }
+                corePasses.push(pid);
                 if (asset.frameCount > maxFrames) {
                     maxFrames = asset.frameCount;
+                }
+            }
+        }
+        for (var j = 0; j < EXTRA_IMPORT_ORDER.length; j++) {
+            var epid = EXTRA_IMPORT_ORDER[j];
+            var easset = resolvePassAsset(baseFolder, sceneName, epid, preferProres);
+            if (easset) {
+                if (epid === "beauty" && !hasAlbedo) {
+                    corePasses.push(epid);
+                } else {
+                    extraPasses.push(epid);
+                }
+                if (easset.frameCount > maxFrames) {
+                    maxFrames = easset.frameCount;
                 }
             }
         }
@@ -263,7 +314,9 @@
         }
         return {
             sceneName: sceneName,
-            passes: foundPasses,
+            passes: includeExtra ? corePasses.concat(extraPasses) : corePasses,
+            coreCount: corePasses.length,
+            extraCount: extraPasses.length,
             hasExr: Boolean(exrAsset),
             maxFrames: maxFrames
         };
@@ -328,6 +381,343 @@
             }
         }
         return null;
+    }
+
+    function findNormalLayerInComp(comp) {
+        if (!comp) {
+            return null;
+        }
+        for (var i = 1; i <= comp.numLayers; i++) {
+            var lyr = comp.layers[i];
+            var nm = String(lyr.name || "").toLowerCase();
+            if (nm.indexOf("fx - 3d normal relight") === 0 || nm.indexOf("controls - 3d relight") === 0) {
+                continue;
+            }
+            if (nm.indexOf("surface normals") !== -1 || nm.indexOf("normality") !== -1 || nm === "normal" || nm.indexOf("data - normal") !== -1) {
+                return lyr;
+            }
+        }
+        return null;
+    }
+
+    function findBaseLayerInComp(comp) {
+        if (!comp) {
+            return null;
+        }
+        for (var i = 1; i <= comp.numLayers; i++) {
+            var lyr = comp.layers[i];
+            var nm = String(lyr.name || "").toLowerCase();
+            if (nm.indexOf("01 - base") === 0 || nm.indexOf("01 - beauty base") === 0) {
+                return lyr;
+            }
+        }
+        return null;
+    }
+
+    function findOrCreateKeyLight(comp) {
+        for (var i = 1; i <= comp.numLayers; i++) {
+            var lyr = comp.layers[i];
+            if (lyr instanceof LightLayer) {
+                return { layer: lyr, created: false };
+            }
+        }
+        var light = comp.layers.addLight("Volmean 3D Key Light", [comp.width * 0.28, comp.height * 0.30]);
+        light.lightType = LightType.POINT;
+        try {
+            light.property("Transform").property("Position").setValue([comp.width * 0.28, comp.height * 0.30, -450]);
+        } catch (ePos) {}
+        try {
+            light.property("Light Options").property("Intensity").setValue(150);
+            light.property("Light Options").property("Color").setValue([1.0, 0.90, 0.80]);
+        } catch (eOpt) {}
+        return { layer: light, created: true };
+    }
+
+    function buildLightDirExpr(lightName, coeffMode) {
+        var safeName = String(lightName).replace(/\\/g, "\\\\").replace(/"/g, "\\\"");
+        var lines = [
+            "var val = 0;",
+            "try {",
+            "  var L = thisComp.layer(\"" + safeName + "\");",
+            "  var p = L.toWorld([0, 0, 0]);",
+            "  var dx = p[0] - (thisComp.width * 0.5);",
+            "  var dy = -(p[1] - (thisComp.height * 0.5));",
+            "  var dz = -p[2];",
+            "  var flipY = 0;",
+            "  try { flipY = effect(\"Flip Normal Y (DirectX)\")(1); } catch (eF) {}",
+            "  if (flipY > 0.5) { dy = -dy; }",
+            "  var len = Math.sqrt(dx * dx + dy * dy + dz * dz);",
+            "  if (len < 0.0001) { len = 1; }",
+            "  var lx = dx / len;",
+            "  var ly = dy / len;",
+            "  var lz = dz / len;"
+        ];
+        if (coeffMode === "r") {
+            lines.push("  val = 200.0 * lx;");
+        } else if (coeffMode === "g") {
+            lines.push("  val = 200.0 * ly;");
+        } else if (coeffMode === "b") {
+            lines.push("  val = 200.0 * lz;");
+        } else {
+            lines.push("  val = -100.0 * (lx + ly + lz);");
+        }
+        lines.push("} catch (err) {}");
+        lines.push("val;");
+        return lines.join("\n");
+    }
+
+    function addEffectSafe(parade, candidates) {
+        if (!parade) {
+            return null;
+        }
+        for (var i = 0; i < candidates.length; i++) {
+            try {
+                if (parade.canAddProperty(candidates[i])) {
+                    return parade.addProperty(candidates[i]);
+                }
+            } catch (eCan) {}
+            try {
+                var fx = parade.addProperty(candidates[i]);
+                if (fx) {
+                    return fx;
+                }
+            } catch (eAdd) {}
+        }
+        return null;
+    }
+
+    function applyNormalRelightRig(comp) {
+        if (!comp || !(comp instanceof CompItem)) {
+            return "Open or select a target composition first.";
+        }
+        var normalLyr = findNormalLayerInComp(comp);
+        if (!normalLyr) {
+            return "No 'DATA - Surface Normals' layer found in '" + comp.name + "'. Import a pass folder with Normal first.";
+        }
+
+        // Remove any previous Volmean 3D Normal Relight control layer so repeated clicks stay clean
+        for (var i = comp.numLayers; i >= 1; i--) {
+            var oldNm = String(comp.layers[i].name || "");
+            if (oldNm === "FX - 3D Normal Relight" || oldNm === RELIGHT_LAYER_NAME) {
+                comp.layers[i].remove();
+            }
+        }
+
+        var lightInfo = findOrCreateKeyLight(comp);
+        var lightLyr = lightInfo.layer;
+        try { lightLyr.label = 2; } catch (eLl) {}
+        var baseLyr = findBaseLayerInComp(comp);
+
+        var fxLyr = normalLyr.duplicate();
+        fxLyr.name = RELIGHT_LAYER_NAME;
+        fxLyr.enabled = true;
+        fxLyr.shy = false;
+        fxLyr.guideLayer = false;
+        fxLyr.blendingMode = BlendingMode.MULTIPLY;
+        try { fxLyr.label = 13; } catch (eLb) {}
+        try { fxLyr.comment = "3D Relight Controls: select this layer and adjust Effect Controls -> Ambient Fill (%) & Flip Normal Y (DirectX)."; } catch (eCm) {}
+        try {
+            fxLyr.preserveTransparency = true;
+        } catch (ePt) {}
+        if (baseLyr) {
+            try {
+                fxLyr.moveBefore(baseLyr);
+            } catch (eMove) {}
+        }
+
+        var parade = fxLyr.property("ADBE Effect Parade");
+        var ambCtrl = parade.addProperty("ADBE Slider Control");
+        ambCtrl.name = "Ambient Fill (%)";
+        try {
+            ambCtrl.property("ADBE Slider Control-0001").setValue(25);
+        } catch (eAmb) {
+            try { ambCtrl.property("Slider").setValue(25); } catch (eAmb2) {}
+        }
+
+        var flipCtrl = parade.addProperty("ADBE Checkbox Control");
+        flipCtrl.name = "Flip Normal Y (DirectX)";
+        try {
+            flipCtrl.property("ADBE Checkbox Control-0001").setValue(0);
+        } catch (eFlip) {
+            try { flipCtrl.property("Checkbox").setValue(0); } catch (eFlip2) {}
+        }
+
+        // 1. Channel Mixer: dot(Normal, LightDir) using only built-in AE GPU effects
+        var cm = addEffectSafe(parade, ["ADBE CHANNEL MIXER", "Channel Mixer", "ADBE Channel Mixer"]);
+        if (cm) {
+            try { cm.property("ADBE CHANNEL MIXER-0013").setValue(1); } catch (eMono) {
+                try { cm.property("Monochrome").setValue(1); } catch (eMono2) {
+                    try { cm.property(13).setValue(1); } catch (eMono3) {}
+                }
+            }
+            var cmMap = [
+                ["ADBE CHANNEL MIXER-0001", "Red-Red", 1, "r"],
+                ["ADBE CHANNEL MIXER-0002", "Red-Green", 2, "g"],
+                ["ADBE CHANNEL MIXER-0003", "Red-Blue", 3, "b"],
+                ["ADBE CHANNEL MIXER-0004", "Red-Const", 4, "c"]
+            ];
+            for (var m = 0; m < cmMap.length; m++) {
+                var prop = null;
+                try { prop = cm.property(cmMap[m][0]); } catch (eP1) {}
+                if (!prop) {
+                    try { prop = cm.property(cmMap[m][1]); } catch (eP2) {}
+                }
+                if (!prop) {
+                    try { prop = cm.property(cmMap[m][2]); } catch (eP3) {}
+                }
+                if (prop && prop.canSetExpression) {
+                    prop.expression = buildLightDirExpr(lightLyr.name, cmMap[m][3]);
+                }
+            }
+        }
+
+        // 2. Levels: clamp negative N*L values to [0, 1] in 16 bpc & 32 bpc
+        var lvl = addEffectSafe(parade, ["ADBE Easy Levels2", "ADBE Pro Levels2", "Levels"]);
+        if (lvl) {
+            try { lvl.property("Clip To Output Black").setValue(1); } catch (eCb) {}
+            try { lvl.property("Clip To Output White").setValue(1); } catch (eCw) {}
+        }
+
+        // 3. Tint: apply 3D light color
+        var safeLight = String(lightLyr.name).replace(/\\/g, "\\\\").replace(/"/g, "\\\"");
+        var tint = addEffectSafe(parade, ["ADBE Tint", "Tint"]);
+        if (tint) {
+            try { tint.property("ADBE Tint-0001").setValue([0, 0, 0, 1]); } catch (eTb) {}
+            try { tint.property("ADBE Tint-0003").setValue(100); } catch (eTa) {}
+            var tintWhite = null;
+            try { tintWhite = tint.property("ADBE Tint-0002"); } catch (eTw1) {}
+            if (!tintWhite) {
+                try { tintWhite = tint.property("Map White To"); } catch (eTw2) {}
+            }
+            if (tintWhite && tintWhite.canSetExpression) {
+                tintWhite.expression = [
+                    "var col = [1, 1, 1, 1];",
+                    "try {",
+                    "  var c = thisComp.layer(\"" + safeLight + "\").lightOption.color;",
+                    "  col = [c[0], c[1], c[2], 1];",
+                    "} catch (e) {}",
+                    "col;"
+                ].join("\n");
+            }
+        }
+
+        // 4. Exposure: apply light intensity & Ambient Fill (%) offset
+        var expFx = addEffectSafe(parade, ["ADBE Exposure2", "Exposure"]);
+        if (expFx) {
+            var expProp = null;
+            try { expProp = expFx.property("ADBE Exposure2-0003"); } catch (eEx1) {}
+            if (!expProp) {
+                try { expProp = expFx.property("Exposure"); } catch (eEx2) {}
+            }
+            if (expProp && expProp.canSetExpression) {
+                expProp.expression = [
+                    "var stops = 0;",
+                    "try {",
+                    "  var L = thisComp.layer(\"" + safeLight + "\");",
+                    "  var intens = L.active ? (L.lightOption.intensity / 100.0) : 0.0;",
+                    "  if (intens <= 0.0001) { stops = -20.0; } else { stops = Math.log(intens) / Math.LN2; }",
+                    "} catch (e) {}",
+                    "stops;"
+                ].join("\n");
+            }
+
+            var offProp = null;
+            try { offProp = expFx.property("ADBE Exposure2-0004"); } catch (eOf1) {}
+            if (!offProp) {
+                try { offProp = expFx.property("Offset"); } catch (eOf2) {}
+            }
+            if (offProp && offProp.canSetExpression) {
+                offProp.expression = [
+                    "var amb = 0.25;",
+                    "try { amb = Math.max(0.0, Math.min(2.0, effect(\"Ambient Fill (%)\")(1) / 100.0)); } catch (e) {}",
+                    "amb;"
+                ].join("\n");
+            }
+        }
+
+        enable3DPassLayers(comp, baseLyr, fxLyr);
+        try {
+            for (var s = 1; s <= comp.numLayers; s++) {
+                comp.layers[s].selected = (comp.layers[s] === fxLyr);
+            }
+        } catch (eSel) {}
+
+        return (
+            "Added '" + RELIGHT_LAYER_NAME + "' linked to '" + lightLyr.name + "'" +
+            (lightInfo.created ? " (created new 3D Point Light)" : "") +
+            ". Select it for Effect Controls, and move the 3D light in X/Y/Z!"
+        );
+    }
+
+    function setLayerAcceptsLights(lyr, accepts) {
+        try {
+            var mat = lyr.property("ADBE Material Options Group");
+            if (mat) {
+                var acc = mat.property("ADBE Accepts Lights");
+                if (acc) {
+                    acc.setValue(accepts ? 1 : 0);
+                }
+            }
+        } catch (eMat) {}
+    }
+
+    function enable3DPassLayers(comp, baseLyr, fxLyr) {
+        if (!comp) {
+            return;
+        }
+        if (baseLyr) {
+            try {
+                baseLyr.threeDLayer = true;
+                setLayerAcceptsLights(baseLyr, true);
+            } catch (eB3) {}
+        }
+
+        var overlayPrefixes = [
+            "fx - 3d normal relight",
+            "controls - 3d relight",
+            "02 - ",
+            "03 - ",
+            "04 - ",
+            "05 - ",
+            "05b - ",
+            "06 - "
+        ];
+
+        for (var i = 1; i <= comp.numLayers; i++) {
+            var lyr = comp.layers[i];
+            if (!lyr || lyr instanceof LightLayer || lyr instanceof CameraLayer) {
+                continue;
+            }
+            var nm = String(lyr.name || "").toLowerCase();
+            if (nm.indexOf("data -") === 0 || nm.indexOf("ref -") === 0 || nm.indexOf("fx - depth dof") === 0) {
+                continue;
+            }
+            if (nm.indexOf("00 - 2.5d clean-plate") === 0) {
+                try {
+                    lyr.threeDLayer = true;
+                    setLayerAcceptsLights(lyr, true);
+                } catch (eCp) {}
+                continue;
+            }
+            var isOverlay = (fxLyr && lyr === fxLyr);
+            if (!isOverlay) {
+                for (var p = 0; p < overlayPrefixes.length; p++) {
+                    if (nm.indexOf(overlayPrefixes[p]) === 0) {
+                        isOverlay = true;
+                        break;
+                    }
+                }
+            }
+            if (isOverlay) {
+                try {
+                    lyr.threeDLayer = true;
+                    setLayerAcceptsLights(lyr, false);
+                    if (baseLyr && lyr !== baseLyr && lyr.parent !== baseLyr) {
+                        lyr.parent = baseLyr;
+                    }
+                } catch (eOv) {}
+            }
+        }
     }
 
     function applyDepthDofLayer(comp) {
@@ -417,8 +807,13 @@
             var importedCount = 0;
             var primaryItem = null;
 
-            for (var i = 0; i < IMPORT_ORDER.length; i++) {
-                var pid = IMPORT_ORDER[i];
+            var importList = CORE_IMPORT_ORDER.slice(0);
+            if (options.importExtraData) {
+                importList = EXTRA_IMPORT_ORDER.concat(CORE_IMPORT_ORDER);
+            }
+
+            for (var i = 0; i < importList.length; i++) {
+                var pid = importList[i];
                 var asset = resolvePassAsset(baseFolder, sceneName, pid, options.preferProres);
                 if (asset) {
                     var fItem = importAssetIntoBin(asset, pid, bin, fpsInput);
@@ -431,6 +826,20 @@
                             primaryItem = fItem;
                         } else if (!primaryItem) {
                             primaryItem = fItem;
+                        }
+                    }
+                }
+            }
+
+            if (!options.importExtraData && !imported.albedo) {
+                var beautyAsset = resolvePassAsset(baseFolder, sceneName, "beauty", options.preferProres);
+                if (beautyAsset) {
+                    var bItem = importAssetIntoBin(beautyAsset, "beauty", bin, fpsInput);
+                    if (bItem) {
+                        imported.beauty = bItem;
+                        importedCount++;
+                        if (!primaryItem) {
+                            primaryItem = bItem;
                         }
                     }
                 }
@@ -533,6 +942,10 @@
                 addCompLayer(comp, exrItem, "01 - Multi-Layer EXR (Use EXtractoR)", BlendingMode.NORMAL, true, 100, false);
             }
 
+            if (options.addNormalRelight && imported.normal) {
+                applyNormalRelightRig(comp);
+            }
+
             if (options.addDepthDof && imported.depth) {
                 applyDepthDofLayer(comp);
             }
@@ -542,7 +955,8 @@
                 "Volmean Studio Comp Ready!\n\n" +
                 "Comp: " + comp.name + " (" + (options.is32Bpc ? "32 bpc" : "16 bpc") + ")\n" +
                 "Imported Passes: " + importedCount + (exrItem ? " + Multi-Layer EXR" : "") + "\n" +
-                "- Use 'DATA - Surface Normals' with Normality / Relight plugins.\n" +
+                "- Move the 3D Point Light in X/Y/Z to relight.\n" +
+                "- Select '" + RELIGHT_LAYER_NAME + "' for Ambient Fill (%) & Flip Y.\n" +
                 "- Use 'DATA - Z-Depth' for Camera Lens Blur DOF."
             );
         } catch (err) {
@@ -614,10 +1028,14 @@
 
         var chkProres = optPanel.add("checkbox", undefined, "Prefer ProRes 4444 (.mov) over PNG sequence");
         chkProres.value = true;
+        var chkExtraData = optPanel.add("checkbox", undefined, "Import extra DATA passes (PBR / RSMB / XYZ)");
+        chkExtraData.value = false;
         var chkExr = optPanel.add("checkbox", undefined, "Import Multi-Layer EXR sequence into bin");
-        chkExr.value = true;
+        chkExr.value = false;
         var chkInvertLine = optPanel.add("checkbox", undefined, "Invert Line Art (Screen blend)");
         chkInvertLine.value = false;
+        var chkRelight = optPanel.add("checkbox", undefined, "Add 3D Normal Relight rig (no plugin)");
+        chkRelight.value = true;
         var chkDof = optPanel.add("checkbox", undefined, "Add Camera Lens Blur DOF adjustment layer");
         chkDof.value = false;
 
@@ -626,12 +1044,17 @@
         buildBtn.preferredSize.height = 32;
 
         var utilGroup = win.add("panel", undefined, "Active Comp Helpers");
-        utilGroup.orientation = "row";
-        utilGroup.alignChildren = ["fill", "center"];
+        utilGroup.orientation = "column";
+        utilGroup.alignChildren = ["fill", "top"];
         utilGroup.spacing = 6;
         utilGroup.margins = 8;
-        var dofBtn = utilGroup.add("button", undefined, "Add Depth DOF");
-        var shyBtn = utilGroup.add("button", undefined, "Toggle DATA Shy");
+        var relightBtn = utilGroup.add("button", undefined, "Add 3D Relight");
+        var utilRow2 = utilGroup.add("group");
+        utilRow2.orientation = "row";
+        utilRow2.alignChildren = ["fill", "center"];
+        utilRow2.spacing = 6;
+        var dofBtn = utilRow2.add("button", undefined, "Add Depth DOF");
+        var shyBtn = utilRow2.add("button", undefined, "Toggle DATA Shy");
 
         function refreshScan() {
             var p = trimStr(folderEdit.text);
@@ -644,45 +1067,90 @@
                 scanInfoTxt.text = "Folder not found on disk.";
                 return;
             }
-            var res = scanFolderPasses(f, chkProres.value);
-            if (res.passes.length === 0 && !res.hasExr) {
+            var res = scanFolderPasses(f, chkProres.value, chkExtraData.value);
+            if (res.passes.length === 0 && !res.hasExr && res.extraCount === 0) {
                 scanInfoTxt.text = "No Volmean Studio passes detected yet in '" + res.sceneName + "'.";
             } else {
-                scanInfoTxt.text = "Detected (" + res.passes.length + " passes" + (res.hasExr ? " + EXR" : "") + "): " + res.passes.join(", ");
+                var skippedNotes = [];
+                if (!chkExtraData.value && res.extraCount > 0) {
+                    skippedNotes.push(res.extraCount + " extra skipped");
+                }
+                if (res.hasExr) {
+                    skippedNotes.push(chkExr.value ? "+ EXR" : "EXR skipped");
+                }
+                scanInfoTxt.text = (
+                    "Detected (" + res.passes.length + " AE passes" +
+                    (skippedNotes.length ? "; " + skippedNotes.join(", ") : "") +
+                    "): " + res.passes.join(", ")
+                );
             }
             try { win.layout.layout(true); } catch (e) {}
         }
 
+        function pickExportFolderDialog() {
+            var cur = trimStr(folderEdit.text) || loadLastExportFolder();
+            if (cur) {
+                var curDir = new Folder(cur);
+                if (curDir.exists) {
+                    return curDir.selectDlg("Select Volmean Studio Export Folder");
+                }
+                if (curDir.parent && curDir.parent.exists) {
+                    return curDir.parent.selectDlg("Select Volmean Studio Export Folder");
+                }
+            }
+            return Folder.selectDialog("Select Volmean Studio Export Folder");
+        }
+
         browseBtn.onClick = function () {
-            var chosen = Folder.selectDialog("Select Volmean Studio Export Folder");
+            var chosen = pickExportFolderDialog();
             if (chosen) {
                 folderEdit.text = chosen.fsName;
+                saveLastExportFolder(chosen.fsName);
                 refreshScan();
             }
         };
 
         chkProres.onClick = refreshScan;
-        folderEdit.onChange = refreshScan;
+        chkExtraData.onClick = refreshScan;
+        chkExr.onClick = refreshScan;
+        folderEdit.onChange = function () {
+            saveLastExportFolder(folderEdit.text);
+            refreshScan();
+        };
 
         buildBtn.onClick = function () {
             var p = trimStr(folderEdit.text);
             if (!p) {
-                var picked = Folder.selectDialog("Select Volmean Studio Export Folder");
+                var picked = pickExportFolderDialog();
                 if (!picked) return;
                 p = picked.fsName;
                 folderEdit.text = p;
                 refreshScan();
             }
+            saveLastExportFolder(p);
             buildRelightComposition({
                 folderPath: p,
                 footageMode: (modeDrop.selection && modeDrop.selection.index === 1) ? "real" : "anime",
                 is32Bpc: Boolean(bpcDrop.selection && bpcDrop.selection.index === 1),
                 fps: fpsEdit.text,
                 preferProres: chkProres.value,
+                importExtraData: chkExtraData.value,
                 importExr: chkExr.value,
                 invertLineart: chkInvertLine.value,
+                addNormalRelight: chkRelight.value,
                 addDepthDof: chkDof.value
             });
+        };
+
+        relightBtn.onClick = function () {
+            app.beginUndoGroup("Volmean Studio - Add 3D Normal Relight");
+            try {
+                var msg = applyNormalRelightRig(app.project ? app.project.activeItem : null);
+                scanInfoTxt.text = msg;
+                alert(msg);
+            } finally {
+                app.endUndoGroup();
+            }
         };
 
         dofBtn.onClick = function () {
@@ -704,6 +1172,12 @@
                 app.endUndoGroup();
             }
         };
+
+        var savedFolder = loadLastExportFolder();
+        if (savedFolder) {
+            folderEdit.text = savedFolder;
+            refreshScan();
+        }
 
         win.onResizing = win.onResize = function () {
             win.layout.resize();

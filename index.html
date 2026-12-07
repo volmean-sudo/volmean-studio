@@ -33,7 +33,7 @@
     "name": "Volmean Studio",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
-    "softwareVersion": "3.10.26",
+    "softwareVersion": "3.10.27",
     "url": "https://volmean-sudo.github.io/volmean-studio/",
     "image": "https://volmean-sudo.github.io/volmean-studio/assets/og-card.png",
     "description": "Local Windows NVIDIA CUDA video-to-VFX pass extraction and 3D relighting workstation running from 4 GB VRAM up to 16 GB+ with zero cloud upload or render credits, exporting 15 editable AOVs to Blender, After Effects, Nuke, and Fusion.",
@@ -62,8 +62,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=3.10.26-4" />
-  <script src="./site-config.js?v=3.10.26-4"></script>
+  <link rel="stylesheet" href="./styles.css?v=3.10.27-1" />
+  <script src="./site-config.js?v=3.10.27-1"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
@@ -104,7 +104,7 @@
           <img src="./assets/app-icon.png" alt="" width="30" height="30" decoding="async" />
         </span>
         <span>Volmean Studio</span>
-        <span id="headerVerBadge" class="brand-ver num">v3.10.26</span>
+        <span id="headerVerBadge" class="brand-ver num">v3.10.27</span>
       </a>
 
       <nav id="siteNav" class="site-nav" aria-label="Primary">
@@ -147,7 +147,7 @@
     <section id="hero" class="hero">
       <div class="container">
         <div class="hero-top">
-          <p class="eyebrow">VOLMEAN STUDIO &middot; <span id="heroVersionTag" class="num">v3.10.26</span></p>
+          <p class="eyebrow">VOLMEAN STUDIO &middot; <span id="heroVersionTag" class="num">v3.10.27</span></p>
           <h1>VFX passes &amp; 3D relighting straight from video.</h1>
           <p class="hero-lead">
             100% local on NVIDIA CUDA &mdash; runs even on 4 GB VRAM with zero cloud upload or render credits. Export directly to Blender, AE, Nuke &amp; Fusion.
@@ -795,9 +795,9 @@
               <h3>Windows Installer</h3>
             </div>
             <div class="installer-meta">
-              <span id="installerVersion" class="ver-tag num">v3.10.26</span>
+              <span id="installerVersion" class="ver-tag num">v3.10.27</span>
               <span id="installerDate" class="num">2026-12-07</span>
-              <span id="installerFilename">Volmean_Studio_v3.10.26_Setup.exe</span>
+              <span id="installerFilename">Volmean_Studio_v3.10.27_Setup.exe</span>
             </div>
             <p id="installerNote" class="price-note">Resumable setup with NVIDIA GPU &amp; disk pre-check.</p>
             <ul class="check-list">
@@ -879,7 +879,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <img class="footer-logo" src="./assets/app-icon.png" alt="" width="20" height="20" decoding="async" />
-        <span>&copy; 2026 Volmean Studio &middot; Republic of Turkey &middot; <span id="footerVersion" class="num">v3.10.26</span></span>
+        <span>&copy; 2026 Volmean Studio &middot; Republic of Turkey &middot; <span id="footerVersion" class="num">v3.10.27</span></span>
       </div>
       <div class="footer-links">
         <button id="footerChangelogBtn" class="footer-link-btn" type="button" data-open-info="changelog">Changelog</button>
@@ -919,7 +919,15 @@
       <div class="modal-body">
         <div id="infoPanelChangelog" class="info-panel" role="tabpanel" aria-labelledby="infoTabChangelog">
           <div class="changelog-entry">
-            <div class="changelog-ver"><span class="num">v3.10.26</span> <span>Latest Release</span></div>
+            <div class="changelog-ver"><span class="num">v3.10.27</span> <span>Latest Release</span></div>
+            <ul class="info-list">
+              <li>Added plugin-free <strong>3D Normal Relight</strong> rig to the After Effects panel (driven by any 3D Point/Spot Light with automatic 3D pass layer parenting and a prominent <code>CONTROLS - 3D Relight</code> layer).</li>
+              <li>Added last export folder memory and lighter default AE imports (skipping heavy extra DATA/EXR passes unless toggled on).</li>
+              <li>Polished Midnight Rose desktop buttons, official topbar icon, and standalone companion packaging.</li>
+            </ul>
+          </div>
+          <div class="changelog-entry">
+            <div class="changelog-ver"><span class="num">v3.10.26</span> <span>Commercial Prep</span></div>
             <ul class="info-list">
               <li>Commercial subscription licensing across up to 2 Windows workstations (7-day periodic online check, 14-day offline grace).</li>
               <li>Midnight Rose glass primary controls and official multi-layer app icon across the desktop workspace and website.</li>
@@ -985,6 +993,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=3.10.26-4"></script>
+  <script src="./app.js?v=3.10.27-1"></script>
 </body>
 </html>
