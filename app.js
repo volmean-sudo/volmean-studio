@@ -56,14 +56,16 @@
     "VOLMEAN STUDIO (COMMERCIAL EDITION) - END-USER LICENSE AGREEMENT (EULA)",
     "Version 1.0 - Seller: Volmean Studio | Contact: volmean@gmail.com | Republic of Turkey",
     "",
-    "1. GRANT OF LICENSE: Install and run on up to two (2) compatible Windows PCs owned or controlled by you (non-concurrent use).",
-    "2. ACTIVATION & OFFLINE GRACE: Periodic online check every 7 days; up to 14 days offline grace.",
-    "3. AI MODELS & OPENRAIL++-M: AI model weights are not sold and download from official public repositories under THIRD_PARTY_NOTICES.md. Marigold weights carry CreativeML OpenRAIL++-M use restrictions.",
-    "4. FFMPEG NOTICE: FFmpeg runs as a separate GPLv3 executable (source available at https://ffmpeg.org or on request via volmean@gmail.com).",
-    "5. OUTPUTS: Passes, 3D meshes, and relit renders you create belong to you.",
+    "1. SUBSCRIPTION LICENSE: Requires an active paid Monthly or Annual subscription on up to two (2) Windows PCs (non-concurrent use). Access locks when cancelled/expired.",
+    "2. ACTIVATION & OFFLINE GRACE: Periodic online check every 7 days and on period expiry; up to 14 days offline grace within an active paid term.",
+    "3. UPDATES: All minor and major updates released while your subscription is active are included at no extra cost.",
+    "4. AI MODELS & OPENRAIL++-M: AI weights download from official public repositories under THIRD_PARTY_NOTICES.md. Marigold weights carry CreativeML OpenRAIL++-M restrictions.",
+    "5. FFMPEG & OUTPUTS: FFmpeg runs as a separate GPLv3 executable (https://ffmpeg.org). Exported passes, meshes, and relit renders belong to you permanently.",
     "",
     "Open EULA.txt alongside this page on HTTP/HTTPS to view the complete verbatim agreement."
   ].join("\n");
+
+  var activeBilling = (pricing.defaultBilling === "monthly") ? "monthly" : "annual";
 
   function byId(id) {
     return document.getElementById(id);
@@ -81,6 +83,57 @@
       depth: src.depth || DEFAULT_PASS_DATA.depth,
       lineart: src.lineart || DEFAULT_PASS_DATA.lineart
     };
+  }
+
+  function getActivePlan() {
+    var plan = (pricing && pricing[activeBilling]) ? pricing[activeBilling] : null;
+    if (plan && typeof plan === "object") return plan;
+    return {
+      amount: pricing.amount || "$59",
+      period: activeBilling === "monthly" ? "/ month" : "/ year",
+      badge: "",
+      note: pricing.label || "Billed automatically \u00b7 cancel anytime via Merchant of Record.",
+      buyUrl: links.buyUrl || ""
+    };
+  }
+
+  function applyBillingUI() {
+    var mBtn = byId("billingMonthlyBtn");
+    var aBtn = byId("billingAnnualBtn");
+    if (mBtn) mBtn.setAttribute("aria-pressed", activeBilling === "monthly" ? "true" : "false");
+    if (aBtn) aBtn.setAttribute("aria-pressed", activeBilling === "annual" ? "true" : "false");
+
+    var plan = getActivePlan();
+    var priceRow = byId("priceRow");
+    var heroBuyBtn = byId("heroBuyBtn");
+    if (pricing.showPrice === false) {
+      if (priceRow) priceRow.style.display = "none";
+      if (heroBuyBtn) heroBuyBtn.textContent = "Start Subscription";
+    } else {
+      if (priceRow) priceRow.style.display = "";
+      if (byId("priceAmount") && plan.amount) byId("priceAmount").textContent = plan.amount;
+      if (byId("pricePeriod")) byId("pricePeriod").textContent = plan.period || "";
+      if (byId("priceCurrency") && pricing.currency) byId("priceCurrency").textContent = pricing.currency;
+
+      var badgeEl = byId("priceBadge");
+      if (badgeEl) {
+        if (plan.badge) {
+          badgeEl.textContent = plan.badge;
+          badgeEl.hidden = false;
+        } else {
+          badgeEl.hidden = true;
+        }
+      }
+      var heroSpan = byId("heroPriceSpan");
+      if (heroSpan && plan.amount) {
+        heroSpan.textContent = plan.amount + (activeBilling === "monthly" ? "/mo" : "/yr");
+      }
+    }
+
+    if (byId("priceLabel") && plan.note) {
+      byId("priceLabel").textContent = plan.note;
+    }
+    bindActionUrls();
   }
 
   function hydrateConfig() {
@@ -105,20 +158,6 @@
       byId("installerSha").textContent = installer.sha256;
     }
 
-    var priceRow = byId("priceRow");
-    var heroBuyBtn = byId("heroBuyBtn");
-    if (pricing.showPrice === false) {
-      if (priceRow) priceRow.style.display = "none";
-      if (heroBuyBtn) heroBuyBtn.textContent = "Buy Commercial License";
-    } else {
-      if (byId("priceAmount") && pricing.amount) byId("priceAmount").textContent = pricing.amount;
-      if (byId("heroPriceSpan") && pricing.amount) byId("heroPriceSpan").textContent = pricing.amount;
-      if (byId("priceCurrency") && pricing.currency) byId("priceCurrency").textContent = pricing.currency;
-    }
-
-    if (byId("priceLabel") && pricing.label) {
-      byId("priceLabel").textContent = pricing.label + " — no monthly subscription.";
-    }
     if (byId("licenseSeats") && pricing.seats) byId("licenseSeats").textContent = pricing.seats;
     if (byId("licenseGrace") && pricing.offlineGrace) byId("licenseGrace").textContent = pricing.offlineGrace;
     if (byId("licenseUpdates") && pricing.updates) byId("licenseUpdates").textContent = pricing.updates;
@@ -156,7 +195,7 @@
       }
     });
 
-    bindActionUrls();
+    applyBillingUI();
   }
 
   function openLinkNotice(kind) {
@@ -167,10 +206,10 @@
 
     if (kind === "buy") {
       title.textContent = "Checkout Link Pending";
-      body.innerHTML = "The commercial purchase checkout URL is not configured yet in <code>site-config.js</code> (<code>links.buyUrl</code>). Once Gumroad or Polar checkout is linked, this button opens checkout directly.";
+      body.innerHTML = "The subscription checkout URL for this plan is not configured yet in <code>site-config.js</code> (<code>pricing." + activeBilling + ".buyUrl</code>). Once Gumroad or Polar checkout is linked, this button opens checkout directly.";
     } else {
       title.textContent = "Installer Link Pending";
-      body.innerHTML = "The Windows <code>Setup.exe</code> download URL is not configured yet in <code>site-config.js</code> (<code>links.downloadInstallerUrl</code>). Add your release URL or enable <code>links.manifestUrl</code> to point directly to your latest build.";
+      body.innerHTML = "The Windows <code>Setup.exe</code> download URL is not configured yet in <code>site-config.js</code> (<code>links.downloadInstallerUrl</code>). Add your Cloudflare R2 release URL or enable <code>links.manifestUrl</code> to point directly to your latest build.";
     }
     modal.hidden = false;
     var closeBtn = byId("closeNoticeBtn");
@@ -178,7 +217,8 @@
   }
 
   function bindActionUrls() {
-    var buyUrl = (links.buyUrl || "").trim();
+    var plan = getActivePlan();
+    var buyUrl = (plan.buyUrl || links.buyUrl || "").trim();
     var dlUrl = (links.downloadInstallerUrl || "").trim();
 
     ["navBuyBtn", "heroBuyBtn", "buyLicenseBtn"].forEach(function (id) {
@@ -426,9 +466,23 @@
     });
   }
 
+  function initBillingSwitch() {
+    var buttons = document.querySelectorAll(".billing-btn");
+    if (!buttons.length) return;
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var plan = btn.getAttribute("data-billing");
+        if (plan !== "monthly" && plan !== "annual") return;
+        activeBilling = plan;
+        applyBillingUI();
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     hydrateConfig();
     trySyncManifest();
+    initBillingSwitch();
     initWipeInspector();
     initModeSwitcher();
     initCopySha();

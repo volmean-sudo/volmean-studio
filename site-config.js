@@ -1,8 +1,8 @@
 /**
  * Volmean Studio Website Configuration
  * ---------------------------------------------------------------------------
- * Update this single file when your checkout page, installer URL, release
- * version, or showcase test images change.
+ * Update this single file when your checkout links, pricing, installer URL,
+ * release version, or showcase test images change.
  * Leave `buyUrl` or `downloadInstallerUrl` empty ("") before launch to show
  * visitors a clean "coming soon / contact support" modal.
  */
@@ -13,21 +13,34 @@ window.VOLMEAN_SITE_CONFIG = {
 
   pricing: {
     showPrice: true,
-    amount: "$49",
+    defaultBilling: "annual", // "annual" | "monthly"
     currency: "USD",
-    label: "One-time commercial license",
+    monthly: {
+      amount: "$7",
+      period: "/ month",
+      badge: "",
+      note: "Billed monthly \u00b7 cancel anytime via Gumroad / Merchant of Record",
+      buyUrl: ""
+    },
+    annual: {
+      amount: "$59",
+      period: "/ year",
+      badge: "Save 30%",
+      note: "Billed annually (~$4.92/mo) \u00b7 cancel anytime via Gumroad / Merchant of Record",
+      buyUrl: ""
+    },
     seats: "Up to 2 Windows PCs (non-concurrent)",
-    offlineGrace: "14-day offline grace period",
-    updates: "Free 3.x updates included"
+    offlineGrace: "14-day offline grace within your active subscription",
+    updates: "All updates (3.x, 4.x+) included while subscribed"
   },
 
   links: {
-    // Example: "https://volmean.gumroad.com/l/volmean-studio"
+    // Fallback checkout URL if plan-specific pricing.monthly/annual.buyUrl is blank
     buyUrl: "",
-    // Example: "https://cdn.volmeanstudio.com/releases/Volmean_Studio_v3.10.25_Setup.exe"
+    // Example: "https://updates.volmeanstudio.com/Volmean_Studio_v3.10.25_Setup.exe"
     downloadInstallerUrl: "",
-    // Optional: Public URL of your latest_commercial.json manifest for live version/SHA-256 sync
-    // Example: "./latest_commercial.json" or "https://cdn.volmeanstudio.com/latest_commercial.json"
+    // Optional: Public Cloudflare R2 / CDN URL of latest_commercial.json for live version/SHA-256 sync
+    // Example: "https://updates.volmeanstudio.com/latest_commercial.json"
     manifestUrl: "",
     supportEmail: "volmean@gmail.com"
   },
@@ -42,8 +55,8 @@ window.VOLMEAN_SITE_CONFIG = {
   showcase: {
     // Set to true once real Volmean Studio test captures are placed in assets/
     isRealCapture: false,
-    badge: "ILLUSTRATIVE PREVIEW · REAL APP CAPTURES PENDING",
-    disclaimer: "Illustrative preview artwork — real unretouched Volmean Studio test renders will replace these frames before launch.",
+    badge: "ILLUSTRATIVE PREVIEW \u00b7 REAL APP CAPTURES PENDING",
+    disclaimer: "Illustrative preview artwork \u2014 real unretouched Volmean Studio test renders will replace these frames before launch.",
     leftLabel: "3D Relit Beauty",
     baseImg: "./assets/hero-beauty.jpg",
     baseAlt: "Volmean Studio illustrative anime character 3D relit preview frame",

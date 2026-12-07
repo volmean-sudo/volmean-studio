@@ -8,17 +8,21 @@ terms of this End-User License Agreement ("Agreement"). If you do not agree to
 these terms, cancel installation and do not install or use the Software.
 
 ================================================================================
-1. GRANT OF LICENSE
+1. GRANT OF SUBSCRIPTION LICENSE
 ================================================================================
-Subject to payment of the applicable fee and compliance with this Agreement,
-Seller grants you a limited, non-exclusive, non-transferable, non-sublicensable
-license to install and run the Software on up to two (2) compatible Windows
-computers owned or controlled by you, provided the Software is not used
-concurrently on more than one device under a single-user license.
+Subject to an active paid Monthly or Annual subscription and compliance with
+this Agreement, Seller grants you a limited, non-exclusive, non-transferable,
+non-sublicensable, revocable subscription license to install and run the
+Software on up to two (2) compatible Windows computers owned or controlled by
+you, provided the Software is not used concurrently on more than one device
+under a single-user subscription.
 
 You may use the Software for both personal and commercial VFX, compositing, 3D,
-film, animation, and video production work, subject to the Third-Party Component
-terms in Section 6.
+film, animation, and video production work while your subscription is active,
+subject to the Third-Party Component terms in Section 6. When your subscription
+expires, lapses, is refunded, or is terminated, your right to run the Software
+ends and access to the Software locks automatically; files previously exported by
+you under Section 6.7 remain yours.
 
 ================================================================================
 2. LICENSE RESTRICTIONS
@@ -29,44 +33,53 @@ You may NOT:
 (b) share, publish, transfer, or sell your License Key to any other person or
     organization;
 (c) bypass, disable, spoof, patch, or tamper with license verification,
-    machine activation limits, offline grace controls, or compiled binary
-    integrity checks;
+    subscription expiry checks, machine activation limits, offline grace
+    controls, or compiled binary integrity checks;
 (d) decompile, disassemble, or reverse engineer the compiled binaries of the
     Software, except strictly to the extent expressly permitted by applicable
     mandatory law.
 
 ================================================================================
-3. LICENSE KEYS, ACTIVATION & VERIFICATION
+3. SUBSCRIPTION KEYS, ACTIVATION & VERIFICATION
 ================================================================================
-3.1 Online Activation. The Commercial Edition requires a valid License Key upon
-    first launch (no unactivated trial mode). Activation checks your key against
-    Seller's designated licensing provider (such as Gumroad or Polar) and binds
-    an activation count or device identifier for your workstation.
+3.1 Online Activation. The Commercial Edition requires an active subscription
+    License Key upon first launch (no unactivated trial mode). Activation
+    checks your key against Seller's designated licensing provider (such as
+    Gumroad or Polar) and binds an activation count or device identifier for
+    your workstation.
 
 3.2 Periodic Verification & Offline Grace Period. The Software periodically
-    re-verifies the License Key online (typically every 7 days) and allows up to
-    14 days of offline grace use when an internet connection is unavailable,
-    provided system time has not been manipulated.
+    re-verifies your subscription status online (typically every 7 days and when
+    a billing period expires) and allows up to 14 days of offline grace use
+    within your active paid subscription term when an internet connection is
+    unavailable, provided system time has not been manipulated. Offline grace
+    never extends past an expired subscription end date.
 
-3.3 Revocation. Seller may revoke or deactivate a License Key if the underlying
-    purchase is refunded, disputed, or charged back, if device activation limits
-    are abused or shared publicly, or if you breach this Agreement.
+3.3 Cancellation, Expiration & Revocation. You may cancel auto-renewal at any
+    time via our Merchant of Record; your subscription remains active through
+    the end of the current paid billing period, after which the Software stops
+    opening until renewed. Seller may revoke or deactivate a License Key
+    immediately if the underlying payment fails or is refunded, disputed, or
+    charged back, if device activation limits are abused, or if you breach this
+    Agreement.
 
 ================================================================================
 4. UPDATES & SUPPORT
 ================================================================================
-Minor updates, bug fixes, and compatibility patches for the purchased major
-release series may be provided through the built-in updater or installer at
-Seller's discretion. Support requests may include an optional diagnostic support
-file generated by the Software (which excludes footage, exports, and access keys).
+All software updates, feature releases, bug fixes, and compatibility patches
+released during your active subscription term are included at no additional
+charge through the built-in updater or installer. Support requests may include
+an optional diagnostic support file generated by the Software (which excludes
+footage, exports, and access keys).
 
 ================================================================================
-5. PAYMENTS, TAXES & REFUNDS (MERCHANT OF RECORD)
+5. BILLING, TAXES & REFUNDS (MERCHANT OF RECORD)
 ================================================================================
-Purchases, sales tax / VAT collection, invoicing, and refund requests are
-processed by Seller's designated Merchant of Record (e.g., Gumroad). Refunds are
-governed by the Merchant of Record's stated refund policy; upon refund, dispute,
-or chargeback, the corresponding License Key is automatically deactivated.
+Recurring monthly or annual billing, sales tax / VAT collection, invoicing,
+cancellations, and refund requests are processed by Seller's designated Merchant
+of Record (e.g., Gumroad). Refunds are governed by the Merchant of Record's
+stated refund policy; upon refund, non-payment, dispute, or chargeback, the
+corresponding License Key is automatically deactivated.
 
 ================================================================================
 6. THIRD-PARTY COMPONENTS & AI MODELS

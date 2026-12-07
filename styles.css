@@ -919,10 +919,43 @@ input {
   margin-bottom: 24px;
 }
 
+.billing-switch {
+  display: inline-flex;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 4px;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.billing-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--tx-2);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.billing-btn:hover {
+  color: var(--tx-1);
+}
+
+.billing-btn[aria-pressed="true"] {
+  background: var(--acc-soft);
+  color: var(--tx-1);
+}
+
 .price-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px 10px;
   margin: 14px 0 6px;
 }
 
@@ -934,10 +967,30 @@ input {
   color: var(--tx-1);
 }
 
+.price-period {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tx-2);
+}
+
 .price-currency {
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--tx-3);
+}
+
+.price-save {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--acc);
+  background: var(--acc-soft);
+  border: 1px solid rgba(var(--acc-rgb), 0.3);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.price-save[hidden] {
+  display: none;
 }
 
 .price-note {
