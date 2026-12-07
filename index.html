@@ -62,8 +62,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=3.10.26-2" />
-  <script src="./site-config.js?v=3.10.26-2"></script>
+  <link rel="stylesheet" href="./styles.css?v=3.10.26-3" />
+  <script src="./site-config.js?v=3.10.26-3"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
@@ -219,7 +219,7 @@
 
             <div class="relight-stage-col">
               <div class="relight-canvas-wrap">
-                <canvas id="relightDemoCanvas" width="320" height="320" role="img" aria-label="Interactive 3D relighting and OpenGL normal, Z-Depth, and AO shader demo"></canvas>
+                <canvas id="relightDemoCanvas" width="360" height="360" role="img" aria-label="Interactive 3D anime character relighting and OpenGL normal, Z-Depth, and AO pass demo"></canvas>
                 <span id="relightStageBadge" class="relight-badge">3D RELIT &middot; DRAG LIGHT</span>
               </div>
               <div class="relight-controls">
@@ -241,14 +241,14 @@
                     <span>Amber</span>
                   </button>
                 </div>
-                <div id="relightReadout" class="relight-readout mono num">Key Light (-0.42, +0.44, +0.79)</div>
+                <div id="relightReadout" class="relight-readout mono num">Key Light (-0.79, +0.36, +0.50)</div>
               </div>
             </div>
           </div>
 
           <div class="pipeline-hub-foot">
-            <div id="pipelineFootNote"><strong>Interactive Shader</strong> &mdash; Drag orb to move 3D light or switch passes.</div>
-            <div class="mono pipeline-foot-tag">REAL GPU CAPTURES AT LAUNCH</div>
+            <div id="pipelineFootNote"><strong>Interactive Anime Shader</strong> &mdash; Drag light across character or switch passes.</div>
+            <div class="mono pipeline-foot-tag">ANIME / 2D PROFILE DEMO</div>
           </div>
         </div>
       </div>
@@ -985,6 +985,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=3.10.26-2"></script>
+  <script src="./app.js?v=3.10.26-3"></script>
 </body>
 </html>

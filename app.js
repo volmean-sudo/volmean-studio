@@ -356,93 +356,40 @@
     var imgData = ctx.createImageData(W, H);
     var pixels = imgData.data;
 
-    // Precompute analytical look-dev geometry buffer (OpenGL +Y up normals)
     var count = W * H;
+    var bufBaseR = new Float32Array(count);
+    var bufBaseG = new Float32Array(count);
+    var bufBaseB = new Float32Array(count);
+    var bufInk = new Float32Array(count);
     var bufNx = new Float32Array(count);
     var bufNy = new Float32Array(count);
     var bufNz = new Float32Array(count);
+    var bufRelitNx = new Float32Array(count);
+    var bufRelitNy = new Float32Array(count);
+    var bufRelitNz = new Float32Array(count);
     var bufDepth = new Float32Array(count);
     var bufAo = new Float32Array(count);
     var bufAlpha = new Float32Array(count);
-    var bufCore = new Uint8Array(count);
 
     var cx = W * 0.5;
-    var cy = H * 0.49;
-    var R = Math.min(W, H) * 0.365;
-    var invR = 1 / R;
-
-    for (var py = 0; py < H; py++) {
-      var yUp = (cy - py) * invR;
-      for (var px = 0; px < W; px++) {
-        var idx = py * W + px;
-        var x = (px - cx) * invR;
-        var r2 = x * x + yUp * yUp;
-        var r = Math.sqrt(r2);
-
-        if (r >= 1.0) {
-          var sx = (px - cx) / (R * 1.15);
-          var sy = (py - (cy + R * 1.08)) / (R * 0.24);
-          var sDist = Math.sqrt(sx * sx + sy * sy);
-          bufAlpha[idx] = 0;
-          bufAo[idx] = sDist < 1.0 ? Math.max(0.28, 1.0 - (1.0 - sDist * sDist) * 0.62) : 1.0;
-          continue;
-        }
-
-        var edgePx = (1.0 - r) * R;
-        bufAlpha[idx] = Math.min(1.0, Math.max(0.0, edgePx / 1.5));
-
-        var z = Math.sqrt(Math.max(0.0001, 1.0 - r2));
-        var nx = x;
-        var ny = yUp;
-        var nz = z;
-
-        var grooveCenter = 0.60;
-        var grooveWidth = 0.085;
-        var dGroove = (r - grooveCenter) / grooveWidth;
-        var ao = 0.86 + 0.14 * nz;
-        var zOffset = 0;
-
-        if (r < 0.52) {
-          bufCore[idx] = 1;
-          zOffset = 0.035;
-        }
-
-        if (Math.abs(dGroove) < 1.0 && r > 0.001) {
-          var gProfile = Math.cos(dGroove * Math.PI * 0.5);
-          var gSlope = -Math.sin(dGroove * Math.PI * 0.5) * 0.62;
-          var rx = x / r;
-          var ry = yUp / r;
-          nx += rx * gSlope;
-          ny += ry * gSlope;
-          nz = Math.max(0.15, nz - gProfile * 0.18);
-          ao *= 1.0 - gProfile * gProfile * 0.44;
-          zOffset -= gProfile * 0.06;
-        }
-
-        var nLen = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
-        bufNx[idx] = nx / nLen;
-        bufNy[idx] = ny / nLen;
-        bufNz[idx] = nz / nLen;
-
-        ao *= 0.72 + 0.28 * Math.pow(nz, 0.45);
-        bufAo[idx] = Math.max(0.14, Math.min(1.0, ao));
-        bufDepth[idx] = Math.max(0.05, Math.min(1.0, 0.28 + 0.68 * z + zOffset));
-      }
-    }
+    var cy = H * 0.5;
+    var reachX = W * 0.44;
+    var reachY = H * 0.44;
+    var texturesReady = false;
 
     var state = {
       mode: "relit",
       lightColor: "#f4a7c9",
-      lx: -0.42,
-      ly: 0.44,
-      lz: 0.79,
+      lx: -0.79,
+      ly: 0.36,
+      lz: 0.50,
       dragging: false
     };
 
     var MODE_COPY = {
       relit: {
         badge: "3D RELIT \u00b7 DRAG LIGHT",
-        foot: "<strong>Interactive Shader</strong> &mdash; Drag orb to move 3D light or switch passes."
+        foot: "<strong>Interactive Anime Shader</strong> &mdash; Drag light across character or switch passes."
       },
       normal: {
         badge: "OPENGL NORMAL (+Y UP)",
@@ -457,6 +404,45 @@
         foot: "<strong>Ambient Occlusion</strong> &mdash; Soft cavity &amp; contact shadows ready for comp."
       }
     };
+
+    function buildSphereFallback() {
+      var R = Math.min(W, H) * 0.365;
+      var invR = 1 / R;
+      for (var py = 0; py < H; py++) {
+        var yUp = (cy - py) * invR;
+        for (var px = 0; px < W; px++) {
+          var idx = py * W + px;
+          var x = (px - cx) * invR;
+          var r2 = x * x + yUp * yUp;
+          var r = Math.sqrt(r2);
+          if (r >= 1.0) {
+            bufAlpha[idx] = 0;
+            bufAo[idx] = 1.0;
+            continue;
+          }
+          var edgePx = (1.0 - r) * R;
+          bufAlpha[idx] = Math.min(1.0, Math.max(0.0, edgePx / 1.5));
+          var z = Math.sqrt(Math.max(0.0001, 1.0 - r2));
+          var nLen = Math.sqrt(x * x + yUp * yUp + z * z) || 1;
+          var nx = x / nLen;
+          var ny = yUp / nLen;
+          var nz = z / nLen;
+          bufNx[idx] = nx;
+          bufNy[idx] = ny;
+          bufNz[idx] = nz;
+          bufRelitNx[idx] = nx;
+          bufRelitNy[idx] = ny;
+          bufRelitNz[idx] = nz;
+          bufBaseR[idx] = r < 0.52 ? 0.24 : 0.17;
+          bufBaseG[idx] = r < 0.52 ? 0.27 : 0.21;
+          bufBaseB[idx] = r < 0.52 ? 0.38 : 0.31;
+          bufInk[idx] = 0;
+          bufAo[idx] = Math.max(0.25, 0.72 + 0.28 * Math.pow(nz, 0.45));
+          bufDepth[idx] = Math.max(0.05, Math.min(1.0, 0.28 + 0.68 * z));
+        }
+      }
+      texturesReady = true;
+    }
 
     function updateReadout() {
       if (badgeEl && MODE_COPY[state.mode]) {
@@ -482,111 +468,127 @@
       var lx = state.lx;
       var ly = state.ly;
       var lz = state.lz;
-
-      var hx = lx;
-      var hy = ly;
-      var hz = lz + 1.0;
-      var hLen = Math.sqrt(hx * hx + hy * hy + hz * hz) || 1;
-      hx /= hLen;
-      hy /= hLen;
-      hz /= hLen;
-
-      var rxL = 0.55;
-      var ryL = 0.45;
-      var rzL = -0.70;
+      var gx = cx + lx * reachX;
+      var gy = cy - ly * reachY;
+      var ptZ = lz * W * 0.65;
 
       for (var i = 0; i < count; i++) {
         var p = i * 4;
-        var a = bufAlpha[i];
+        var py = Math.floor(i / W);
+        var px = i - py * W;
 
-        if (a <= 0.001) {
-          var py = Math.floor(i / W);
-          var px = i - py * W;
-          var bgDist = Math.hypot(px - cx, py - cy) / (W * 0.55);
-          var vig = Math.max(0.0, 1.0 - bgDist);
-          var floorAO = bufAo[i];
-          var bgR = (8 + vig * 12) * floorAO;
-          var bgG = (13 + vig * 16) * floorAO;
-          var bgB = (25 + vig * 28) * floorAO;
-          if (state.mode === "depth" || state.mode === "ao") {
-            bgR = bgG = bgB = (state.mode === "ao" ? 18 * floorAO : 8 + vig * 6);
-          } else if (state.mode === "normal") {
-            bgR = 11; bgG = 15; bgB = 28;
-          }
-          pixels[p] = bgR;
-          pixels[p + 1] = bgG;
-          pixels[p + 2] = bgB;
+        var bgR, bgG, bgB;
+        if (state.mode === "normal") {
+          bgR = 11; bgG = 15; bgB = 28;
+        } else if (state.mode === "depth") {
+          bgR = 8; bgG = 12; bgB = 22;
+        } else if (state.mode === "ao") {
+          bgR = 16; bgG = 21; bgB = 34;
+        } else {
+          var gDist = Math.max(0.0, 1.0 - Math.hypot(px - gx, py - gy) / (W * 0.68));
+          var gGlow = gDist * gDist * 0.24;
+          bgR = 10 + gGlow * lRgb[0] * 170;
+          bgG = 14 + gGlow * lRgb[1] * 170;
+          bgB = 26 + gGlow * lRgb[2] * 195;
+        }
+
+        if (!texturesReady) {
+          pixels[p] = Math.min(255, bgR);
+          pixels[p + 1] = Math.min(255, bgG);
+          pixels[p + 2] = Math.min(255, bgB);
           pixels[p + 3] = 255;
           continue;
         }
 
-        var nx = bufNx[i];
-        var ny = bufNy[i];
-        var nz = bufNz[i];
-        var ao = bufAo[i];
+        var a = bufAlpha[i];
+        if (a <= 0.004) {
+          pixels[p] = Math.min(255, bgR);
+          pixels[p + 1] = Math.min(255, bgG);
+          pixels[p + 2] = Math.min(255, bgB);
+          pixels[p + 3] = 255;
+          continue;
+        }
 
         var outR, outG, outB;
         if (state.mode === "normal") {
-          outR = (nx * 0.5 + 0.5) * 255;
-          outG = (ny * 0.5 + 0.5) * 255;
-          outB = (nz * 0.5 + 0.5) * 255;
+          outR = (bufNx[i] * 0.5 + 0.5) * 255;
+          outG = (bufNy[i] * 0.5 + 0.5) * 255;
+          outB = (bufNz[i] * 0.5 + 0.5) * 255;
         } else if (state.mode === "depth") {
-          var dv = Math.pow(bufDepth[i], 0.92) * 245;
+          var dv = Math.pow(bufDepth[i], 0.92) * 246;
           outR = dv;
           outG = dv * 0.99;
           outB = dv * 1.02;
         } else if (state.mode === "ao") {
-          var av = Math.pow(ao, 1.15) * 244;
+          var av = Math.pow(bufAo[i], 1.15) * 246;
           outR = av;
           outG = av;
           outB = av;
         } else {
-          var isCore = bufCore[i] === 1;
-          var baseR = isCore ? 0.16 : 0.11;
-          var baseG = isCore ? 0.19 : 0.15;
-          var baseB = isCore ? 0.28 : 0.23;
+          var rx = bufRelitNx[i];
+          var ry = bufRelitNy[i];
+          var rz = bufRelitNz[i];
+          var ao = bufAo[i];
+          var ink = bufInk[i];
 
-          var nDotL = Math.max(0.0, nx * lx + ny * ly + nz * lz);
-          var nDotH = Math.max(0.0, nx * hx + ny * hy + nz * hz);
-          var specPow = isCore ? 56.0 : 28.0;
-          var specGain = isCore ? 0.85 : 0.42;
-          var spec = Math.pow(nDotH, specPow) * specGain;
+          var pdx = gx - px;
+          var pdy = py - gy;
+          var pdz = ptZ - bufDepth[i] * W * 0.28;
+          var pDist = Math.hypot(pdx, pdy, pdz) || 1;
+          var effLx = lx * 0.55 + (pdx / pDist) * 0.45;
+          var effLy = ly * 0.55 + (pdy / pDist) * 0.45;
+          var effLz = lz * 0.55 + (pdz / pDist) * 0.45;
+          var effLen = Math.hypot(effLx, effLy, effLz) || 1;
+          effLx /= effLen;
+          effLy /= effLen;
+          effLz /= effLen;
 
-          var fresnel = Math.pow(Math.max(0.0, 1.0 - nz), 3.0);
-          var rimNdot = Math.max(0.0, 0.35 + 0.65 * (nx * rxL + ny * ryL + nz * rzL));
-          var rim = fresnel * rimNdot * 0.65;
+          var hx = effLx;
+          var hy = effLy;
+          var hz = effLz + 1.0;
+          var hLen = Math.hypot(hx, hy, hz) || 1;
+          hx /= hLen;
+          hy /= hLen;
+          hz /= hLen;
 
-          var amb = (0.18 + 0.10 * (ny * 0.5 + 0.5)) * ao;
-          var diff = nDotL * (0.45 + 0.55 * ao) * 1.05;
+          var atten = Math.max(0.72, Math.min(1.28, 1.24 - (pDist / W) * 0.56));
+          var nDotL = rx * effLx + ry * effLy + rz * effLz;
+          var wrapDiff = Math.pow(Math.max(0.0, (nDotL + 0.22) / 1.22), 1.15) * (0.42 + 0.58 * ao) * atten;
+          var nDotH = Math.max(0.0, rx * hx + ry * hy + rz * hz);
+          var spec = Math.pow(nDotH, 26.0) * 0.42 * ao * atten * (1.0 - ink * 0.85);
 
-          var cR = baseR * amb + baseR * diff * lRgb[0] * 1.8 + spec * lRgb[0] + rim * 0.38;
-          var cG = baseG * amb + baseG * diff * lRgb[1] * 1.8 + spec * lRgb[1] + rim * 0.52;
-          var cB = baseB * amb + baseB * diff * lRgb[2] * 1.8 + spec * lRgb[2] + rim * 0.82;
+          var fresnel = Math.pow(Math.max(0.0, 1.0 - rz), 2.4);
+          var rimBias = Math.max(0.0, 0.25 + 0.75 * (rx * lx + ry * ly + 0.35));
+          var rim = fresnel * rimBias * 0.62 * atten * (1.0 - ink * 0.75);
 
-          cR = Math.pow(cR / (1.0 + cR * 0.45), 0.86);
-          cG = Math.pow(cG / (1.0 + cG * 0.45), 0.86);
-          cB = Math.pow(cB / (1.0 + cB * 0.45), 0.86);
+          var bR = bufBaseR[i];
+          var bG = bufBaseG[i];
+          var bB = bufBaseB[i];
+          var inkKeep = 1.0 - ink * 0.35;
+          var diffGain = wrapDiff * 1.48;
+
+          var cR = (bR * 0.26 * ao + bR * diffGain * lRgb[0]) * inkKeep + spec * lRgb[0] + rim * lRgb[0];
+          var cG = (bG * 0.30 * ao + bG * diffGain * lRgb[1]) * inkKeep + spec * lRgb[1] + rim * lRgb[1];
+          var cB = (bB * 0.40 * ao + bB * diffGain * lRgb[2]) * inkKeep + spec * lRgb[2] + rim * lRgb[2];
+
+          cR = Math.pow(cR / (1.0 + cR * 0.32), 0.92);
+          cG = Math.pow(cG / (1.0 + cG * 0.32), 0.92);
+          cB = Math.pow(cB / (1.0 + cB * 0.32), 0.92);
 
           outR = cR * 255;
           outG = cG * 255;
           outB = cB * 255;
         }
 
-        var bgR2 = state.mode === "normal" ? 11 : (state.mode === "ao" ? 18 : 14);
-        var bgG2 = state.mode === "normal" ? 15 : (state.mode === "ao" ? 18 : 20);
-        var bgB2 = state.mode === "normal" ? 28 : (state.mode === "ao" ? 18 : 34);
-
-        pixels[p] = Math.min(255, Math.max(0, outR * a + bgR2 * (1 - a)));
-        pixels[p + 1] = Math.min(255, Math.max(0, outG * a + bgG2 * (1 - a)));
-        pixels[p + 2] = Math.min(255, Math.max(0, outB * a + bgB2 * (1 - a)));
+        pixels[p] = Math.min(255, Math.max(0, outR * a + bgR * (1 - a)));
+        pixels[p + 1] = Math.min(255, Math.max(0, outG * a + bgG * (1 - a)));
+        pixels[p + 2] = Math.min(255, Math.max(0, outB * a + bgB * (1 - a)));
         pixels[p + 3] = 255;
       }
 
       ctx.putImageData(imgData, 0, 0);
 
       if (state.mode === "relit") {
-        var gx = cx + state.lx * R * 0.92;
-        var gy = cy - state.ly * R * 0.92;
         ctx.save();
         var grad = ctx.createRadialGradient(gx, gy, 2, gx, gy, 18);
         grad.addColorStop(0, state.lightColor);
@@ -608,6 +610,102 @@
       }
     }
 
+    function decodeAnimeTextures(albedoImg, normalImg, mapsImg) {
+      try {
+        var off = document.createElement("canvas");
+        off.width = W;
+        off.height = H;
+        var octx = off.getContext("2d", { willReadFrequently: true }) || off.getContext("2d");
+        if (!octx) throw new Error("No 2d context");
+
+        octx.clearRect(0, 0, W, H);
+        octx.drawImage(albedoImg, 0, 0, W, H);
+        var aData = octx.getImageData(0, 0, W, H).data;
+
+        octx.clearRect(0, 0, W, H);
+        octx.drawImage(normalImg, 0, 0, W, H);
+        var nData = octx.getImageData(0, 0, W, H).data;
+
+        octx.clearRect(0, 0, W, H);
+        octx.drawImage(mapsImg, 0, 0, W, H);
+        var mData = octx.getImageData(0, 0, W, H).data;
+
+        for (var i = 0; i < count; i++) {
+          var p = i * 4;
+          var br = aData[p] / 255;
+          var bg = aData[p + 1] / 255;
+          var bb = aData[p + 2] / 255;
+          bufBaseR[i] = br;
+          bufBaseG[i] = bg;
+          bufBaseB[i] = bb;
+          var lum = 0.299 * br + 0.587 * bg + 0.114 * bb;
+          bufInk[i] = lum < 0.16 ? Math.min(1.0, (0.16 - lum) / 0.12) : 0.0;
+
+          var nx = (nData[p] / 127.5) - 1.0;
+          var ny = (nData[p + 1] / 127.5) - 1.0;
+          var nz = Math.max(0.08, (nData[p + 2] / 127.5) - 1.0);
+          var nLen = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen;
+          ny /= nLen;
+          nz /= nLen;
+          bufNx[i] = nx;
+          bufNy[i] = ny;
+          bufNz[i] = nz;
+
+          var rnx = nx * 1.38;
+          var rny = ny * 1.38;
+          var rLen = Math.hypot(rnx, rny, nz) || 1;
+          bufRelitNx[i] = rnx / rLen;
+          bufRelitNy[i] = rny / rLen;
+          bufRelitNz[i] = nz / rLen;
+
+          bufDepth[i] = mData[p] / 255;
+          bufAo[i] = mData[p + 1] / 255;
+          bufAlpha[i] = mData[p + 2] / 255;
+        }
+        texturesReady = true;
+        renderFrame();
+      } catch (err) {
+        buildSphereFallback();
+        renderFrame();
+      }
+    }
+
+    function loadAnimeTextures() {
+      var inlineAssets = window.__VOLMEAN_DEMO_ASSETS__ || {};
+      var srcs = {
+        albedo: inlineAssets.albedo || "./assets/demo-anime-albedo.jpg?v=3.10.26-3",
+        normal: inlineAssets.normal || "./assets/demo-anime-normal.png?v=3.10.26-3",
+        maps: inlineAssets.maps || "./assets/demo-anime-maps.png?v=3.10.26-3"
+      };
+      var imgs = {};
+      var loaded = 0;
+      var failed = false;
+
+      function onDone(key, ok) {
+        if (failed) return;
+        if (!ok) {
+          failed = true;
+          buildSphereFallback();
+          renderFrame();
+          return;
+        }
+        loaded++;
+        if (loaded === 3) {
+          decodeAnimeTextures(imgs.albedo, imgs.normal, imgs.maps);
+        }
+      }
+
+      ["albedo", "normal", "maps"].forEach(function (key) {
+        var im = new Image();
+        im.decoding = "async";
+        im.onload = function () { onDone(key, true); };
+        im.onerror = function () { onDone(key, false); };
+        imgs[key] = im;
+        im.src = srcs[key];
+      });
+    }
+
     function setShaderMode(mode) {
       if (!MODE_COPY[mode]) mode = "relit";
       state.mode = mode;
@@ -623,8 +721,8 @@
       if (!rect.width || !rect.height) return;
       var px = ((clientX - rect.left) / rect.width) * W;
       var py = ((clientY - rect.top) / rect.height) * H;
-      var dx = (px - cx) / (R * 0.95);
-      var dyUp = (cy - py) / (R * 0.95);
+      var dx = (px - cx) / reachX;
+      var dyUp = (cy - py) / reachY;
 
       var r = Math.hypot(dx, dyUp);
       if (r > 0.94) {
@@ -691,6 +789,7 @@
 
     updateReadout();
     renderFrame();
+    loadAnimeTextures();
   }
 
   function initModeSwitcher() {
