@@ -3,25 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Volmean Studio — Local Video VFX Passes &amp; 3D Relighting</title>
-  <meta name="description" content="Extract 15 editable VFX passes and 3D relighting straight from video—100% local on Windows NVIDIA CUDA GPUs starting at 4 GB VRAM with zero cloud upload or render credits. Ready for Blender, After Effects, Nuke, and Fusion." />
+  <title>Volmean Studio — VFX passes from any video, on your own GPU</title>
+  <meta name="description" content="Volmean Studio turns a video clip into editable VFX passes — base colour, shading, normals, depth, line art and more — locally on an NVIDIA GPU. No uploads, no credits. Ready for Blender, After Effects, Nuke and Fusion." />
   <link rel="canonical" href="https://volmean-sudo.github.io/volmean-studio/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:site_name" content="Volmean Studio" />
   <meta property="og:url" content="https://volmean-sudo.github.io/volmean-studio/" />
-  <meta property="og:title" content="Volmean Studio — Local Video VFX Passes &amp; 3D Relighting" />
-  <meta property="og:description" content="Turn video clips into 15 editable VFX passes and 3D relighting locally on NVIDIA CUDA GPUs—runs even on 4 GB VRAM with zero cloud upload or render credits." />
+  <meta property="og:title" content="Volmean Studio — VFX passes from any video" />
+  <meta property="og:description" content="Editable VFX passes from a video clip, computed locally on your NVIDIA GPU. No uploads, no credits." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://volmean-sudo.github.io/volmean-studio/assets/og-card.png" />
-  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Volmean Studio interactive 3D relight, OpenGL Normal, Linear Z-Depth, and Ambient Occlusion VFX passes showcase" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Volmean Studio — Local Video VFX Passes &amp; 3D Relighting" />
-  <meta name="twitter:description" content="15 editable VFX passes and 3D relighting straight from video. 100% local on 4 GB+ NVIDIA CUDA GPUs—zero cloud upload or render credits." />
+  <meta name="twitter:title" content="Volmean Studio — VFX passes from any video" />
+  <meta name="twitter:description" content="Editable VFX passes from a video clip, computed locally on your NVIDIA GPU." />
   <meta name="twitter:image" content="https://volmean-sudo.github.io/volmean-studio/assets/og-card.png" />
-  <meta name="twitter:image:alt" content="Volmean Studio 3D relighting and VFX AOV passes card" />
   <meta name="theme-color" content="#070b16" />
   <link rel="icon" type="image/png" sizes="256x256" href="./assets/app-icon.png" />
   <link rel="icon" href="./favicon.ico" sizes="any" />
@@ -36,963 +33,360 @@
     "softwareVersion": "3.10.27",
     "url": "https://volmean-sudo.github.io/volmean-studio/",
     "image": "https://volmean-sudo.github.io/volmean-studio/assets/og-card.png",
-    "description": "Local Windows NVIDIA CUDA video-to-VFX pass extraction and 3D relighting workstation running from 4 GB VRAM up to 16 GB+ with zero cloud upload or render credits, exporting 15 editable AOVs to Blender, After Effects, Nuke, and Fusion.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Volmean Studio"
-    },
+    "description": "Local Windows NVIDIA CUDA application that extracts editable VFX passes from video for Blender, After Effects, Nuke and Fusion.",
     "offers": [
-      {
-        "@type": "Offer",
-        "name": "Monthly Commercial Subscription",
-        "price": "7.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/PreOrder"
-      },
-      {
-        "@type": "Offer",
-        "name": "Annual Commercial Subscription",
-        "price": "59.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/PreOrder"
-      }
+      { "@type": "Offer", "name": "Monthly subscription", "price": "7.00", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder" },
+      { "@type": "Offer", "name": "Annual subscription", "price": "59.00", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder" }
     ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=3.10.27-1" />
-  <script src="./site-config.js?v=3.10.27-1"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="./styles.css?v=4.0.0" />
+  <script src="./site-config.js?v=4.0.0"></script>
 </head>
 <body>
-  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H4.5A1.5 1.5 0 0 1 3 20z"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
-    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V3M15 8V3M7 8h10v3.5a5 5 0 0 1-5 5 5 5 0 0 1-5-5z"/></symbol>
-    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
-    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12 2H4a2 2 0 0 0-2 2v8l9.3 9.3a2 2 0 0 0 2.8 0l7.2-7.2a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
-    <symbol id="i-film" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
-    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4M12 2.5a6.8 6.8 0 0 0-4 12.3c.6.5 1 1.3 1 2.2h6c0-.9.4-1.7 1-2.2a6.8 6.8 0 0 0-4-12.3z"/></symbol>
-    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 14V3M7.5 7.5 12 3l4.5 4.5M5 12.5v6A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-6"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4 5 5L8 21l-5-5zM13 6l5 5M4 5v3M2.5 6.5h3M18 16v3M16.5 17.5h3"/></symbol>
-    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
-    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
-    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="m3.5 7.3 8.5 4.8 8.5-4.8M12 12.1v9.4"/></symbol>
-    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M15 9h3M15 13h3"/></symbol>
-    <symbol id="i-nodes" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="m8.2 8.4 3.2 7.2M15.8 8.4l-3.2 7.2M8.5 7h7"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 19.5V5.5M8 7.5h8"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.8c0 5.1-3.4 8.6-8 9.9-4.6-1.3-8-4.8-8-9.9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/></symbol>
-    <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 13h18M16 16h2"/></symbol>
-    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 2 22 22M8.5 16.5a5 5 0 0 1 7 0M5 12.8a10 10 0 0 1 4.2-2.3M14.8 10.5a10 10 0 0 1 4.2 2.3"/><circle cx="12" cy="19.5" r="1"/></symbol>
-    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14 16 10M4.5 17a8.5 8.5 0 1 1 15 0"/></symbol>
-    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12z"/></symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.5s5 4.2 5 9.2a5 5 0 1 1-10 0c0-2.8 1.5-5.3 3-6.8.2 1.8 1.3 2.8 2 2.8V2.5z"/></symbol>
-    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.8 12.2 8.7-8.7M17 6l3 3M14.5 8.5l2.5 2.5"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7 10l5 5 5-5M4 20.5h16"/></symbol>
-    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.8-3h6.4l1.8 3h3A1.5 1.5 0 0 1 21.5 9v9.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5V9A1.5 1.5 0 0 1 4 7.5z"/><circle cx="12" cy="13.5" r="3.6"/></symbol>
-    <symbol id="i-brush" viewBox="0 0 24 24"><path d="m9.5 14.5 8.5-8.5a2.1 2.1 0 0 1 3 3l-8.5 8.5M7 15a4 4 0 0 0-4 4c0 1.4-1 2-1 2s3.5.7 5.5-1.2A3.2 3.2 0 0 0 7 15z"/></symbol>
-    <symbol id="i-motion" viewBox="0 0 24 24"><path d="M3 8h9M3 12h13M3 16h7M16 7l5 5-5 5"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4.1M12 17.4h.01"/></symbol>
-  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header id="siteHeader" class="site-header">
-    <div class="container header-inner">
-      <a href="#overview" class="brand" data-route="overview" aria-label="Volmean Studio home">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="./assets/app-icon.png" alt="" width="30" height="30" decoding="async" />
-        </span>
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="Volmean Studio, back to top">
+        <img src="./assets/app-icon.png" alt="" width="28" height="28" />
         <span>Volmean Studio</span>
-        <span id="headerVerBadge" class="brand-ver num">v3.10.27</span>
+        <span id="headerVerBadge" class="ver mono">v3.10.27</span>
       </a>
-
       <nav id="siteNav" class="site-nav" aria-label="Primary">
-        <a href="#overview" data-route="overview" class="is-active" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Overview</span></a>
-        <a href="#passes" data-route="passes"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span>Passes</span></a>
-        <a href="#plugins" data-route="ecosystem"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg><span>Plugins &amp; Guide</span></a>
-        <a href="#specs" data-route="specs"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>Specs</span></a>
-        <a href="#pricing" data-route="pricing"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span>Pricing &amp; FAQ</span></a>
+        <a href="#passes">Passes</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#specs">Requirements</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
       </nav>
-
       <div class="header-actions">
-        <a id="navBuyBtn" href="#download" class="btn btn-primary btn-sm"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span>Subscribe</span></a>
-        <button id="navMenuBtn" class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
+        <a id="navBuyBtn" href="#pricing" class="btn btn-primary btn-sm">Subscribe</a>
+        <button id="navMenuBtn" class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <div id="viewContextBar" class="view-context-bar" hidden>
-      <div class="container view-context-inner">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="#overview" class="crumb-root" data-route="overview">Volmean Studio</a>
-          <span class="crumb-sep" aria-hidden="true">/</span>
-          <span id="crumbParent" class="crumb-parent"></span>
-          <span id="crumbSubSep" class="crumb-sep" aria-hidden="true">/</span>
-          <span id="crumbChild" class="crumb-current" aria-current="page"></span>
-        </nav>
-        <div id="viewSubnav" class="view-subnav" aria-label="Section sub-navigation"></div>
-      </div>
-    </div>
-
-    <div class="view-page" data-view="overview">
-    <!-- 1. Hero & Interactive 3D Relight Pipeline Showcase -->
-    <section id="hero" class="hero">
-      <div class="container">
-        <div class="hero-top">
-          <p class="eyebrow">VOLMEAN STUDIO &middot; <span id="heroVersionTag" class="num">v3.10.27</span></p>
-          <h1>VFX passes &amp; 3D relighting straight from video.</h1>
-          <p class="hero-lead">
-            100% local on NVIDIA CUDA &mdash; runs even on 4 GB VRAM with zero cloud upload or render credits. Export directly to Blender, AE, Nuke &amp; Fusion.
-          </p>
-          <div class="hero-ctas">
-            <a id="heroBuyBtn" href="#download" class="btn btn-primary btn-lg"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span>Start Subscription &mdash; <span id="heroPriceSpan" class="num">$59/yr</span></span></a>
-            <a id="heroDownloadBtn" href="#download" class="btn btn-secondary btn-lg"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Download Setup.exe</span></a>
-          </div>
-          <div class="hero-chips">
-            <span class="hero-chip"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg><span>Video &amp; Sequences</span></span>
-            <span class="hero-chip"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>Runs on 4 GB+ VRAM</span></span>
-            <span class="hero-chip"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>100% Local &middot; No Credits</span></span>
-            <span class="hero-chip"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span>$7/mo &middot; $59/yr</span></span>
-          </div>
+  <main id="main">
+    <!-- Hero + live pass player -->
+    <section id="top" class="hero">
+      <div class="wrap">
+        <p class="eyebrow mono">VOLMEAN STUDIO · <span id="heroVersionTag">v3.10.27</span> · WINDOWS · NVIDIA</p>
+        <h1>Every pass you need,<br /><span class="grad-text">straight from the video.</span></h1>
+        <p class="lead">Drop in a clip. Get base colour, shading, normals, depth, line art and more as editable layers for Blender, After Effects, Nuke and Fusion. Everything runs on your own GPU: no uploads, no credits.</p>
+        <div class="cta-row">
+          <a id="heroBuyBtn" href="#pricing" class="btn btn-primary btn-lg">Start subscription · <span id="heroPriceSpan">$59/yr</span></a>
+          <a id="heroDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg">Download for Windows</a>
         </div>
 
-        <div id="pipelineShowcase" class="pipeline-hub" aria-label="End-to-end VFX pipeline and interactive 3D relight shader demo">
-          <div class="pipeline-hub-bar">
-            <span class="pipeline-caption">VIDEO-TO-VFX LOCAL PIPELINE &middot; 4 GB+ VRAM &middot; ZERO CLOUD UPLOAD</span>
-            <div class="pipeline-tabs" role="tablist" aria-label="Interactive shader preview modes">
-              <button id="shaderTabRelit" class="pass-tab" type="button" role="tab" aria-selected="true" data-shader-mode="relit">3D Relit</button>
-              <button id="shaderTabNormal" class="pass-tab" type="button" role="tab" aria-selected="false" data-shader-mode="normal">OpenGL Normal</button>
-              <button id="shaderTabDepth" class="pass-tab" type="button" role="tab" aria-selected="false" data-shader-mode="depth">Linear Z-Depth</button>
-              <button id="shaderTabAo" class="pass-tab" type="button" role="tab" aria-selected="false" data-shader-mode="ao">Ambient Occlusion</button>
-            </div>
+        <figure class="player" aria-label="Real export from Volmean Studio">
+          <div class="player-stage">
+            <video id="passPlayer" src="./assets/demo/keyed.mp4" poster="./assets/demo/keyed.webp" muted loop playsinline autoplay preload="auto"></video>
+            <span id="playerLabel" class="player-label mono">KEYED SOURCE</span>
           </div>
-
-          <div class="pipeline-hub-body">
-            <ol class="pipeline-steps" aria-label="4-step Volmean Studio workflow">
-              <li class="pipe-step is-active" data-pipe-step="1">
-                <span class="pipe-step-num num"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg><span>01</span></span>
-                <div class="pipe-step-content">
-                  <div class="pipe-step-head">
-                    <div class="pipe-step-title">Source Video / Plate</div>
-                  </div>
-                  <p class="pipe-step-desc"><code>MP4</code> &middot; <code>ProRes</code> &middot; <code>PNG</code> &middot; Anime / Real &middot; Auto Subject Cutout</p>
-                </div>
-              </li>
-              <li class="pipe-step" data-pipe-step="2">
-                <span class="pipe-step-num num"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span>02</span></span>
-                <div class="pipe-step-content">
-                  <div class="pipe-step-head">
-                    <div class="pipe-step-title">15 Editable AOVs</div>
-                  </div>
-                  <p class="pipe-step-desc">Albedo &middot; Normals &middot; 16-bit Z-Depth &middot; AO &middot; PBR &middot; Motion Vectors</p>
-                  <a class="pipe-step-link" href="#passes" data-route="passes">Browse passes &rarr;</a>
-                </div>
-              </li>
-              <li class="pipe-step" data-pipe-step="3">
-                <span class="pipe-step-num num"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg><span>03</span></span>
-                <div class="pipe-step-content">
-                  <div class="pipe-step-head">
-                    <div class="pipe-step-title">3D Relight &amp; HDRI</div>
-                  </div>
-                  <p class="pipe-step-desc">Point / Spot / Dir lights &middot; Custom <code>.hdr/.exr</code> &middot; 2.5D MP4 / ProRes</p>
-                </div>
-              </li>
-              <li class="pipe-step" data-pipe-step="4">
-                <span class="pipe-step-num num"><svg class="ic" aria-hidden="true"><use href="#i-export"/></svg><span>04</span></span>
-                <div class="pipe-step-content">
-                  <div class="pipe-step-head">
-                    <div class="pipe-step-title">DCC Handoff</div>
-                  </div>
-                  <p class="pipe-step-desc">16-bit EXR &middot; ProRes 4444 &middot; <code>.GLB</code> &middot; Blender, AE, Nuke &amp; Fusion</p>
-                  <a class="pipe-step-link" href="#plugins" data-open-wf="plugins">Get plugins &rarr;</a>
-                </div>
-              </li>
-            </ol>
-
-            <div class="relight-stage-col">
-              <div class="relight-canvas-wrap">
-                <canvas id="relightDemoCanvas" width="360" height="360" role="img" aria-label="Interactive 3D anime character relighting and OpenGL normal, Z-Depth, and AO pass demo"></canvas>
-                <span id="relightStageBadge" class="relight-badge">3D RELIT &middot; DRAG LIGHT</span>
-              </div>
-              <div class="relight-controls">
-                <div id="lightSwatches" class="light-swatches" role="group" aria-label="Key light color preset">
-                  <button class="light-swatch" type="button" data-light-color="#f4a7c9" aria-pressed="true" aria-label="Rose key light">
-                    <span class="swatch-dot" style="background:#f4a7c9"></span>
-                    <span>Rose</span>
-                  </button>
-                  <button class="light-swatch" type="button" data-light-color="#f8fafc" aria-pressed="false" aria-label="Daylight key light">
-                    <span class="swatch-dot" style="background:#f8fafc"></span>
-                    <span>Daylight</span>
-                  </button>
-                  <button class="light-swatch" type="button" data-light-color="#7dd3fc" aria-pressed="false" aria-label="Cyan key light">
-                    <span class="swatch-dot" style="background:#7dd3fc"></span>
-                    <span>Cyan</span>
-                  </button>
-                  <button class="light-swatch" type="button" data-light-color="#fbbf24" aria-pressed="false" aria-label="Amber key light">
-                    <span class="swatch-dot" style="background:#fbbf24"></span>
-                    <span>Amber</span>
-                  </button>
-                </div>
-                <div id="relightReadout" class="relight-readout mono num">Key Light (-0.79, +0.36, +0.50)</div>
-              </div>
-            </div>
+          <div class="player-tabs" role="tablist" aria-label="Choose a pass">
+            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="source">Green screen</button>
+            <button type="button" role="tab" class="ptab" aria-selected="true" data-pass="keyed">Keyed</button>
+            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="base-color">Base Color</button>
+            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="shading">Shading</button>
+            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="normal">Normal</button>
+            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="depth">Depth</button>
+            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="line-art">Line Art</button>
+            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="curvature">Curvature</button>
+            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="roughness">Roughness</button>
+            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="position">Position</button>
+            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="edge-matte">Edge Matte</button>
+            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="alpha">Alpha</button>
           </div>
+          <figcaption class="player-cap">Unedited output of Volmean Studio in Anime mode: a 3.5 s green-screen clip (105 frames), keyed and exported in about two minutes on a 16 GB RTX card. Sample clip shown for demonstration only. Click any video to play or pause.</figcaption>
+        </figure>
 
-          <div class="pipeline-hub-foot">
-            <div id="pipelineFootNote"><strong>Interactive Anime Shader</strong> &mdash; Drag light across character or switch passes.</div>
-            <div class="mono pipeline-foot-tag">ANIME / 2D PROFILE DEMO</div>
-          </div>
-        </div>
+        <ul class="facts">
+          <li><strong>100% local</strong><span>Your footage never leaves your PC</span></li>
+          <li><strong>4 GB+ VRAM</strong><span>Low-VRAM mode built in</span></li>
+          <li><strong>16-bit PNG · EXR · ProRes</strong><span>Comp-ready layers</span></li>
+          <li><strong>Anime &amp; live action</strong><span>Separate tuned modes</span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- 2. Prominent Framed Honest Expectations Callout -->
-    <section id="limitations" class="section section-expectations">
-      <div class="container">
-        <div class="expectations-frame">
-          <div class="expectations-head">
-            <span class="expectations-pill">READ BEFORE SUBSCRIBING &middot; HONEST EXPECTATIONS</span>
-            <h2>What AI passes can&mdash;and cannot&mdash;replace.</h2>
-            <p class="expectations-lead">Volmean Studio is built as a fast local compositing accelerator, not a replacement for hand-built 3D CG geometry.</p>
-          </div>
-          <div class="expectations-grid">
-            <div class="expectations-item">
-              <div class="exp-item-head">
-                <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-eye"/></svg></span>
-                <h3>Estimated from 2D pixels, not 3D scans</h3>
-              </div>
-              <p>Monocular AI depth, normals, and PBR passes have no multi-camera geometry behind them&mdash;silhouettes can soften and results are not error-free.</p>
-            </div>
-            <div class="expectations-item">
-              <div class="exp-item-head">
-                <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-wand"/></svg></span>
-                <h3>Complex shots still need comp cleanup</h3>
-              </div>
-              <p>Heavy motion blur, glass reflections, semi-transparent FX, overlapping hair, or noisy low-light video can introduce artifacts or subtle flicker.</p>
-            </div>
-            <div class="expectations-item">
-              <div class="exp-item-head">
-                <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-sparkles"/></svg></span>
-                <h3>Clean source footage makes a big difference</h3>
-              </div>
-              <p>Sharp rotoscoped character plates (with alpha) and crisp camera frames produce cleaner normals and depth than smeared or compressed 8-bit web video.</p>
-            </div>
-            <div class="expectations-item">
-              <div class="exp-item-head">
-                <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-sliders"/></svg></span>
-                <h3>Full manual control on every exported pass</h3>
-              </div>
-              <p>Nothing bakes irreversibly: tune depth range, temporal lock, and <code>Keep original colours</code>, then refine individual 16-bit / EXR layers in your comp.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="explore" class="section section-explore">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Explore</p>
-            <h2>Jump directly into any module.</h2>
-          </div>
-        </div>
-
-        <div class="portal-grid">
-          <a href="#passes" class="portal-card" data-route="passes">
-            <div class="portal-head-row">
-              <span class="icon-badge icon-badge-lg" aria-hidden="true"><svg class="ic"><use href="#i-layers"/></svg></span>
-              <span class="portal-kicker num">01 / PASSES</span>
-            </div>
-            <h3 class="portal-title">15 Editable AOVs</h3>
-            <p class="portal-desc">Anime / Real profiles plus PBR, geometry &amp; motion layers.</p>
-            <span class="portal-cta">Open Passes &rarr;</span>
-          </a>
-
-          <a href="#plugins" class="portal-card" data-open-wf="plugins">
-            <div class="portal-head-row">
-              <span class="icon-badge icon-badge-lg" aria-hidden="true"><svg class="ic"><use href="#i-plug"/></svg></span>
-              <span class="portal-kicker num">02 / ECOSYSTEM</span>
-            </div>
-            <h3 class="portal-title">Plugins, Guide &amp; Models</h3>
-            <p class="portal-desc">Blender (.py), After Effects (.jsx), setup steps &amp; weights.</p>
-            <span class="portal-cta">Open Plugins &amp; Guide &rarr;</span>
-          </a>
-
-          <a href="#specs" class="portal-card" data-route="specs">
-            <div class="portal-head-row">
-              <span class="icon-badge icon-badge-lg" aria-hidden="true"><svg class="ic"><use href="#i-chip"/></svg></span>
-              <span class="portal-kicker num">03 / WORKSTATION</span>
-            </div>
-            <h3 class="portal-title">Specs &amp; VRAM Modes</h3>
-            <p class="portal-desc">4&ndash;8 GB Low VRAM to 16 GB+ GPU presets &amp; requirements.</p>
-            <span class="portal-cta">Open Specs &rarr;</span>
-          </a>
-
-          <a href="#pricing" class="portal-card" data-route="pricing">
-            <div class="portal-head-row">
-              <span class="icon-badge icon-badge-lg" aria-hidden="true"><svg class="ic"><use href="#i-tag"/></svg></span>
-              <span class="portal-kicker num">04 / COMMERCIAL</span>
-            </div>
-            <h3 class="portal-title">Pricing, Setup.exe &amp; FAQ</h3>
-            <p class="portal-desc">$7/mo or $59/yr 2-PC subscription, installer &amp; licensing FAQ.</p>
-            <span class="portal-cta">Open Pricing &amp; FAQ &rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-    </div>
-
-    <div class="view-page" data-view="passes" hidden>
-    <!-- 3. 15 Compositing AOVs with Profile Switch & Category Directory -->
+    <!-- Pass gallery -->
     <section id="passes" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">15 Compositing AOVs</p>
-            <h2>Tuned for anime &amp; live-action footage.</h2>
-          </div>
-          <div class="mode-switch" role="group" aria-label="Pipeline mode comparison">
-            <button id="modeAnimeBtn" class="mode-btn" type="button" aria-pressed="true" data-mode="anime"><svg class="ic" aria-hidden="true"><use href="#i-brush"/></svg><span>Anime / 2D</span></button>
-            <button id="modeRealBtn" class="mode-btn" type="button" aria-pressed="false" data-mode="real"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><span>Real Footage</span></button>
-          </div>
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker mono">THE PASSES</p>
+          <h2>One clip in. A full stack of layers out.</h2>
+          <p class="sec-lead">Each tile below is the same export as above, looping. Nothing was painted over or retouched.</p>
         </div>
+        <div class="pass-grid">
+          <article class="pass-card"><video data-src="./assets/demo/base-color.mp4" poster="./assets/demo/base-color.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Base Color</h3><span class="tag mono">16-bit / EXR</span><p>Flat colour with the lighting lifted out. Ink lines and dark paint stay untouched.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/shading.mp4" poster="./assets/demo/shading.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Shading</h3><span class="tag mono">HDR</span><p>Light and shadow on their own. Base Color × Shading rebuilds the frame.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/normal.mp4" poster="./assets/demo/normal.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Normal</h3><span class="tag mono">OpenGL / DirectX</span><p>Surface direction for every pixel, for relighting in your 3D or comp app.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/depth.mp4" poster="./assets/demo/depth.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Depth</h3><span class="tag mono">16-bit / EXR</span><p>Distance from camera, held steady over time so it doesn't pulse between frames.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/line-art.mp4" poster="./assets/demo/line-art.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Line Art</h3><span class="tag mono">Ink layer</span><p>The ink lines on a separate layer, with sensitivity and invert controls.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/curvature.mp4" poster="./assets/demo/curvature.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Curvature</h3><span class="tag mono">Ridges / creases</span><p>Raised edges and creases, for rim light, edge wear and stylised shading.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/roughness.mp4" poster="./assets/demo/roughness.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Roughness</h3><span class="tag mono">PBR</span><p>How shiny or matte each surface is, ready for a Principled BSDF.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/position.mp4" poster="./assets/demo/position.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Position</h3><span class="tag mono">XYZ</span><p>Camera-space coordinates for 3D masks, fog and depth falloff.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/edge-matte.mp4" poster="./assets/demo/edge-matte.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Edge Matte</h3><span class="tag mono">Rim matte</span><p>A thin outline matte for light wrap and edge clean-up.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/alpha.mp4" poster="./assets/demo/alpha.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Alpha</h3><span class="tag mono">Matte</span><p>The cutout. Taken from your clip's alpha, or made by the built-in subject cutout.</p></div></article>
+        </div>
+        <p class="also"><span class="mono">ALSO EXPORTS</span> Specular · Metallic · Ambient Occlusion · Motion Vectors · Clean Plate · Glow · 2.5D mesh (.GLB / .OBJ)</p>
+      </div>
+    </section>
 
-        <div id="modeSummaryPanel" class="mode-summary">
-          <div>
-            <h3 id="modeSummaryTitle" class="mode-summary-title">Anime / 2D Profile &mdash; Rotoscoped Characters</h3>
-            <p id="modeSummaryDesc" class="mode-summary-desc">Shadow-lifted albedo estimation while keeping original Lab chroma, dark paint, and ink strokes intact.</p>
+    <!-- Honest expectations -->
+    <section id="limits" class="section section-tight">
+      <div class="wrap">
+        <div class="note-box">
+          <div class="note-head">
+            <p class="kicker mono">BEFORE YOU SUBSCRIBE</p>
+            <h2>What it can and can't do.</h2>
           </div>
-          <ul id="modeHighlights" class="mode-highlights">
-            <li>AI + classic edge ink detection</li>
-            <li>2s/3s held-frame handling &amp; cut protection</li>
-            <li>Smoothed normals to suppress patch artifacts</li>
+          <ul class="note-list">
+            <li><strong>Estimated from pixels, not scanned.</strong> Depth, normals and materials come from AI models looking at a single 2D frame. They are good, not perfect.</li>
+            <li><strong>Hard shots need clean-up.</strong> Heavy motion blur, glass, smoke or very noisy video can show artefacts or slight flicker.</li>
+            <li><strong>Clean input, clean output.</strong> Sharp footage and clips with a proper alpha give the best results.</li>
+            <li><strong>Nothing is baked in.</strong> Every pass is a separate 16-bit or EXR layer you can adjust in your comp.</li>
           </ul>
         </div>
-
-        <div class="aov-directory">
-          <!-- Lighting & PBR (5) -->
-          <article class="aov-item" data-cat="lighting">
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg></span><h3 class="aov-name">Base Color (Albedo)</h3></div><span class="aov-tag">16-bit / EXR</span></div>
-            <p class="aov-desc">Delighted flat colour preserving original anime ink and dark paint.</p>
-          </article>
-          <article class="aov-item" data-cat="lighting">
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg></span><h3 class="aov-name">Diffuse Shading</h3></div><span class="aov-tag">HDR Lightmap</span></div>
-            <p class="aov-desc">HDR light-vs-shadow map so albedo &times; shading matches source in comp.</p>
-          </article>
-          <article class="aov-item" data-cat="lighting">
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg></span><h3 class="aov-name">Specular</h3></div><span class="aov-tag">Highlights</span></div>
-            <p class="aov-desc">Separates focused specular glints and eye catchlights from diffuse bounce.</p>
-          </article>
-          <article class="aov-item" data-cat="lighting">
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg></span><h3 class="aov-name">Roughness</h3></div><span class="aov-tag">PBR Map</span></div>
-            <p class="aov-desc">AI micro-surface sheen map formatted for Principled BSDF setups.</p>
-          </article>
-          <article class="aov-item" data-cat="lighting">
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg></span><h3 class="aov-name">Metallic</h3></div><span class="aov-tag">PBR Map</span></div>
-            <p class="aov-desc">Isolates reflective blades and armour while suppressing dark-hair false positives.</p>
-          </article>
-
-          <!-- Geometry & Depth (5) -->
-          <article class="aov-item" data-cat="geometry" hidden>
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-cube"/></svg></span><h3 class="aov-name">Normal Map</h3></div><span class="aov-tag">OpenGL / DX</span></div>
-            <p class="aov-desc">Tangent-space 3D normals in OpenGL (+Y) or DirectX (&minus;Y) orientation.</p>
-          </article>
-          <article class="aov-item" data-cat="geometry" hidden>
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-cube"/></svg></span><h3 class="aov-name">Z-Depth</h3></div><span class="aov-tag">16-bit / EXR</span></div>
-            <p class="aov-desc">Metric depth pass with temporal scale lock to reduce focus breathing.</p>
-          </article>
-          <article class="aov-item" data-cat="geometry" hidden>
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-cube"/></svg></span><h3 class="aov-name">Ambient Occlusion</h3></div><span class="aov-tag">Silhouette Clean</span></div>
-            <p class="aov-desc">Crevice contact shadows tuned to avoid dark halo bleed behind subjects.</p>
-          </article>
-          <article class="aov-item" data-cat="geometry" hidden>
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-cube"/></svg></span><h3 class="aov-name">World Position</h3></div><span class="aov-tag">32F Metric</span></div>
-            <p class="aov-desc">Camera-space XYZ coordinates for 3D masks and atmospheric falloff.</p>
-          </article>
-          <article class="aov-item" data-cat="geometry" hidden>
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-cube"/></svg></span><h3 class="aov-name">Curvature</h3></div><span class="aov-tag">Crease Map</span></div>
-            <p class="aov-desc">Convex ridge and concave cavity map for rim lighting and edge wear.</p>
-          </article>
-
-          <!-- Matte & Motion (5) -->
-          <article class="aov-item" data-cat="utility" hidden>
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-motion"/></svg></span><h3 class="aov-name">Line Art</h3></div><span class="aov-tag">Ink &amp; Edges</span></div>
-            <p class="aov-desc">Hybrid AI + classic edge ink strokes with invert and sensitivity sliders.</p>
-          </article>
-          <article class="aov-item" data-cat="utility" hidden>
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-motion"/></svg></span><h3 class="aov-name">Motion Vectors</h3></div><span class="aov-tag">Optical Flow</span></div>
-            <p class="aov-desc">Optical flow R/G channels for Nuke VectorBlur, RSMB &amp; retime workflows.</p>
-          </article>
-          <article class="aov-item" data-cat="utility" hidden>
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-motion"/></svg></span><h3 class="aov-name">Edge Matte</h3></div><span class="aov-tag">Foreground</span></div>
-            <p class="aov-desc">Clean rim contour matte for selective light-wrap and edge cleanup.</p>
-          </article>
-          <article class="aov-item" data-cat="utility" hidden>
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-motion"/></svg></span><h3 class="aov-name">Clean Plate</h3></div><span class="aov-tag">2.5D Inpaint</span></div>
-            <p class="aov-desc">AI background fill behind masked characters to stop 2.5D edge stretch.</p>
-          </article>
-          <article class="aov-item" data-cat="utility" hidden>
-            <div class="aov-top"><div class="aov-name-wrap"><span class="aov-icon" aria-hidden="true"><svg class="ic"><use href="#i-motion"/></svg></span><h3 class="aov-name">Glow / Emissive</h3></div><span class="aov-tag">Optional</span></div>
-            <p class="aov-desc">Chroma-smoothed glow extraction avoiding video macroblock artifacts.</p>
-          </article>
-        </div>
       </div>
     </section>
 
-      <div class="container">
-        <nav class="view-pager" aria-label="Section navigation">
-          <a href="#overview" class="pager-btn" data-route="overview">&larr; Previous: Overview</a>
-          <a href="#plugins" class="pager-btn pager-btn-next" data-route="ecosystem">Next: Plugins &amp; Guide &rarr;</a>
-        </nav>
-      </div>
-    </div>
-
-    <div class="view-page" data-view="ecosystem" hidden>
-    <!-- 4. Tabbed Hub: Plugins & Downloads | Setup Guide | Commercial AI Models -->
+    <!-- Workflow & plugins -->
     <section id="workflow" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Plugins, Setup &amp; Models</p>
-            <h2>Standalone DCC plugins &amp; setup guides.</h2>
-          </div>
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker mono">WORKFLOW</p>
+          <h2>From clip to comp in three steps.</h2>
         </div>
+        <ol class="steps">
+          <li><span class="step-num mono">01</span><h3>Load your clip</h3><p>MP4, ProRes 4444 with alpha, or a PNG sequence. Pick Anime or Real Footage mode.</p></li>
+          <li><span class="step-num mono">02</span><h3>Choose passes &amp; export</h3><p>Preview any frame, then export the whole shot. Long exports resume if interrupted.</p></li>
+          <li><span class="step-num mono">03</span><h3>Open in your app</h3><p>Free plugins for Blender and After Effects; Nuke and Fusion scripts are written into every export.</p></li>
+        </ol>
 
-        <div id="wfPanelPlugins" class="wf-panel" role="tabpanel">
-          <div class="companions-grid">
-            <article class="panel">
-              <div class="companion-head">
-                <div class="card-title-row">
-                  <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-cube"/></svg></span>
-                  <h3>Blender Importer</h3>
-                </div>
-                <span class="companion-ver num">3.6 &ndash; 4.x+</span>
-              </div>
-              <p class="panel-lead"><code>View3D &gt; Sidebar (N) &gt; Volmean Studio</code> &mdash; turns exported passes into a relightable 2.5D plane.</p>
-              <code class="companion-path">volmean_studio_addon.py &middot; 30 KB</code>
-              <ul class="companion-list">
-                <li><span>1-click <strong>Open Export Folder</strong> over 11 PBR/2.5D pass slots</span></li>
-                <li><span>Live sliders: <strong>3D Depth</strong>, <strong>Normals</strong>, <strong>Roughness</strong>, <strong>Line Art</strong> &amp; <strong>Side-Wall Cull</strong></span></li>
-                <li><span>Instant <strong>EEVEE / Cycles GPU</strong> switch &amp; <strong>3-Point Studio Lights</strong></span></li>
-              </ul>
-              <div class="panel-cta-row">
-                <a id="downloadBlenderBtn" href="./downloads/volmean_studio_addon.py" download="volmean_studio_addon.py" class="btn btn-primary btn-sm"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Download Add-on (.py)</span></a>
-                <button type="button" class="btn btn-ghost btn-sm" data-open-wf="guide">Install Guide &rarr;</button>
-              </div>
-            </article>
-
-            <article class="panel">
-              <div class="companion-head">
-                <div class="card-title-row">
-                  <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-panel"/></svg></span>
-                  <h3>After Effects Panel</h3>
-                </div>
-                <span class="companion-ver num">CC 2019 &ndash; 2025+</span>
-              </div>
-              <p class="panel-lead">Dockable ScriptUI panel building 16/32 bpc HDR <code>_VFX_Relight</code> comps automatically.</p>
-              <code class="companion-path">Volmean_Studio_AE_Panel.jsx &middot; 27 KB</code>
-              <ul class="companion-list">
-                <li><span>Auto-loads ProRes 4444, 16-bit PNGs &amp; Multi-Layer EXR folders</span></li>
-                <li><span>Wires hidden <code>DATA</code> driver layers (Normals, Z-Depth, Motion Vectors, Position)</span></li>
-                <li><span>1-click <strong>Add Depth DOF</strong> &amp; <strong>Toggle DATA Shy</strong> actions</span></li>
-              </ul>
-              <div class="panel-cta-row">
-                <a id="downloadAeBtn" href="./downloads/Volmean_Studio_AE_Panel.jsx" download="Volmean_Studio_AE_Panel.jsx" class="btn btn-primary btn-sm"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Download AE Panel (.jsx)</span></a>
-                <button type="button" class="btn btn-ghost btn-sm" data-open-wf="guide">Install Guide &rarr;</button>
-              </div>
-            </article>
-          </div>
-
-          <div class="workflow-strip">
-            <div class="wf-strip-col">
-              <div class="wf-strip-head">
-                <svg class="ic" aria-hidden="true"><use href="#i-export"/></svg>
-                <h4>Export Formats</h4>
-              </div>
-              <p>Frame or timeline exports with persistent 3D rig state &amp; auto-resume:</p>
-              <div class="token-row">
-                <span class="token">16-bit Multi-Layer EXR</span>
-                <span class="token">ProRes 4444</span>
-                <span class="token">16-bit PNG</span>
-                <span class="token">2.5D .GLB / .OBJ</span>
-                <span class="token">Relit MP4 / ProRes</span>
-              </div>
-            </div>
-            <div class="wf-strip-col">
-              <div class="wf-strip-head">
-                <svg class="ic" aria-hidden="true"><use href="#i-nodes"/></svg>
-                <h4>Auto Nuke &amp; Fusion Scripts</h4>
-              </div>
-              <p>Standalone plugin downloads stay out of <code>Setup.exe</code>. Ready-to-open loader scripts for <strong>Foundry Nuke</strong> and <strong>DaVinci Fusion</strong> generate inside every export folder.</p>
-            </div>
-          </div>
-        </div>
-
-        <div id="wfPanelGuide" class="wf-panel" role="tabpanel" hidden>
-          <div class="guide-grid">
-            <article class="panel guide-card">
-              <div class="guide-head-row">
-                <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-download"/></svg></span>
-                <div>
-                  <div class="guide-step-kicker num">01 / WINDOWS APP</div>
-                  <h3>Desktop App Setup</h3>
-                </div>
-              </div>
-              <ol class="guide-steps">
-                <li>Run <code>Volmean_Studio_Setup.exe</code>, accept the EULA, and pick a folder.</li>
-                <li>Installer checks Windows 10/11, NVIDIA GPU &amp; free space, then downloads models with auto-resume.</li>
-                <li>Launch Volmean Studio and paste your license key once.</li>
+        <div class="plugin-grid">
+          <article class="card">
+            <div class="card-head"><h3>Blender add-on</h3><span class="tag mono">Blender 3.6 – 4.x+</span></div>
+            <p>Turns an export folder into a relightable 2.5D plane with depth, normals and roughness wired up. Sidebar → Volmean Studio.</p>
+            <a id="downloadBlenderBtn" href="./downloads/volmean_studio_addon.py" download="volmean_studio_addon.py" class="btn btn-primary btn-sm">Download add-on (.py)</a>
+            <details class="howto">
+              <summary>How to install</summary>
+              <ol>
+                <li>In Blender open <code>Edit › Preferences › Add-ons › Install…</code> and pick the <code>.py</code> file.</li>
+                <li>Enable <strong>Volmean Studio Importer</strong>.</li>
+                <li>Press <code>N</code> in the viewport and click <strong>Open Export Folder…</strong></li>
               </ol>
-            </article>
-
-            <article class="panel guide-card">
-              <div class="guide-head-row">
-                <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-cube"/></svg></span>
-                <div>
-                  <div class="guide-step-kicker num">02 / BLENDER ADD-ON</div>
-                  <h3>Blender Importer (.py)</h3>
-                </div>
-              </div>
-              <ol class="guide-steps">
-                <li>Download <code>volmean_studio_addon.py</code> from <strong>Plugins &amp; Downloads</strong>.</li>
-                <li>Open Blender <code>Edit &gt; Preferences &gt; Add-ons &gt; Install...</code> and choose the <code>.py</code> file.</li>
-                <li>Enable <strong>Volmean Studio Importer</strong>, press <code>N</code> in Viewport, and click <strong>Open Export Folder&hellip;</strong>.</li>
-              </ol>
-            </article>
-
-            <article class="panel guide-card">
-              <div class="guide-head-row">
-                <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-panel"/></svg></span>
-                <div>
-                  <div class="guide-step-kicker num">03 / AFTER EFFECTS PANEL</div>
-                  <h3>Dockable AE Panel (.jsx)</h3>
-                </div>
-              </div>
-              <ol class="guide-steps">
-                <li>Download <code>Volmean_Studio_AE_Panel.jsx</code> from <strong>Plugins &amp; Downloads</strong>.</li>
-                <li>
-                  Copy to your ScriptUI Panels folder and restart After Effects:
-                  <div class="path-copy-box">
-                    <code id="aePathCode">C:\Program Files\Adobe\Adobe After Effects &lt;Version&gt;\Support Files\Scripts\ScriptUI Panels\</code>
-                    <button type="button" class="copy-btn" data-copy-target="aePathCode">Copy Path</button>
-                  </div>
+            </details>
+          </article>
+          <article class="card">
+            <div class="card-head"><h3>After Effects panel</h3><span class="tag mono">AE CC 2019 – 2025+</span></div>
+            <p>Dockable panel that builds a 16/32-bit comp from an export: passes, data layers, depth-of-field and a 3D-light relight rig.</p>
+            <a id="downloadAeBtn" href="./downloads/Volmean_Studio_AE_Panel.jsx" download="Volmean_Studio_AE_Panel.jsx" class="btn btn-primary btn-sm">Download panel (.jsx)</a>
+            <details class="howto">
+              <summary>How to install</summary>
+              <ol>
+                <li>Copy the <code>.jsx</code> into your ScriptUI Panels folder:
+                  <div class="path-box"><code id="aePathCode">C:\Program Files\Adobe\Adobe After Effects &lt;Version&gt;\Support Files\Scripts\ScriptUI Panels\</code><button type="button" class="copy-btn" data-copy-target="aePathCode">Copy</button></div>
                 </li>
-                <li>Open <code>Window &gt; Volmean_Studio_AE_Panel.jsx</code> (or test via <code>File &gt; Scripts &gt; Run Script File...</code>).</li>
+                <li>Restart After Effects and open <code>Window › Volmean_Studio_AE_Panel.jsx</code>.</li>
               </ol>
-            </article>
-
-            <article class="panel guide-card">
-              <div class="guide-head-row">
-                <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-nodes"/></svg></span>
-                <div>
-                  <div class="guide-step-kicker num">04 / NUKE &amp; FUSION</div>
-                  <h3>Auto-Generated Comp Scripts</h3>
-                </div>
-              </div>
-              <ol class="guide-steps">
-                <li>Keep <strong>Nuke Setup</strong> or <strong>Fusion Setup</strong> checked in Export Studio.</li>
-                <li>Open your finished export folder beside the rendered passes.</li>
-                <li>Open or drop the generated script directly into <strong>Nuke</strong> or <strong>Fusion</strong>.</li>
-              </ol>
-            </article>
-          </div>
-        </div>
-
-        <div id="wfPanelModels" class="wf-panel" role="tabpanel" hidden>
-          <div class="panel">
-            <div class="card-title-row">
-              <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
-              <h3>Commercial-Cleared AI Model Stack</h3>
+            </details>
+          </article>
+          <article class="card">
+            <div class="card-head"><h3>Nuke &amp; Fusion</h3><span class="tag mono">Auto scripts</span></div>
+            <p>Keep <strong>Nuke Setup</strong> or <strong>Fusion Setup</strong> ticked when exporting. Open the generated script next to the passes and the node tree is ready.</p>
+            <div class="formats">
+              <span class="chip mono">16-bit PNG</span><span class="chip mono">Multi-layer EXR</span><span class="chip mono">ProRes 4444</span><span class="chip mono">.GLB / .OBJ</span>
             </div>
-            <p class="panel-lead">Non-commercial weights are excluded. Open-licensed weights download on demand with auto-resume.</p>
-            <ul class="model-list">
-              <li class="model-row">
-                <div><span class="model-name">Microsoft MoGe-2 Large</span><span class="model-role">Default 3D depth &amp; normals</span></div>
-                <span class="license-pill">MIT</span>
-              </li>
-              <li class="model-row">
-                <div><span class="model-name">Lotus-D v2.0 &amp; Normal v1.1</span><span class="model-role">Video temporal depth &amp; 4&ndash;6 GB lightweight normals</span></div>
-                <span class="license-pill">Apache 2.0</span>
-              </li>
-              <li class="model-row">
-                <div><span class="model-name">Depth Anything 3 Mono Large</span><span class="model-role">Optional monocular geometry depth</span></div>
-                <span class="license-pill">Apache 2.0</span>
-              </li>
-              <li class="model-row">
-                <div><span class="model-name">StableNormal (1024px 2-Stage)</span><span class="model-role">Optional high-detail normals (7.2 GB; 8 GB+ GPUs)</span></div>
-                <span class="license-pill">Apache 2.0</span>
-              </li>
-              <li class="model-row">
-                <div><span class="model-name">Marigold v1.1 Appearance &amp; Lighting</span><span class="model-role">Albedo, Roughness, Metallic, Shading &amp; Specular</span></div>
-                <span class="license-pill">OpenRAIL++</span>
-              </li>
-              <li class="model-row">
-                <div><span class="model-name">Anime2Sketch &amp; LaMa Inpainter</span><span class="model-role">Anime ink &amp; 2.5D clean plate fill</span></div>
-                <span class="license-pill">MIT / Apache 2.0</span>
-              </li>
-              <li class="model-row">
-                <div><span class="model-name">BiRefNet HR-Matting &amp; SAM ViT-Huge</span><span class="model-role">Auto subject cutout &amp; click-to-mask</span></div>
-                <span class="license-pill">MIT / Apache 2.0</span>
-              </li>
-            </ul>
-          </div>
+          </article>
         </div>
+
+        <details class="models">
+          <summary>AI models inside (all cleared for commercial use)</summary>
+          <ul>
+            <li><span>Microsoft MoGe-2 Large — depth &amp; normals</span><span class="lic mono">MIT</span></li>
+            <li><span>Lotus-D v2.0 &amp; Normal v1.1 — video depth, light normals</span><span class="lic mono">Apache 2.0</span></li>
+            <li><span>Depth Anything 3 Mono Large — optional depth</span><span class="lic mono">Apache 2.0</span></li>
+            <li><span>StableNormal — optional high-detail normals (8 GB+)</span><span class="lic mono">Apache 2.0</span></li>
+            <li><span>Marigold v1.1 Appearance &amp; Lighting — base colour, roughness, metallic, shading</span><span class="lic mono">OpenRAIL++</span></li>
+            <li><span>Anime2Sketch &amp; LaMa — line art, clean plate</span><span class="lic mono">MIT / Apache 2.0</span></li>
+            <li><span>BiRefNet HR-Matting &amp; SAM — subject cutout, click-to-mask</span><span class="lic mono">MIT / Apache 2.0</span></li>
+          </ul>
+        </details>
       </div>
     </section>
 
-      <div class="container">
-        <nav class="view-pager" aria-label="Section navigation">
-          <a href="#passes" class="pager-btn" data-route="passes">&larr; Previous: Passes</a>
-          <a href="#specs" class="pager-btn pager-btn-next" data-route="specs">Next: Specs &rarr;</a>
-        </nav>
-      </div>
-    </div>
-
-    <div class="view-page" data-view="specs" hidden>
-    <!-- 5. System Requirements & VRAM Modes -->
+    <!-- Requirements -->
     <section id="specs" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Workstation Specs &amp; VRAM</p>
-            <h2>Runs on 4&ndash;8 GB Low VRAM up to 16 GB+ GPUs.</h2>
-          </div>
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker mono">REQUIREMENTS</p>
+          <h2>Runs on the GPU you already have.</h2>
         </div>
-
-        <div class="specs-grid">
-          <div class="spec-cell">
-            <div class="spec-head">
-              <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-monitor"/></svg></span>
-              <div class="spec-label">OS</div>
-            </div>
-            <div class="spec-value">Windows 10 / 11 (64-bit)</div>
-            <p class="spec-detail">Native desktop GPU runtime.</p>
-          </div>
-          <div class="spec-cell">
-            <div class="spec-head">
-              <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-chip"/></svg></span>
-              <div class="spec-label">GPU (Required)</div>
-            </div>
-            <div class="spec-value">NVIDIA CUDA (4 GB+)</div>
-            <p class="spec-detail">6&ndash;8 GB Low VRAM; 10&ndash;16 GB+ High.</p>
-          </div>
-          <div class="spec-cell">
-            <div class="spec-head">
-              <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-drive"/></svg></span>
-              <div class="spec-label">Disk Space</div>
-            </div>
-            <div class="spec-value">25 GB+ Free</div>
-            <p class="spec-detail">Runtime (~6 GB) + models (~6&ndash;15 GB).</p>
-          </div>
-          <div class="spec-cell">
-            <div class="spec-head">
-              <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-wifi-off"/></svg></span>
-              <div class="spec-label">Offline Grace</div>
-            </div>
-            <div class="spec-value">Up to 14 Days</div>
-            <p class="spec-detail">7-day check; 14-day offline grace.</p>
-          </div>
+        <div class="spec-grid">
+          <div class="spec"><span class="spec-k mono">SYSTEM</span><strong>Windows 10 / 11</strong><span>64-bit</span></div>
+          <div class="spec"><span class="spec-k mono">GPU</span><strong>NVIDIA, 4 GB+ VRAM</strong><span>CUDA required</span></div>
+          <div class="spec"><span class="spec-k mono">DISK</span><strong>25 GB free</strong><span>App ~6 GB + models</span></div>
+          <div class="spec"><span class="spec-k mono">OFFLINE</span><strong>Up to 14 days</strong><span>License check every 7 days</span></div>
         </div>
-
-        <div id="vramTiers" class="vram-tiers-wrap">
-          <p class="vram-tiers-title">Built-In GPU Memory Presets</p>
-          <div class="vram-tiers">
-            <article class="vram-tier-card">
-              <div class="vram-tier-head">
-                <div class="tier-title-wrap">
-                  <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-gauge"/></svg></span>
-                  <h3 class="vram-tier-name">Low VRAM</h3>
-                </div>
-                <span class="vram-tier-badge num">4&ndash;8 GB</span>
-              </div>
-              <p class="vram-tier-desc">Auto below 10 GB: sequential loading + smart tiling (<strong>6&ndash;8 GB</strong> full pipeline; <strong>4&ndash;6 GB</strong> light preset).</p>
-            </article>
-            <article class="vram-tier-card">
-              <div class="vram-tier-head">
-                <div class="tier-title-wrap">
-                  <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-zap"/></svg></span>
-                  <h3 class="vram-tier-name">Studio Pro</h3>
-                </div>
-                <span class="vram-tier-badge num">10&ndash;12 GB+</span>
-              </div>
-              <p class="vram-tier-desc">1024px pipeline keeping AI weights cached in VRAM between previews and batch exports.</p>
-            </article>
-            <article class="vram-tier-card">
-              <div class="vram-tier-head">
-                <div class="tier-title-wrap">
-                  <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-flame"/></svg></span>
-                  <h3 class="vram-tier-name">Ultra Max</h3>
-                </div>
-                <span class="vram-tier-badge num">12&ndash;16 GB+</span>
-              </div>
-              <p class="vram-tier-desc">8-step 2&times; ensemble PBR &amp; lighting passes alongside full-res depth and matting.</p>
-            </article>
-          </div>
-          <p class="hybrid-note"><strong>Hybrid GPU + CPU</strong> mode frees idle VRAM to system RAM by default.</p>
+        <div class="tier-grid">
+          <div class="tier"><div class="tier-head"><h3>Low VRAM</h3><span class="tag mono">4–8 GB</span></div><p>Turns on automatically below 10 GB. Models load one at a time; 6–8 GB runs the full pipeline, 4–6 GB uses a lighter preset.</p></div>
+          <div class="tier"><div class="tier-head"><h3>Studio</h3><span class="tag mono">10–12 GB</span></div><p>Higher internal resolution, with models kept in memory between previews and exports.</p></div>
+          <div class="tier"><div class="tier-head"><h3>Max</h3><span class="tag mono">12–16 GB+</span></div><p>Extra-quality materials and lighting passes alongside full-resolution depth and matting.</p></div>
         </div>
       </div>
     </section>
 
-      <div class="container">
-        <nav class="view-pager" aria-label="Section navigation">
-          <a href="#plugins" class="pager-btn" data-route="ecosystem">&larr; Previous: Plugins &amp; Guide</a>
-          <a href="#pricing" class="pager-btn pager-btn-next" data-route="pricing">Next: Pricing &amp; FAQ &rarr;</a>
-        </nav>
-      </div>
-    </div>
-
-    <div class="view-page" data-view="pricing" hidden>
-    <!-- 6. Pricing, Subscription & Windows Installer -->
-    <section id="download" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Pricing &amp; Download</p>
-            <h2>Simple subscription. Resumable setup.</h2>
-          </div>
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker mono">PRICING</p>
+          <h2>One plan. Every pass. Every update.</h2>
         </div>
-
-        <div class="download-grid">
-          <div class="panel">
-            <div class="card-title-row">
-              <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-key"/></svg></span>
-              <h3>Commercial Subscription</h3>
-            </div>
-            <div id="billingSwitch" class="billing-switch" role="group" aria-label="Billing interval">
-              <button id="billingMonthlyBtn" class="billing-btn" type="button" aria-pressed="false" data-billing="monthly">Monthly</button>
-              <button id="billingAnnualBtn" class="billing-btn" type="button" aria-pressed="true" data-billing="annual">Annual</button>
+        <div class="price-grid">
+          <div class="card price-card">
+            <div id="billingSwitch" class="billing" role="group" aria-label="Billing period">
+              <button id="billingMonthlyBtn" type="button" aria-pressed="false" data-billing="monthly">Monthly</button>
+              <button id="billingAnnualBtn" type="button" aria-pressed="true" data-billing="annual">Annual</button>
             </div>
             <div id="priceRow" class="price-row">
-              <span id="priceAmount" class="price-amount num">$59</span>
-              <span id="pricePeriod" class="price-period">/ year</span>
-              <span id="priceCurrency" class="price-currency">USD</span>
-              <span id="priceBadge" class="price-save">Save 30%</span>
+              <span id="priceAmount" class="price">$59</span>
+              <span id="pricePeriod" class="period">/ year</span>
+              <span id="priceBadge" class="save">Save 30%</span>
             </div>
-            <p id="priceLabel" class="price-note">Billed annually (~$4.92/mo) &middot; cancel anytime.</p>
-            <ul class="check-list">
-              <li id="licenseSeats">Up to 2 Windows PCs (non-concurrent)</li>
-              <li id="licenseUpdates">All updates (3.x, 4.x+) included while subscribed</li>
-              <li id="licenseGrace">14-day offline grace within your active plan</li>
-              <li>Exported passes, meshes &amp; renders stay yours permanently</li>
+            <p id="priceLabel" class="muted">Billed annually · cancel anytime.</p>
+            <ul class="checks">
+              <li id="licenseSeats">Up to 2 Windows PCs (not at the same time)</li>
+              <li id="licenseUpdates">All updates included while subscribed</li>
+              <li id="licenseGrace">14-day offline grace</li>
+              <li>Everything you export stays yours, even after you cancel</li>
             </ul>
-            <div class="panel-cta-row">
-              <a id="buyLicenseBtn" href="#download" class="btn btn-primary btn-lg"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span>Subscribe Now</span></a>
-            </div>
+            <a id="buyLicenseBtn" href="#pricing" class="btn btn-primary btn-lg btn-block">Subscribe</a>
           </div>
-
-          <div class="panel">
-            <div class="card-title-row">
-              <span class="icon-badge" aria-hidden="true"><svg class="ic"><use href="#i-download"/></svg></span>
-              <h3>Windows Installer</h3>
-            </div>
-            <div class="installer-meta">
-              <span id="installerVersion" class="ver-tag num">v3.10.27</span>
-              <span id="installerDate" class="num">2026-12-07</span>
-              <span id="installerFilename">Volmean_Studio_v3.10.27_Setup.exe</span>
-            </div>
-            <p id="installerNote" class="price-note">Resumable setup with NVIDIA GPU &amp; disk pre-check.</p>
-            <ul class="check-list">
-              <li>Upfront Windows 10/11, GPU &amp; free space verification</li>
-              <li>Auto-resumes dropped downloads seamlessly</li>
-              <li>Clean uninstaller with optional AI cache preservation</li>
+          <div class="card">
+            <div class="card-head"><h3>Windows installer</h3><span id="installerVersion" class="tag mono">v3.10.27</span></div>
+            <p class="muted"><span id="installerFilename" class="mono">Volmean_Studio_v3.10.27_Setup.exe</span> · <span id="installerDate" class="mono">2026-12-07</span></p>
+            <ul class="checks">
+              <li>Checks Windows, GPU and free space before installing</li>
+              <li>Downloads models with automatic resume</li>
+              <li>Clean uninstall, optionally keeping the model cache</li>
             </ul>
-            <div class="panel-cta-row">
-              <a id="downloadInstallerBtn" href="#download" class="btn btn-secondary btn-lg"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Download Setup.exe</span></a>
-            </div>
-            <div id="shaBox" class="sha-box" hidden>
-              <span class="sha-value"><span class="tx-muted">SHA-256:</span> <span id="installerSha" class="num"></span></span>
-              <button id="copyShaBtn" class="copy-btn" type="button">Copy</button>
-            </div>
+            <a id="downloadInstallerBtn" href="#pricing" class="btn btn-ghost btn-lg btn-block">Download Setup.exe</a>
+            <div id="shaBox" class="sha" hidden><span class="mono"><span class="muted">SHA-256</span> <span id="installerSha"></span></span><button id="copyShaBtn" class="copy-btn" type="button">Copy</button></div>
           </div>
-        </div>
-
-        <div class="guide-link-bar">
-          <span>Step-by-step install guide for Windows, Blender &amp; After Effects:</span>
-          <button id="openGuideFromDownloadBtn" class="btn btn-secondary btn-sm" type="button" data-open-wf="guide"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Open Setup Guide</span></button>
         </div>
       </div>
     </section>
 
-    <!-- 7. FAQ & Legal -->
+    <!-- FAQ -->
     <section id="faq" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Questions &amp; Licensing</p>
-            <h2>Frequently asked questions.</h2>
-          </div>
+      <div class="wrap narrow">
+        <div class="sec-head">
+          <p class="kicker mono">FAQ</p>
+          <h2>Questions.</h2>
         </div>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>How does the 2-PC subscription and offline grace period work?</summary>
-            <div class="faq-answer">Activate on up to two Windows PCs (non-concurrent), with all updates included while subscribed. Re-verifies every 7 days with up to 14 days of offline grace; locks upon expiration or refund until renewed.</div>
-          </details>
-          <details class="faq-item">
-            <summary>Do I own full commercial rights to my exported passes and relit videos?</summary>
-            <div class="faq-answer">Yes (EULA Section 6.7). Passes, 2.5D meshes, and relit renders generated while subscribed remain permanently yours for personal and client commercial work&mdash;subject to source footage rights and CreativeML OpenRAIL++-M terms.</div>
-          </details>
-          <details class="faq-item">
-            <summary>How do billing, cancellation, invoices, and refunds work?</summary>
-            <div class="faq-answer">Billing, VAT invoices, cancellations, and refunds run through our Merchant of Record. Cancel anytime to keep access through your paid period; refunds immediately deactivate the subscription key.</div>
-          </details>
-          <details class="faq-item">
-            <summary>What happens if my internet drops during setup or model downloads?</summary>
-            <div class="faq-answer">Both <code>Setup.exe</code> and the built-in updater checkpoint progress automatically and resume right where they left off.</div>
-          </details>
-          <details class="faq-item">
-            <summary>Are AI passes artifact-free, and do 4&ndash;8 GB GPUs work reliably?</summary>
-            <div class="faq-answer">Single-frame AI estimations may need comp cleanup on heavy blur, glass, hair, or noisy video. GPUs below 10 GB auto-enable <strong>Low VRAM</strong> (6&ndash;8 GB runs cleanly; 4&ndash;6 GB works using lighter normal modes).</div>
-          </details>
+        <div class="faq">
+          <details><summary>How do the two PCs and the offline grace work?</summary><p>Activate on up to two Windows PCs (not used at the same time). The app checks your license every 7 days and keeps working offline for up to 14 days within your paid period.</p></details>
+          <details><summary>Can I use what I export in client work?</summary><p>Yes. Passes, meshes and renders you make while subscribed are yours for personal and commercial work, permanently (EULA section 6.7), subject to the rights of your source footage and the Marigold OpenRAIL++ terms.</p></details>
+          <details><summary>How do billing, cancelling and refunds work?</summary><p>Payments, invoices, cancellations and refunds go through our Merchant of Record. Cancel any time and keep access until the end of the paid period. A refund deactivates the key.</p></details>
+          <details><summary>What if my connection drops during install?</summary><p>The installer and the built-in updater both resume from where they stopped.</p></details>
+          <details><summary>Will a 4–8 GB GPU really work?</summary><p>Yes. Below 10 GB, Low VRAM mode turns on automatically. 6–8 GB runs every pass; 4–6 GB works with the lighter normal models.</p></details>
         </div>
-
-        <div class="legal-bar">
-          <span>Commercial EULA, privacy policy, refund terms &amp; changelog.</span>
-          <div class="legal-bar-actions">
-            <button id="openEulaBtn" class="btn btn-secondary btn-sm" type="button">Commercial EULA</button>
-            <button id="openPrivacyBtn" class="btn btn-ghost btn-sm" type="button" data-open-info="privacy">Privacy &amp; Refunds</button>
-            <button id="openChangelogBtn" class="btn btn-ghost btn-sm" type="button" data-open-info="changelog">Changelog</button>
+        <div class="legal">
+          <span class="muted">License, privacy, refunds and release notes</span>
+          <div class="legal-actions">
+            <button id="openEulaBtn" class="btn btn-ghost btn-sm" type="button">EULA</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-open-info="privacy">Privacy &amp; refunds</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-open-info="changelog">Changelog</button>
           </div>
         </div>
       </div>
     </section>
-
-      <div class="container">
-        <nav class="view-pager" aria-label="Section navigation">
-          <a href="#specs" class="pager-btn" data-route="specs">&larr; Previous: Specs</a>
-          <a href="#overview" class="pager-btn pager-btn-next" data-route="overview">Back to Overview &rarr;</a>
-        </nav>
-      </div>
-    </div>
   </main>
 
   <footer id="siteFooter" class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img class="footer-logo" src="./assets/app-icon.png" alt="" width="20" height="20" decoding="async" />
-        <span>&copy; 2026 Volmean Studio &middot; Republic of Turkey &middot; <span id="footerVersion" class="num">v3.10.27</span></span>
-      </div>
-      <div class="footer-links">
-        <button id="footerChangelogBtn" class="footer-link-btn" type="button" data-open-info="changelog">Changelog</button>
-        <button id="footerPrivacyBtn" class="footer-link-btn" type="button" data-open-info="privacy">Privacy</button>
-        <button id="footerRefundBtn" class="footer-link-btn" type="button" data-open-info="refund">Refund Policy</button>
-        <button id="footerEulaBtn" class="footer-link-btn" type="button">EULA</button>
+    <div class="wrap footer-inner">
+      <span class="footer-brand"><img src="./assets/app-icon.png" alt="" width="18" height="18" /> © 2026 Volmean Studio · Republic of Turkey · <span id="footerVersion" class="mono">v3.10.27</span></span>
+      <span class="footer-links">
+        <button type="button" data-open-info="changelog">Changelog</button>
+        <button type="button" data-open-info="privacy">Privacy</button>
+        <button type="button" data-open-info="refund">Refunds</button>
+        <button id="footerEulaBtn" type="button">EULA</button>
         <a id="footerSupportLink" href="mailto:volmean@gmail.com">Support</a>
-      </div>
+      </span>
     </div>
   </footer>
 
-  <!-- EULA Modal -->
-  <div id="eulaModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="eulaModalTitle" hidden>
+  <!-- EULA -->
+  <div id="eulaModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="eulaTitle" hidden>
     <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="eulaModalTitle">Volmean Studio Commercial EULA</h3>
-        <button id="closeEulaBtn" class="modal-close" type="button" aria-label="Close EULA dialog">&times;</button>
-      </div>
-      <div class="modal-body">
-        <pre id="eulaBody" class="eula-pre">Loading End-User License Agreement...</pre>
-      </div>
+      <div class="modal-head"><h3 id="eulaTitle">Volmean Studio Commercial EULA</h3><button id="closeEulaBtn" class="modal-close" type="button" aria-label="Close">&times;</button></div>
+      <div class="modal-body"><pre id="eulaBody" class="eula">Loading…</pre></div>
     </div>
   </div>
 
-  <!-- Info Modal: Changelog, Privacy Policy, Refund & Cancellation -->
-  <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" hidden>
+  <!-- Changelog / privacy / refunds -->
+  <div id="infoModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden>
     <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="infoModalTitle">Release Notes &amp; Policies</h3>
-        <button id="closeInfoBtn" class="modal-close" type="button" aria-label="Close dialog">&times;</button>
-      </div>
-      <div class="modal-tabs" role="tablist" aria-label="Information sections">
-        <button id="infoTabChangelog" class="modal-tab" type="button" role="tab" aria-selected="true" data-info-tab="changelog">Changelog</button>
-        <button id="infoTabPrivacy" class="modal-tab" type="button" role="tab" aria-selected="false" data-info-tab="privacy">Privacy Policy</button>
-        <button id="infoTabRefund" class="modal-tab" type="button" role="tab" aria-selected="false" data-info-tab="refund">Refund &amp; Cancellation</button>
+      <div class="modal-head"><h3 id="infoTitle">Release notes &amp; policies</h3><button id="closeInfoBtn" class="modal-close" type="button" aria-label="Close">&times;</button></div>
+      <div class="modal-tabs" role="tablist">
+        <button class="mtab" type="button" role="tab" aria-selected="true" data-info-tab="changelog">Changelog</button>
+        <button class="mtab" type="button" role="tab" aria-selected="false" data-info-tab="privacy">Privacy</button>
+        <button class="mtab" type="button" role="tab" aria-selected="false" data-info-tab="refund">Refunds &amp; cancelling</button>
       </div>
       <div class="modal-body">
-        <div id="infoPanelChangelog" class="info-panel" role="tabpanel" aria-labelledby="infoTabChangelog">
-          <div class="changelog-entry">
-            <div class="changelog-ver"><span class="num">v3.10.27</span> <span>Latest Release</span></div>
-            <ul class="info-list">
-              <li>Added plugin-free <strong>3D Normal Relight</strong> rig to the After Effects panel (driven by any 3D Point/Spot Light with automatic 3D pass layer parenting and a prominent <code>CONTROLS - 3D Relight</code> layer).</li>
-              <li>Added last export folder memory and lighter default AE imports (skipping heavy extra DATA/EXR passes unless toggled on).</li>
-              <li>Polished Midnight Rose desktop buttons, official topbar icon, and standalone companion packaging.</li>
-            </ul>
-          </div>
-          <div class="changelog-entry">
-            <div class="changelog-ver"><span class="num">v3.10.26</span> <span>Commercial Prep</span></div>
-            <ul class="info-list">
-              <li>Commercial subscription licensing across up to 2 Windows workstations (7-day periodic online check, 14-day offline grace).</li>
-              <li>Midnight Rose glass primary controls and official multi-layer app icon across the desktop workspace and website.</li>
-              <li>Standalone companion downloads for Blender (<code>.py</code>) and After Effects (<code>.jsx</code>) separated cleanly from <code>Setup.exe</code>, plus signed update manifest support.</li>
-            </ul>
-          </div>
-          <div class="changelog-entry">
-            <div class="changelog-ver"><span class="num">v3.10.25</span> <span>After Effects Panel</span></div>
-            <ul class="info-list">
-              <li>Added dockable ScriptUI panel (<code>Volmean_Studio_AE_Panel.jsx</code>) building 16/32 bpc HDR <code>_VFX_Relight</code> comps with hidden <code>DATA</code> drivers and 1-click Depth DOF.</li>
-            </ul>
-          </div>
-          <div class="changelog-entry">
-            <div class="changelog-ver"><span class="num">v3.10.24 &ndash; v3.10.23</span> <span>Commercial Release Prep</span></div>
-            <ul class="info-list">
-              <li>Finalized Commercial EULA, resumable setup &amp; model downloader with upfront NVIDIA GPU and free disk checks, and commercial-cleared AI model weights.</li>
-            </ul>
-          </div>
-          <div class="changelog-entry">
-            <div class="changelog-ver"><span class="num">v3.10.22 &ndash; v3.10.21</span> <span>GPU &amp; Engine Fixes</span></div>
-            <ul class="info-list">
-              <li>Low-VRAM &amp; Hybrid GPU+CPU stability improvements, MoGe-2 joint depth/normal optimizations, and Marigold device/VAE reliability fixes.</li>
-            </ul>
-          </div>
+        <div id="infoPanelChangelog" class="info-panel">
+          <h4 class="mono">v3.10.27</h4>
+          <ul><li>After Effects panel: plugin-free 3D normal relight rig driven by any 3D point or spot light.</li><li>Remembers the last export folder; lighter default AE imports.</li></ul>
+          <h4 class="mono">v3.10.26</h4>
+          <ul><li>Subscription licensing on up to 2 PCs (7-day check, 14-day offline grace).</li><li>Blender and After Effects plugins as separate downloads; signed update manifest.</li></ul>
+          <h4 class="mono">v3.10.25</h4>
+          <ul><li>Dockable After Effects panel building 16/32 bpc comps with data layers and one-click depth of field.</li></ul>
+          <h4 class="mono">v3.10.21 – v3.10.24</h4>
+          <ul><li>Commercial EULA, resumable installer with GPU and disk checks, commercial-cleared models, Low-VRAM stability fixes.</li></ul>
         </div>
-
-        <div id="infoPanelPrivacy" class="info-panel" role="tabpanel" aria-labelledby="infoTabPrivacy" hidden>
-          <ul class="info-list">
-            <li><strong>Local-First Processing:</strong> All video clips, image plates, extracted AOV passes, 2.5D meshes, and relit renders remain 100% on your Windows workstation and are never uploaded to Volmean Studio servers.</li>
-            <li><strong>Zero Ad Tracking:</strong> Neither this website nor the desktop application uses advertising cookies, behavioral analytics, or third-party ad trackers.</li>
-            <li><strong>Licensing Telemetry:</strong> Subscription activation stores an encrypted local token and performs a lightweight online license check every 7 days (with 14-day offline grace inside your paid term).</li>
-            <li><strong>Checkout &amp; Billing Records:</strong> Payment processing, VAT/sales tax invoicing, and payment methods are handled directly by the Merchant of Record shown at checkout.</li>
-            <li><strong>Privacy Inquiries:</strong> Contact <a href="mailto:volmean@gmail.com" style="color:var(--acc);text-decoration:underline;">volmean@gmail.com</a> (Volmean Studio, Republic of Turkey).</li>
+        <div id="infoPanelPrivacy" class="info-panel" hidden>
+          <ul>
+            <li><strong>Local processing.</strong> Your clips, passes, meshes and renders stay on your PC and are never uploaded to us.</li>
+            <li><strong>No ad tracking.</strong> Neither this site nor the app uses advertising cookies or analytics trackers.</li>
+            <li><strong>License check.</strong> The app stores an encrypted local token and checks your license every 7 days.</li>
+            <li><strong>Payments.</strong> Handled by the Merchant of Record shown at checkout.</li>
+            <li><strong>Contact.</strong> <a href="mailto:volmean@gmail.com">volmean@gmail.com</a> (Volmean Studio, Republic of Turkey).</li>
           </ul>
         </div>
-
-        <div id="infoPanelRefund" class="info-panel" role="tabpanel" aria-labelledby="infoTabRefund" hidden>
-          <ul class="info-list">
-            <li><strong>Cancel Auto-Renewal Anytime:</strong> Monthly (<code>$7/mo</code>) and Annual (<code>$59/yr</code>) plans can be canceled anytime from your Merchant of Record receipt or billing portal. Access remains active until the end of the current paid period and locks afterward until renewed.</li>
-            <li><strong>Permanent Ownership of Exports:</strong> Every image, AOV pass, 2.5D mesh, and relit video generated during an active subscription stays permanently yours for personal and client commercial work (EULA Section 6.7), even if you cancel later.</li>
-            <li><strong>Refunds &amp; Invoices:</strong> Refund eligibility and VAT/sales tax invoices are managed through our Merchant of Record according to the policy displayed on checkout. Upon refund or chargeback, the subscription key is immediately deactivated.</li>
-            <li><strong>Billing Support:</strong> Reach out to <a href="mailto:volmean@gmail.com" style="color:var(--acc);text-decoration:underline;">volmean@gmail.com</a> with your order receipt for help.</li>
+        <div id="infoPanelRefund" class="info-panel" hidden>
+          <ul>
+            <li><strong>Cancel any time.</strong> Monthly ($7) and annual ($59) plans can be cancelled from your receipt or billing portal. Access stays until the end of the paid period.</li>
+            <li><strong>Your exports stay yours.</strong> Everything made while subscribed remains yours after cancelling (EULA section 6.7).</li>
+            <li><strong>Refunds &amp; invoices.</strong> Handled by our Merchant of Record under the policy shown at checkout. A refund or chargeback deactivates the key.</li>
+            <li><strong>Help.</strong> Email <a href="mailto:volmean@gmail.com">volmean@gmail.com</a> with your receipt.</li>
           </ul>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Launch / Early Access Notice Modal -->
-  <div id="linkNoticeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" hidden>
-    <div class="modal-card modal-card-sm">
-      <div class="modal-head">
-        <h3 id="noticeTitle">Launching Soon</h3>
-        <button id="closeNoticeBtn" class="modal-close" type="button" aria-label="Close dialog">&times;</button>
-      </div>
+  <!-- Launch notice (shown while checkout / installer links are empty) -->
+  <div id="linkNoticeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-head"><h3 id="noticeTitle">Launching soon</h3><button id="closeNoticeBtn" class="modal-close" type="button" aria-label="Close">&times;</button></div>
       <div class="modal-body">
-        <p id="noticeBody" style="margin:0;">Public checkout and installer downloads are preparing for launch.</p>
+        <p id="noticeBody">Checkout and downloads open soon.</p>
         <div class="modal-actions">
-          <a id="noticeMailBtn" class="btn btn-primary btn-sm" href="mailto:volmean@gmail.com?subject=Volmean%20Studio%20Launch%20Notification">Notify Me at Launch &rarr;</a>
-          <button id="noticeDismissBtn" class="btn btn-secondary btn-sm" type="button">Close</button>
+          <a id="noticeMailBtn" class="btn btn-primary btn-sm" href="mailto:volmean@gmail.com?subject=Volmean%20Studio%20launch">Email me at launch</a>
+          <button id="noticeDismissBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="./app.js?v=3.10.27-1"></script>
+  <script src="./app.js?v=4.0.0"></script>
 </body>
 </html>
