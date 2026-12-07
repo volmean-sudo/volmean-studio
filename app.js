@@ -70,7 +70,7 @@
   }
 
   function formatVer(ver) {
-    var s = String(ver || "3.10.24").trim();
+    var s = String(ver || "3.10.25").trim();
     return s.charAt(0).toLowerCase() === "v" ? s : "v" + s;
   }
 
@@ -84,7 +84,7 @@
   }
 
   function hydrateConfig() {
-    var verTag = formatVer(cfg.version || "3.10.24");
+    var verTag = formatVer(cfg.version || "3.10.25");
     var supportEmail = links.supportEmail || "volmean@gmail.com";
 
     ["headerVerBadge", "heroVersionTag", "installerVersion", "footerVersion"].forEach(function (id) {

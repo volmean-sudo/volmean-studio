@@ -1,6 +1,6 @@
 # Volmean Studio — Product & Download Website
 
-Static, zero-server commercial landing & download website for **Volmean Studio (`v3.10.24`)**.
+Static, zero-server commercial landing & download website for **Volmean Studio (`v3.10.25`)**.
 
 ## Structure
 
