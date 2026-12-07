@@ -929,7 +929,7 @@
     var items = document.querySelectorAll(".aov-item[data-cat]");
     if (!items.length) return;
 
-    setAovCatFn = function (cat) {
+    setAovCatFn = function (cat, syncHistory) {
       if (cat !== "lighting" && cat !== "geometry" && cat !== "utility" && cat !== "all") {
         cat = "lighting";
       }
@@ -944,11 +944,18 @@
       if (activeView === "passes" && updateContextBarFn) {
         updateContextBarFn("passes", cat);
       }
+      if (syncHistory && activeView === "passes") {
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({ view: "passes", sub: cat }, "");
+          }
+        } catch (err) {}
+      }
     };
 
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        setAovCatFn(btn.getAttribute("data-aov-cat") || "lighting");
+        setAovCatFn(btn.getAttribute("data-aov-cat") || "lighting", true);
       });
     });
   }
@@ -975,10 +982,9 @@
         updateContextBarFn("ecosystem", key);
       }
       if (updateUrl && activeView === "ecosystem") {
-        var h = key === "guide" ? "#setup-guide" : (key === "models" ? "#models" : "#plugins");
         try {
           if (window.history && window.history.replaceState) {
-            window.history.replaceState({ view: "ecosystem", sub: key }, "", h);
+            window.history.replaceState({ view: "ecosystem", sub: key }, "");
           }
         } catch (err) {}
       }
@@ -1070,18 +1076,20 @@
           btn.setAttribute("aria-pressed", activeItem && item.key === activeItem.key ? "true" : "false");
           btn.addEventListener("click", function () {
             if (viewKey === "passes" && setAovCatFn) {
-              setAovCatFn(item.key);
+              setAovCatFn(item.key, true);
             } else if (viewKey === "ecosystem" && activateWfTabFn) {
               activateWfTabFn(item.key, true);
             } else {
               updateContextBar(viewKey, item.key);
-              if (item.hash) {
-                try {
-                  if (window.history && window.history.replaceState) {
-                    window.history.replaceState({ view: viewKey, sub: item.key }, "", item.hash);
-                  }
-                } catch (err) {}
-              }
+              try {
+                if (window.history && window.history.replaceState) {
+                  window.history.replaceState({
+                    view: viewKey,
+                    sub: item.key,
+                    scrollTargetId: item.targetId || ""
+                  }, "");
+                }
+              } catch (err) {}
               if (item.targetId) scrollToElement(item.targetId);
             }
           });
@@ -1115,7 +1123,7 @@
       var subKey = opts.subKey || "";
       if (viewKey === "passes") {
         subKey = subKey || currentAovCat;
-        if (setAovCatFn) setAovCatFn(subKey);
+        if (setAovCatFn) setAovCatFn(subKey, false);
       } else if (viewKey === "ecosystem") {
         subKey = subKey || currentWfTab;
         if (activateWfTabFn) activateWfTabFn(subKey, false);
@@ -1134,20 +1142,16 @@
 
       document.title = meta.title;
 
-      var targetHash = opts.hash || meta.hash;
-      if (viewKey === "ecosystem" && !opts.hash) {
-        targetHash = subKey === "guide" ? "#setup-guide" : (subKey === "models" ? "#models" : "#plugins");
-      }
-      if (opts.pushHistory && targetHash && window.location.hash !== targetHash) {
+      if (opts.pushHistory) {
         try {
           if (window.history && window.history.pushState) {
-            window.history.pushState({ view: viewKey, sub: subKey }, "", targetHash);
-          } else {
-            window.location.hash = targetHash;
+            window.history.pushState({
+              view: viewKey,
+              sub: subKey,
+              scrollTargetId: opts.scrollTargetId || ""
+            }, "");
           }
-        } catch (err) {
-          try { window.location.hash = targetHash; } catch (err2) {}
-        }
+        } catch (err) {}
       }
 
       if (opts.scrollTargetId) {
@@ -1162,39 +1166,87 @@
     function resolveHash(hashStr) {
       var h = String(hashStr || "").toLowerCase();
       if (!h || h === "#" || h === "#overview" || h === "#hero") {
-        return { view: "overview", hash: "#overview" };
+        return { view: "overview" };
       }
       if (h === "#limitations") {
-        return { view: "overview", scrollTargetId: "limitations", hash: "#limitations" };
+        return { view: "overview", scrollTargetId: "limitations" };
       }
       if (h === "#explore") {
-        return { view: "overview", scrollTargetId: "explore", hash: "#explore" };
+        return { view: "overview", scrollTargetId: "explore" };
       }
       if (h === "#passes") {
-        return { view: "passes", hash: "#passes" };
+        return { view: "passes" };
       }
       if (h === "#plugins" || h === "#workflow") {
-        return { view: "ecosystem", subKey: "plugins", hash: "#plugins" };
+        return { view: "ecosystem", subKey: "plugins" };
       }
       if (h === "#setup-guide" || h === "#guide") {
-        return { view: "ecosystem", subKey: "guide", hash: "#setup-guide" };
+        return { view: "ecosystem", subKey: "guide" };
       }
       if (h === "#models") {
-        return { view: "ecosystem", subKey: "models", hash: "#models" };
+        return { view: "ecosystem", subKey: "models" };
       }
       if (h === "#specs") {
-        return { view: "specs", subKey: "hardware", hash: "#specs" };
+        return { view: "specs", subKey: "hardware" };
       }
       if (h === "#vram") {
-        return { view: "specs", subKey: "vram", scrollTargetId: "vramTiers", hash: "#vram" };
+        return { view: "specs", subKey: "vram", scrollTargetId: "vramTiers" };
       }
       if (h === "#pricing" || h === "#download") {
-        return { view: "pricing", subKey: "plans", hash: "#pricing" };
+        return { view: "pricing", subKey: "plans" };
       }
       if (h === "#faq") {
-        return { view: "pricing", subKey: "faq", scrollTargetId: "faq", hash: "#faq" };
+        return { view: "pricing", subKey: "faq", scrollTargetId: "faq" };
       }
-      return { view: "overview", hash: "#overview" };
+      return { view: "overview" };
+    }
+
+    function resolveQueryRoute() {
+      var page = "";
+      try {
+        var params = new URLSearchParams(window.location.search || "");
+        page = (params.get("page") || params.get("view") || "").trim().toLowerCase();
+      } catch (err) {}
+      if (!page || page === "overview" || page === "home") {
+        return { view: "overview" };
+      }
+      if (page === "passes") return { view: "passes" };
+      if (page === "plugins" || page === "ecosystem" || page === "workflow") {
+        return { view: "ecosystem", subKey: "plugins" };
+      }
+      if (page === "guide" || page === "setup-guide") {
+        return { view: "ecosystem", subKey: "guide" };
+      }
+      if (page === "models") {
+        return { view: "ecosystem", subKey: "models" };
+      }
+      if (page === "specs") {
+        return { view: "specs", subKey: "hardware" };
+      }
+      if (page === "vram") {
+        return { view: "specs", subKey: "vram", scrollTargetId: "vramTiers" };
+      }
+      if (page === "pricing" || page === "download") {
+        return { view: "pricing", subKey: "plans" };
+      }
+      if (page === "faq") {
+        return { view: "pricing", subKey: "faq", scrollTargetId: "faq" };
+      }
+      return { view: "overview" };
+    }
+
+    function stripStaleHash(stateObj) {
+      if (!window.history || !window.history.replaceState) return;
+      try {
+        var proto = window.location.protocol;
+        if (window.location.hash && (proto === "http:" || proto === "https:")) {
+          window.history.replaceState(stateObj, "", window.location.pathname + window.location.search);
+        } else {
+          window.history.replaceState(stateObj, "");
+        }
+      } catch (err) {
+        try { window.history.replaceState(stateObj, ""); } catch (err2) {}
+      }
     }
 
     document.querySelectorAll("[data-route]").forEach(function (el) {
@@ -1209,9 +1261,8 @@
     document.querySelectorAll("[data-open-wf]").forEach(function (el) {
       el.addEventListener("click", function (e) {
         var wfKey = el.getAttribute("data-open-wf") || "plugins";
-        var hash = wfKey === "guide" ? "#setup-guide" : (wfKey === "models" ? "#models" : "#plugins");
         e.preventDefault();
-        navigateTo("ecosystem", { subKey: wfKey, hash: hash, pushHistory: true });
+        navigateTo("ecosystem", { subKey: wfKey, pushHistory: true });
       });
     });
 
@@ -1220,14 +1271,40 @@
       navigateTo(res.view, {
         subKey: res.subKey,
         scrollTargetId: res.scrollTargetId,
-        hash: res.hash,
         pushHistory: false
+      });
+      stripStaleHash({
+        view: res.view,
+        sub: res.subKey || "",
+        scrollTargetId: res.scrollTargetId || ""
       });
     }
 
-    syncFromHash();
+    var initial = resolveQueryRoute();
+    navigateTo(initial.view, {
+      subKey: initial.subKey,
+      scrollTargetId: initial.scrollTargetId,
+      pushHistory: false
+    });
+    stripStaleHash({
+      view: initial.view,
+      sub: initial.subKey || "",
+      scrollTargetId: initial.scrollTargetId || ""
+    });
+
     window.addEventListener("hashchange", syncFromHash);
-    window.addEventListener("popstate", syncFromHash);
+    window.addEventListener("popstate", function (e) {
+      var st = e && e.state;
+      if (st && st.view && VIEW_META[st.view]) {
+        navigateTo(st.view, {
+          subKey: st.sub || "",
+          scrollTargetId: st.scrollTargetId || "",
+          pushHistory: false
+        });
+      } else {
+        navigateTo("overview", { pushHistory: false });
+      }
+    });
   }
 
   function initBillingSwitch() {
@@ -1243,7 +1320,10 @@
     });
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function boot() {
+    if (window.history && "scrollRestoration" in window.history) {
+      try { window.history.scrollRestoration = "manual"; } catch (err) {}
+    }
     hydrateConfig();
     trySyncManifest();
     initBillingSwitch();
@@ -1255,5 +1335,11 @@
     initCopyButtons();
     initModals();
     initMobileNav();
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();
