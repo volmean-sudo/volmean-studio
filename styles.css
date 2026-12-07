@@ -164,16 +164,20 @@ input {
 }
 
 .brand-mark {
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
-.brand-mark svg {
-  width: 24px;
-  height: 24px;
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(var(--acc-rgb), 0.24));
 }
 
 .brand-ver {
@@ -1550,6 +1554,21 @@ input {
   gap: 14px;
 }
 
+.footer-brand {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-logo {
+  width: 20px;
+  height: 20px;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -1744,6 +1763,10 @@ input {
   .brand {
     gap: 8px;
     font-size: 15px;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
   }
   .brand-ver {
     display: none;

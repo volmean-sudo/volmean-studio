@@ -9,6 +9,9 @@
   <meta property="og:description" content="Extract 15 editable VFX passes, test 3D lighting locally with custom HDRIs, and export EXR, ProRes 4444, GLB meshes, and compositor scripts on NVIDIA GPUs." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#070b16" />
+  <link rel="icon" type="image/png" sizes="256x256" href="./assets/app-icon.png" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" />
@@ -20,16 +23,7 @@
     <div class="container header-inner">
       <a href="#hero" class="brand" aria-label="Volmean Studio home">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <defs>
-              <linearGradient id="brandDiamond" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#f8c6dc" />
-                <stop offset="100%" stop-color="#e195bb" />
-              </linearGradient>
-            </defs>
-            <path d="M12 2.5 21.5 12 12 21.5 2.5 12z" fill="url(#brandDiamond)" />
-            <path d="M12 7.5 16.5 12 12 16.5 7.5 12z" fill="#070b16" opacity="0.6" />
-          </svg>
+          <img src="./assets/app-icon.png" alt="" width="30" height="30" decoding="async" />
         </span>
         <span>Volmean Studio</span>
         <span id="headerVerBadge" class="brand-ver num">v3.10.26</span>
@@ -588,7 +582,10 @@
 
   <footer id="siteFooter" class="site-footer">
     <div class="container footer-inner">
-      <div>&copy; 2026 Volmean Studio &middot; Republic of Turkey &middot; <span id="footerVersion" class="num">v3.10.26</span></div>
+      <div class="footer-brand">
+        <img class="footer-logo" src="./assets/app-icon.png" alt="" width="20" height="20" decoding="async" />
+        <span>&copy; 2026 Volmean Studio &middot; Republic of Turkey &middot; <span id="footerVersion" class="num">v3.10.26</span></span>
+      </div>
       <div class="footer-links">
         <button id="footerEulaBtn" class="footer-link-btn" type="button">EULA</button>
         <a id="footerSupportLink" href="mailto:volmean@gmail.com">volmean@gmail.com</a>
