@@ -146,13 +146,10 @@
       aeBtn.href = links.afterEffectsPluginUrl;
     }
 
-    ["footerSupportLink", "noticeSupportLink"].forEach(function (id) {
-      var el = byId(id);
-      if (el) {
-        el.textContent = supportEmail;
-        el.href = "mailto:" + supportEmail;
-      }
-    });
+    var footerSupport = byId("footerSupportLink");
+    if (footerSupport) {
+      footerSupport.href = "mailto:" + supportEmail;
+    }
 
     var mailBtn = byId("noticeMailBtn");
     if (mailBtn) {
