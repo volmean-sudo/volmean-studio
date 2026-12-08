@@ -148,7 +148,7 @@
   // Two sample clips. Each lists its folder, the file used for the "Footage" tab and the passes it has.
   var CLIPS = {
     anime: { dir: "./assets/demo/", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: {} },
-    live: { dir: "./assets/demo/live/", footage: "source", footageLabel: "SOURCE FOOTAGE", noPass: { "line-art": 1, "edge-matte": 1, "alpha": 1 } }
+    live: { dir: "./assets/demo/live/", v: "?v=4", footage: "source", footageLabel: "SOURCE FOOTAGE", noPass: { "line-art": 1, "edge-matte": 1, "alpha": 1 } }
   };
 
   function initPlayer() {
@@ -197,7 +197,7 @@
       var next = back;
       var wasPaused = front.paused && front.readyState > 0;
       next.pause();
-      next.src = c.dir + file + ".mp4";
+      next.src = c.dir + file + ".mp4" + (c.v || "");
       next.addEventListener("loadeddata", function onData() {
         next.removeEventListener("loadeddata", onData);
         if (id !== loadId) return;
