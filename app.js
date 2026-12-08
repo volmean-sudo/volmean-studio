@@ -19,6 +19,7 @@
     "depth": "DEPTH",
     "line-art": "LINE ART",
     "curvature": "CURVATURE",
+    "ao": "AMBIENT OCCLUSION",
     "roughness": "ROUGHNESS",
     "position": "POSITION",
     "edge-matte": "EDGE MATTE",
