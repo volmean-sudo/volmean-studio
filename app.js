@@ -12,8 +12,7 @@
   var billing = pricing.defaultBilling === "monthly" ? "monthly" : "annual";
 
   var PASS_LABELS = {
-    "source": "GREEN SCREEN SOURCE",
-    "keyed": "KEYED SOURCE",
+    "keyed": "KEYED FOOTAGE",
     "base-color": "BASE COLOR",
     "shading": "SHADING",
     "normal": "NORMAL",

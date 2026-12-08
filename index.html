@@ -57,6 +57,7 @@
         <span id="headerVerBadge" class="ver mono">v3.10.27</span>
       </a>
       <nav id="siteNav" class="site-nav" aria-label="Primary">
+        <a href="#limits">Before you buy</a>
         <a href="#passes">Passes</a>
         <a href="#workflow">Workflow</a>
         <a href="#specs">Requirements</a>
@@ -87,11 +88,10 @@
         <figure class="player" aria-label="Real export from Volmean Studio">
           <div class="player-stage">
             <video id="passPlayer" src="./assets/demo/keyed.mp4" poster="./assets/demo/keyed.webp" muted loop playsinline autoplay preload="auto"></video>
-            <span id="playerLabel" class="player-label mono">KEYED SOURCE</span>
+            <span id="playerLabel" class="player-label mono">KEYED FOOTAGE</span>
           </div>
           <div class="player-tabs" role="tablist" aria-label="Choose a pass">
-            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="source">Green screen</button>
-            <button type="button" role="tab" class="ptab" aria-selected="true" data-pass="keyed">Keyed</button>
+            <button type="button" role="tab" class="ptab" aria-selected="true" data-pass="keyed">Footage</button>
             <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="base-color">Base Color</button>
             <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="shading">Shading</button>
             <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="normal">Normal</button>
@@ -112,6 +112,25 @@
           <li><strong>16-bit PNG · EXR · ProRes</strong><span>Comp-ready layers</span></li>
           <li><strong>Anime &amp; live action</strong><span>Separate tuned modes</span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Honest expectations: kept high on the page on purpose -->
+    <section id="limits" class="limits" aria-labelledby="limitsTitle">
+      <div class="wrap">
+        <div class="limits-box">
+          <div class="limits-head">
+            <span class="limits-badge mono">READ BEFORE YOU SUBSCRIBE</span>
+            <h2 id="limitsTitle">What it can and can't do.</h2>
+            <p>We'd rather you know this now than after paying.</p>
+          </div>
+          <ul class="limits-list">
+            <li><strong>Estimated from pixels, not scanned.</strong> Depth, normals and materials come from AI models looking at a single 2D frame. They are good, not perfect.</li>
+            <li><strong>Hard shots need clean-up.</strong> Heavy motion blur, glass, smoke or very noisy video can show artefacts or slight flicker.</li>
+            <li><strong>Clean input, clean output.</strong> Sharp footage and clips with a proper alpha give the best results.</li>
+            <li><strong>Nothing is baked in.</strong> Every pass is a separate 16-bit or EXR layer you can adjust in your comp.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -136,24 +155,6 @@
           <article class="pass-card"><video data-src="./assets/demo/alpha.mp4" poster="./assets/demo/alpha.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Alpha</h3><span class="tag mono">Matte</span><p>The cutout. Taken from your clip's alpha, or made by the built-in subject cutout.</p></div></article>
         </div>
         <p class="also"><span class="mono">ALSO EXPORTS</span> Specular · Metallic · Ambient Occlusion · Motion Vectors · Clean Plate · Glow · 2.5D mesh (.GLB / .OBJ)</p>
-      </div>
-    </section>
-
-    <!-- Honest expectations -->
-    <section id="limits" class="section section-tight">
-      <div class="wrap">
-        <div class="note-box">
-          <div class="note-head">
-            <p class="kicker mono">BEFORE YOU SUBSCRIBE</p>
-            <h2>What it can and can't do.</h2>
-          </div>
-          <ul class="note-list">
-            <li><strong>Estimated from pixels, not scanned.</strong> Depth, normals and materials come from AI models looking at a single 2D frame. They are good, not perfect.</li>
-            <li><strong>Hard shots need clean-up.</strong> Heavy motion blur, glass, smoke or very noisy video can show artefacts or slight flicker.</li>
-            <li><strong>Clean input, clean output.</strong> Sharp footage and clips with a proper alpha give the best results.</li>
-            <li><strong>Nothing is baked in.</strong> Every pass is a separate 16-bit or EXR layer you can adjust in your comp.</li>
-          </ul>
-        </div>
       </div>
     </section>
 
@@ -269,6 +270,7 @@
               <li>Everything you export stays yours, even after you cancel</li>
             </ul>
             <a id="buyLicenseBtn" href="#pricing" class="btn btn-primary btn-lg btn-block">Subscribe</a>
+            <p class="pre-buy">Please read <a href="#limits">what it can and can't do</a> before subscribing.</p>
           </div>
           <div class="card">
             <div class="card-head"><h3>Windows installer</h3><span id="installerVersion" class="tag mono">v3.10.27</span></div>
