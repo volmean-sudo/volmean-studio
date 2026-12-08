@@ -142,13 +142,13 @@ p { margin: 0; }
 .sec-lead { color: var(--tx-2); margin-top: 14px; font-size: 17px; }
 
 /* Pass gallery */
-.pass-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.pass-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .pass-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; transition: border-color 0.2s ease, transform 0.2s ease; }
 .pass-card:hover { border-color: var(--line-2); transform: translateY(-2px); }
 .pass-card video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
-.pass-body { padding: 14px 16px 18px; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; }
-.pass-body h3 { font-size: 17px; }
-.pass-body p { grid-column: 1 / -1; font-size: 14px; color: var(--tx-2); }
+.pass-body { padding: 10px 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; }
+.pass-body h3 { font-size: 15px; }
+.pass-body p { grid-column: 1 / -1; font-size: 13px; color: var(--tx-2); }
 .tag { font-size: 11px; color: var(--tx-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
 .also { margin-top: 24px; color: var(--tx-2); font-size: 14px; }
 .also .mono { font-size: 11px; letter-spacing: 0.1em; color: var(--tx-3); margin-right: 10px; }

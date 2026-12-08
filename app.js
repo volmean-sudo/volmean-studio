@@ -64,7 +64,9 @@
       if ($("pricePeriod")) $("pricePeriod").textContent = p.period || "";
       var badge = $("priceBadge");
       if (badge) { badge.hidden = !p.badge; if (p.badge) badge.textContent = p.badge; }
-      setText("heroPriceSpan", p.amount ? p.amount + (billing === "monthly" ? "/mo" : "/yr") : "");
+      // The hero always quotes the monthly price (its button buys the monthly plan)
+      var mo = pricing.monthly || {};
+      setText("heroPriceSpan", mo.amount ? mo.amount + "/mo" : "");
     }
     setText("priceLabel", p.note);
     bindLinks();
@@ -124,7 +126,8 @@
 
   function bindLinks() {
     var p = plan();
-    wire(["navBuyBtn", "heroBuyBtn", "buyLicenseBtn"], String(p.buyUrl || links.buyUrl || "").trim(), "buy", "#pricing");
+    wire(["navBuyBtn", "buyLicenseBtn"], String(p.buyUrl || links.buyUrl || "").trim(), "buy", "#pricing");
+    wire(["heroBuyBtn"], String((pricing.monthly || {}).buyUrl || links.buyUrl || "").trim(), "buy", "#pricing");
     wire(["heroDownloadBtn", "downloadInstallerBtn"], String(links.downloadInstallerUrl || "").trim(), "download", "#pricing");
   }
 
@@ -147,7 +150,7 @@
   /* ---------- pass player ---------- */
   // Two sample clips. Each lists its folder, the file used for the "Footage" tab and the passes it has.
   var CLIPS = {
-    anime: { dir: "./assets/demo/", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: {} },
+    anime: { dir: "./assets/demo/", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: { "roughness": 1 } },
     live: { dir: "./assets/demo/live/", v: "?v=4", footage: "source", footageLabel: "SOURCE FOOTAGE", noPass: { "line-art": 1, "edge-matte": 1, "alpha": 1 } }
   };
 

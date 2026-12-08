@@ -7,7 +7,7 @@
  * visitors a clean early-access / launch notification modal.
  */
 window.VOLMEAN_SITE_CONFIG = {
-  version: "3.10.33",
+  version: "3.10.34",
   released: "2026-12-08",
   edition: "Commercial Edition",
 
@@ -38,7 +38,7 @@ window.VOLMEAN_SITE_CONFIG = {
     // Fallback checkout URL if plan-specific pricing.monthly/annual.buyUrl is blank
     buyUrl: "",
     // Example: "https://updates.volmeanstudio.com/Volmean_Studio_v3.10.33_Setup.exe"
-    downloadInstallerUrl: "",
+    downloadInstallerUrl: "https://github.com/volmean-sudo/volmean-studio/releases/download/v3.10.34/Volmean_Studio_v3.10.34_Setup.exe",
     // Optional: Public Cloudflare R2 / CDN URL of latest_commercial.json for live version/SHA-256 sync
     // Example: "https://updates.volmeanstudio.com/latest_commercial.json"
     manifestUrl: "",
@@ -48,8 +48,8 @@ window.VOLMEAN_SITE_CONFIG = {
   },
 
   installer: {
-    filename: "Volmean_Studio_v3.10.33_Setup.exe",
-    sha256: "",
+    filename: "Volmean_Studio_v3.10.34_Setup.exe",
+    sha256: "8085f1f2fc24cd15b32142041e3127f7519047995f719776ee7ee866f3fbff0c",
     sizeLabel: "Windows 10 / 11 (64-bit) Installer",
     note: "Resumable setup with NVIDIA GPU & disk pre-check"
   }
