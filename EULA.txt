@@ -138,8 +138,9 @@ corresponding License Key is automatically deactivated.
     separate executable and is run as a separate process; it is not part of
     the Software and this Agreement does not apply to it. You may copy, modify,
     and redistribute FFmpeg under the terms of the LGPLv3. Its source code is
-    available from https://github.com/FFmpeg/FFmpeg/tree/n9.1 and
-    https://github.com/FFmpeg-Builds/FFmpeg-Builds. Volmean Studio
+    available from
+    https://github.com/volmean-sudo/volmean-studio/releases/tag/ffmpeg-lgpl-9.1.
+    Volmean Studio
     will also provide the corresponding source code of the FFmpeg build it
     distributes on request, for at least three (3) years from the date you
     received the Software (contact: volmean@gmail.com).
