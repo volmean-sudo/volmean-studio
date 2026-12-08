@@ -13,7 +13,7 @@ window.VOLMEAN_SITE_CONFIG = {
 
   pricing: {
     showPrice: true,
-    defaultBilling: "annual", // "annual" | "monthly"
+    defaultBilling: "monthly", // "annual" | "monthly"
     currency: "USD",
     monthly: {
       amount: "$7",

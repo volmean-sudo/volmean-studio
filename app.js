@@ -93,33 +93,40 @@
     applyBilling();
   }
 
-  function notice(kind) {
+  function notice(kind, planKey) {
     var mail = links.supportEmail || "volmean@gmail.com";
-    var p = plan();
-    var planDesc = (billing === "monthly" ? "monthly" : "annual") + (p.amount ? " (" + p.amount + ")" : "");
+    var key = planKey || billing;
+    var p = pricing[key] || {};
+    var planDesc = key + (p.amount ? " (" + p.amount + ")" : "");
     var subject;
     if (kind === "buy") {
       setText("noticeTitle", "Subscriptions open soon");
-      setText("noticeBody", "Checkout for the " + planDesc + " plan isn't live yet. Leave your email and we'll tell you the moment it opens.");
+      setText("noticeBody", "Checkout for the " + planDesc + " plan isn't live yet. Email us and we'll reply the day it opens.");
       subject = "Volmean Studio " + verTag() + " subscription early access (" + planDesc + ")";
     } else {
       setText("noticeTitle", "Installer coming soon");
-      setText("noticeBody", "The Windows installer for Volmean Studio " + verTag() + " is being packaged. Leave your email and we'll send the link when it's ready.");
+      setText("noticeBody", "The Windows installer for Volmean Studio " + verTag() + " is being packaged. Email us and we'll send you the link when it's ready.");
       subject = "Volmean Studio " + verTag() + " installer";
     }
     if ($("noticeMailBtn")) $("noticeMailBtn").href = "mailto:" + mail + "?subject=" + encodeURIComponent(subject);
     openModal($("linkNoticeModal"), $("closeNoticeBtn"));
   }
 
-  function wire(ids, url, kind, fallbackHash) {
+  function wire(ids, url, kind, fallbackHash, planKey) {
     ids.forEach(function (id) {
       var el = $(id);
       if (!el) return;
+      // Before checkout exists, buy buttons say "Get notified" instead of promising a subscription
+      var label = el.querySelector(".buy-label");
+      if (label) {
+        if (!label.hasAttribute("data-live")) label.setAttribute("data-live", label.textContent);
+        label.textContent = url ? label.getAttribute("data-live") : label.getAttribute("data-soon");
+      }
       if (url) {
         el.href = url; el.target = "_blank"; el.rel = "noopener noreferrer"; el.onclick = null;
       } else {
         el.removeAttribute("target"); el.removeAttribute("rel"); el.href = fallbackHash;
-        el.onclick = function (e) { e.preventDefault(); notice(kind); };
+        el.onclick = function (e) { e.preventDefault(); notice(kind, planKey); };
       }
     });
   }
@@ -127,7 +134,11 @@
   function bindLinks() {
     var p = plan();
     wire(["navBuyBtn", "buyLicenseBtn", "ctaBuyBtn"], String(p.buyUrl || links.buyUrl || "").trim(), "buy", "#pricing");
-    wire(["heroBuyBtn"], String((pricing.monthly || {}).buyUrl || links.buyUrl || "").trim(), "buy", "#pricing");
+    var heroUrl = String((pricing.monthly || {}).buyUrl || links.buyUrl || "").trim();
+    wire(["heroBuyBtn"], heroUrl, "buy", "#pricing", "monthly");
+    // "Opening soon" notes show only while no plan can be bought
+    var live = !!(heroUrl || String((pricing.annual || {}).buyUrl || "").trim());
+    document.querySelectorAll(".soon-only").forEach(function (n) { n.hidden = live; });
     wire(["heroDownloadBtn", "downloadInstallerBtn", "ctaDownloadBtn"], String(links.downloadInstallerUrl || "").trim(), "download", "#pricing");
   }
 
@@ -165,6 +176,18 @@
       motion.players.forEach(function (fn) { fn(p); });
     }
   };
+
+  function initTabFade() {
+    var t = document.querySelector(".player-tabs");
+    if (!t) return;
+    function upd() {
+      t.classList.toggle("more-right", t.scrollLeft + t.clientWidth < t.scrollWidth - 2);
+      t.classList.toggle("more-left", t.scrollLeft > 2);
+    }
+    t.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    upd();
+  }
 
   function initPlayer() {
     var video = $("passPlayer");
@@ -430,6 +453,7 @@
     hydrate();
     initBilling();
     initPlayer();
+    initTabFade();
     initGallery();
     initModals();
     initCopy();

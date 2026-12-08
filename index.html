@@ -43,8 +43,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=4.3.4" />
-  <script src="./site-config.js?v=4.3.4"></script>
+  <link rel="stylesheet" href="./styles.css?v=4.3.5" />
+  <script src="./site-config.js?v=4.3.5"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -65,7 +65,7 @@
         <a href="#faq">FAQ</a>
       </nav>
       <div class="header-actions">
-        <a id="navBuyBtn" href="#pricing" class="btn btn-primary btn-sm">Subscribe</a>
+        <a id="navBuyBtn" href="#pricing" class="btn btn-primary btn-sm"><span class="buy-label" data-soon="Notify me">Subscribe</span></a>
         <button id="navMenuBtn" class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -81,10 +81,10 @@
         <h1>Every pass you need,<br /><span class="grad-text">straight from video or photo.</span></h1>
         <p class="lead">Drop in a clip or a single image. Get base color, shading, normals, depth, line art and more as editable layers for Blender, After Effects, Nuke and Fusion. Everything runs on your own GPU: no uploads, no credits.</p>
         <div class="cta-row">
-          <a id="heroBuyBtn" href="#pricing" class="btn btn-primary btn-lg">Start subscription · <span id="heroPriceSpan">$7/mo</span></a>
+          <a id="heroBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch">Start subscription</span> · <span id="heroPriceSpan">$7/mo</span></a>
           <a id="heroDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg">Download for Windows</a>
         </div>
-        <p class="cta-note">Free download · the app needs an active subscription key to run</p>
+        <p class="cta-note"><span class="soon-only">Subscriptions open soon · </span>Free download · the app needs an active subscription key to run</p>
 
         <figure class="player" aria-label="Real export from Volmean Studio">
           <div class="clip-switch" role="group" aria-label="Choose a sample clip">
@@ -302,7 +302,8 @@
               <li id="licenseGrace">14-day offline grace</li>
               <li>Everything you export stays yours, even after you cancel</li>
             </ul>
-            <a id="buyLicenseBtn" href="#pricing" class="btn btn-primary btn-lg btn-block">Subscribe</a>
+            <p class="soon-only launch-note"><span class="tag mono">Opening soon</span> Checkout isn't live yet. Get notified and we'll email you the day it opens.</p>
+            <a id="buyLicenseBtn" href="#pricing" class="btn btn-primary btn-lg btn-block"><span class="buy-label" data-soon="Get notified at launch">Subscribe</span></a>
             <p class="pre-buy">Please review the <a href="#limits">known limitations</a> before subscribing.</p>
           </div>
           <div class="card">
@@ -354,7 +355,7 @@
         <h2 id="startTitle">Try it on your own footage.</h2>
         <p class="sec-lead">Windows 10 / 11 · NVIDIA GPU with 4 GB+ VRAM · cancel anytime.</p>
         <div class="cta-row">
-          <a id="ctaBuyBtn" href="#pricing" class="btn btn-primary btn-lg">Start subscription</a>
+          <a id="ctaBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch">Start subscription</span></a>
           <a id="ctaDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg">Download for Windows</a>
         </div>
       </div>
@@ -444,13 +445,13 @@
       <div class="modal-body">
         <p id="noticeBody">Checkout and downloads open soon.</p>
         <div class="modal-actions">
-          <a id="noticeMailBtn" class="btn btn-primary btn-sm" href="mailto:volmean@gmail.com?subject=Volmean%20Studio%20launch">Email me at launch</a>
+          <a id="noticeMailBtn" class="btn btn-primary btn-sm" href="mailto:volmean@gmail.com?subject=Volmean%20Studio%20launch">Email us</a>
           <button id="noticeDismissBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
         </div>
       </div>
     </div>
   </dialog>
 
-  <script src="./app.js?v=4.3.4"></script>
+  <script src="./app.js?v=4.3.5"></script>
 </body>
 </html>
