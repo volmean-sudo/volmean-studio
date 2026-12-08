@@ -121,14 +121,14 @@
         <div class="limits-box">
           <div class="limits-head">
             <span class="limits-badge mono">READ BEFORE YOU SUBSCRIBE</span>
-            <h2 id="limitsTitle">What it can and can't do.</h2>
-            <p>We'd rather you know this now than after paying.</p>
+            <h2 id="limitsTitle">Known limitations</h2>
+            <p>Volmean Studio accelerates compositing work; it does not replace passes rendered from real 3D geometry. Please review the following before subscribing.</p>
           </div>
           <ul class="limits-list">
-            <li><strong>Estimated from pixels, not scanned.</strong> Depth, normals and materials come from AI models looking at a single 2D frame. They are good, not perfect.</li>
-            <li><strong>Hard shots need clean-up.</strong> Heavy motion blur, glass, smoke or very noisy video can show artefacts or slight flicker.</li>
-            <li><strong>Clean input, clean output.</strong> Sharp footage and clips with a proper alpha give the best results.</li>
-            <li><strong>It takes a few minutes, not seconds.</strong> The 3.5 s clip on this page took about 2 minutes on a 16 GB card. Smaller GPUs and longer shots take longer.</li>
+            <li><strong>AI estimation, not measured geometry.</strong> Depth, normal and material passes are estimated from single 2D frames. Accuracy varies from shot to shot.</li>
+            <li><strong>Demanding footage.</strong> Heavy motion blur, glass, smoke and high-noise video may produce artefacts or minor temporal flicker that need clean-up in compositing.</li>
+            <li><strong>Source quality.</strong> Sharp, well-exposed footage and clips with a clean alpha channel give the most reliable results.</li>
+            <li><strong>Processing time.</strong> Exports are not real-time. The 3.5-second clip shown above took approximately two minutes on a 16 GB GPU; lower-VRAM cards and longer shots take proportionally longer.</li>
           </ul>
         </div>
       </div>
@@ -270,7 +270,7 @@
               <li>Everything you export stays yours, even after you cancel</li>
             </ul>
             <a id="buyLicenseBtn" href="#pricing" class="btn btn-primary btn-lg btn-block">Subscribe</a>
-            <p class="pre-buy">Please read <a href="#limits">what it can and can't do</a> before subscribing.</p>
+            <p class="pre-buy">Please review the <a href="#limits">known limitations</a> before subscribing.</p>
           </div>
           <div class="card">
             <div class="card-head"><h3>Windows installer</h3><span id="installerVersion" class="tag mono">v3.10.27</span></div>
