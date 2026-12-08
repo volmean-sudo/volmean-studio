@@ -144,25 +144,33 @@
   }
 
   /* ---------- pass player ---------- */
+  // Two sample clips. Each lists its folder, the file used for the "Footage" tab and the passes it has.
+  var CLIPS = {
+    anime: { dir: "./assets/demo/", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: {} },
+    live: { dir: "./assets/demo/live/", footage: "source", footageLabel: "SOURCE FOOTAGE", noPass: { "line-art": 1, "edge-matte": 1, "alpha": 1 } }
+  };
+
   function initPlayer() {
     var video = $("passPlayer");
     var label = $("playerLabel");
     var tabs = Array.prototype.slice.call(document.querySelectorAll(".ptab[data-pass]"));
+    var clipBtns = Array.prototype.slice.call(document.querySelectorAll(".clip-btn[data-clip]"));
+    var caps = Array.prototype.slice.call(document.querySelectorAll(".player-cap[data-clip]"));
     if (!video || !tabs.length) return;
+    var clip = "anime";
+    var current = tabs[0];
 
-    function select(tab, focus) {
-      var key = tab.getAttribute("data-pass");
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute("aria-selected", on ? "true" : "false");
-        t.tabIndex = on ? 0 : -1;
-      });
-      if (focus) tab.focus();
-      if (label) label.textContent = PASS_LABELS[key] || key.toUpperCase();
-      var t0 = video.currentTime || 0;
+    function visibleTabs() { return tabs.filter(function (t) { return !t.hidden; }); }
+
+    function load(keepTime) {
+      var c = CLIPS[clip];
+      var key = current.getAttribute("data-pass");
+      var file = key === "keyed" ? c.footage : key;
+      if (label) label.textContent = key === "keyed" ? c.footageLabel : (PASS_LABELS[key] || key.toUpperCase());
+      var t0 = keepTime ? (video.currentTime || 0) : 0;
       var wasPaused = video.paused && video.readyState > 0;
-      video.poster = "./assets/demo/" + key + ".webp";
-      video.src = "./assets/demo/" + key + ".mp4";
+      video.poster = c.dir + file + ".webp";
+      video.src = c.dir + file + ".mp4";
       video.addEventListener("loadedmetadata", function once() {
         video.removeEventListener("loadedmetadata", once);
         try { video.currentTime = Math.min(t0, Math.max(0, (video.duration || 0) - 0.05)); } catch (e) {}
@@ -170,16 +178,44 @@
       });
     }
 
-    tabs.forEach(function (tab, i) {
+    function select(tab, focus) {
+      current = tab;
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+      });
+      if (focus) tab.focus();
+      load(true);
+    }
+
+    function setClip(name) {
+      if (!CLIPS[name] || name === clip) return;
+      clip = name;
+      clipBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-clip") === name ? "true" : "false"); });
+      caps.forEach(function (c) { c.hidden = c.getAttribute("data-clip") !== name; });
+      var no = CLIPS[name].noPass;
+      tabs.forEach(function (t) { t.hidden = !!no[t.getAttribute("data-pass")]; });
+      if (current.hidden) current = tabs[0];
+      select(current, false);
+    }
+
+    clipBtns.forEach(function (b) {
+      b.addEventListener("click", function () { setClip(b.getAttribute("data-clip")); });
+    });
+
+    tabs.forEach(function (tab) {
       tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
       tab.addEventListener("click", function () { select(tab, false); });
       tab.addEventListener("keydown", function (e) {
+        var vis = visibleTabs();
+        var i = vis.indexOf(tab);
         var j = null;
-        if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
-        else if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+        if (e.key === "ArrowRight") j = (i + 1) % vis.length;
+        else if (e.key === "ArrowLeft") j = (i - 1 + vis.length) % vis.length;
         else if (e.key === "Home") j = 0;
-        else if (e.key === "End") j = tabs.length - 1;
-        if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+        else if (e.key === "End") j = vis.length - 1;
+        if (j !== null) { e.preventDefault(); select(vis[j], true); }
       });
     });
 

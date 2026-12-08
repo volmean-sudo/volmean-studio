@@ -96,6 +96,15 @@ p { margin: 0; }
 
 /* Pass player */
 .player { margin: 48px 0 0; }
+.clip-switch { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 12px; background: var(--card); border: 1px solid var(--line-2); border-radius: 999px; }
+.clip-btn {
+  background: transparent; border: 0; border-radius: 999px; padding: 8px 16px; color: var(--tx-2);
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.clip-btn span { font-weight: 400; color: var(--tx-3); }
+.clip-btn:hover { color: var(--tx-1); }
+.clip-btn[aria-pressed="true"] { background: var(--acc-soft); color: var(--tx-1); box-shadow: inset 0 0 0 1px rgba(240, 168, 200, 0.4); }
+.clip-btn[aria-pressed="true"] span { color: var(--tx-2); }
 .player-stage {
   position: relative; aspect-ratio: 16 / 9; border-radius: var(--r) var(--r) 0 0; overflow: hidden;
   background: #000; border: 1px solid var(--line-2); border-bottom: 0;
@@ -279,6 +288,7 @@ p { margin: 0; }
 }
 @media (max-width: 480px) {
   .spec-grid, .facts, .limits-list { grid-template-columns: 1fr; }
+  .clip-btn span { display: none; }
   .brand .ver { display: none; }
   .cta-row .btn { width: 100%; }
 }

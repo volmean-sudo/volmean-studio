@@ -86,6 +86,10 @@
         </div>
 
         <figure class="player" aria-label="Real export from Volmean Studio">
+          <div class="clip-switch" role="group" aria-label="Choose a sample clip">
+            <button type="button" class="clip-btn" aria-pressed="true" data-clip="anime">Anime <span>· green screen</span></button>
+            <button type="button" class="clip-btn" aria-pressed="false" data-clip="live">Live action <span>· film scene</span></button>
+          </div>
           <div class="player-stage">
             <video id="passPlayer" src="./assets/demo/keyed.mp4" poster="./assets/demo/keyed.webp" muted loop playsinline autoplay preload="auto"></video>
             <span id="playerLabel" class="player-label mono">KEYED FOOTAGE</span>
@@ -103,7 +107,8 @@
             <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="edge-matte">Edge Matte</button>
             <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="alpha">Alpha</button>
           </div>
-          <figcaption class="player-cap">Unedited output of Volmean Studio in Anime mode: a 3.5 s green-screen clip (105 frames), keyed and exported in about two minutes on a 16 GB RTX card. Sample clip shown for demonstration only. Click any video to play or pause.</figcaption>
+          <figcaption class="player-cap" data-clip="anime">Unedited output of Volmean Studio in Anime mode: a 3.5 s green-screen clip (105 frames), keyed and exported in about two minutes on a 16 GB RTX card. Sample clip shown for demonstration only. Click any video to play or pause.</figcaption>
+          <figcaption class="player-cap" data-clip="live" hidden>Unedited output of Volmean Studio in Real Footage mode: a 3.4 s film shot (84 frames, letterbox bars cropped), exported in about five minutes on a 16 GB RTX card. Sample clip shown for demonstration only. Click any video to play or pause.</figcaption>
         </figure>
 
         <ul class="facts">

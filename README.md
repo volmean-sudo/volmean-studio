@@ -5,7 +5,7 @@ Static, zero-server commercial landing & download website for **Volmean Studio (
 ## Structure
 
 - `index.html` — Single page: hero with a pass player (real app export, switch between passes), looping pass gallery, honest-limits note, workflow & plugins, requirements, pricing & installer, FAQ, EULA and Changelog / Privacy / Refund modals.
-- `assets/demo/` — The demo clip and its passes (960×540 MP4 loops + WebP posters) from a real Volmean Studio export.
+- `assets/demo/` — The anime demo clip and its passes (960×540 MP4 loops + WebP posters) from a real Volmean Studio export; `assets/demo/live/` holds the live-action (Real Footage) sample.
 - `styles.css` — Midnight Rose styling (vanilla CSS, responsive 360px–1440px+).
 - `app.js` — Config hydration from `site-config.js` (version, prices, checkout / installer links, launch-notice fallback), optional `manifestUrl` sync, pass player, lazy gallery videos (respects reduced motion; click to play), modals, copy buttons, mobile nav.
 - `site-config.js` — **Single configuration file** for version, price, Gumroad/Polar link, `Setup.exe` download URL, SHA-256 checksum, and optional `latest_commercial.json` feed.
