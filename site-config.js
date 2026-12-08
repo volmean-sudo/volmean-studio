@@ -19,14 +19,14 @@ window.VOLMEAN_SITE_CONFIG = {
       amount: "$7",
       period: "/ month",
       badge: "",
-      note: "Billed monthly \u00b7 cancel anytime via Gumroad / Merchant of Record",
+      note: "Billed monthly \u00b7 cancel anytime",
       buyUrl: ""
     },
     annual: {
       amount: "$59",
       period: "/ year",
       badge: "Save 30%",
-      note: "Billed annually (~$4.92/mo) \u00b7 cancel anytime via Gumroad / Merchant of Record",
+      note: "Billed annually (~$4.92/mo) \u00b7 cancel anytime",
       buyUrl: ""
     },
     seats: "Up to 2 Windows PCs (non-concurrent)",

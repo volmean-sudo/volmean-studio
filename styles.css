@@ -93,6 +93,10 @@ p { margin: 0; }
 .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lead { font-size: clamp(1.0625rem, 1.8vw, 1.1875rem); color: var(--tx-2); max-width: 680px; margin-top: 20px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.cta-note { margin-top: 12px; font-size: 0.8125rem; color: var(--tx-3); }
+.closing { text-align: center; }
+.closing h2 { font-size: clamp(1.75rem, 3.6vw, 2.625rem); font-weight: 800; }
+.closing .cta-row { justify-content: center; }
 
 /* Pass player */
 .player { margin: 48px 0 0; }
@@ -282,7 +286,8 @@ p { margin: 0; }
   .limits-box { grid-template-columns: 1fr; gap: 22px; padding: 26px; }
   .price-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 760px) {
+/* The six nav links stop fitting beside the brand and Subscribe below about 1000px: fold them into the menu */
+@media (max-width: 1000px) {
   .nav-toggle { display: inline-flex; }
   .site-nav {
     position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; margin: 0;
@@ -292,6 +297,8 @@ p { margin: 0; }
   .site-nav a { padding: 12px 8px; font-size: 1rem; }
   .header-inner { gap: 12px; }
   .header-actions { margin-left: auto; }
+}
+@media (max-width: 760px) {
   .hero { padding-top: 48px; }
   .section { padding: 64px 0; }
   .player-stage { border-radius: 10px 10px 0 0; }

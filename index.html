@@ -43,8 +43,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=4.3.3" />
-  <script src="./site-config.js?v=4.3.3"></script>
+  <link rel="stylesheet" href="./styles.css?v=4.3.4" />
+  <script src="./site-config.js?v=4.3.4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -84,6 +84,7 @@
           <a id="heroBuyBtn" href="#pricing" class="btn btn-primary btn-lg">Start subscription · <span id="heroPriceSpan">$7/mo</span></a>
           <a id="heroDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg">Download for Windows</a>
         </div>
+        <p class="cta-note">Free download · the app needs an active subscription key to run</p>
 
         <figure class="player" aria-label="Real export from Volmean Studio">
           <div class="clip-switch" role="group" aria-label="Choose a sample clip">
@@ -145,6 +146,30 @@
         </div>
         <p class="also"><span class="mono">ALSO EXPORTS</span> Specular · Metallic · Motion Vectors · Clean Plate · Glow · 2.5D mesh (.GLB / .OBJ)</p>
         <p class="also"><span class="mono">LIVE ACTION ONLY</span> Roughness and Metallic describe real materials, so Anime mode leaves them out by default (a drawing has none). You can still switch them on; see Roughness on the film clip above.</p>
+      </div>
+    </section>
+
+    <!-- Who it's for -->
+    <section id="audience" class="section" aria-labelledby="audienceTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker mono">WHO IT'S FOR</p>
+          <h2 id="audienceTitle">Made for editors, compositors and 3D artists.</h2>
+        </div>
+        <div class="tier-grid">
+          <article class="tier">
+            <div class="tier-head"><h3>Anime &amp; AMV editors</h3><span class="tag mono">Anime mode</span></div>
+            <p>Separate line art, base color and shading, then relight or restyle a scene without redrawing it.</p>
+          </article>
+          <article class="tier">
+            <div class="tier-head"><h3>Compositors</h3><span class="tag mono">AE · Nuke · Fusion</span></div>
+            <p>Normals, depth and position for relighting, fog and depth of field, with the comp built for you.</p>
+          </article>
+          <article class="tier">
+            <div class="tier-head"><h3>3D artists</h3><span class="tag mono">Blender</span></div>
+            <p>Turn a clip into a relightable 2.5D plane in Blender, or export a .GLB / .OBJ mesh.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -306,6 +331,9 @@
           <details><summary>How do the two PCs and the offline grace work?</summary><p>Activate on up to two Windows PCs (not used at the same time). The app checks your license every 7 days and keeps working offline for up to 14 days within your paid period.</p></details>
           <details><summary>Can I use what I export in client work?</summary><p>Yes. Passes, meshes and renders you make while subscribed are yours for personal and commercial work, permanently (EULA section 6.7), subject to the rights of your source footage and the Marigold OpenRAIL++ terms.</p></details>
           <details><summary>How do billing, cancelling and refunds work?</summary><p>Payments, invoices, cancellations and refunds go through our Merchant of Record. Cancel any time and keep access until the end of the paid period. A refund deactivates the key.</p></details>
+          <details><summary>Can it make passes from a single photo?</summary><p>Yes. Load a PNG, JPG, TIFF or WebP image and export the same passes as for a video frame. Only Motion Vectors need a moving clip.</p></details>
+          <details><summary>Can I download before subscribing?</summary><p>Yes. The installer is free to download and checks your Windows version, GPU and free space first. The app needs an active subscription key to run.</p></details>
+          <details><summary>Is my footage uploaded anywhere?</summary><p>No. Clips, passes, meshes and renders stay on your PC. The app goes online only to check your license and to download its AI models.</p></details>
           <details><summary>What if my connection drops during install?</summary><p>The installer and the built-in updater both resume from where they stopped.</p></details>
           <details><summary>Will a 4–8 GB GPU really work?</summary><p>Yes. Below 10 GB, Low VRAM mode turns on automatically. 6–8 GB runs every pass; 4–6 GB works with the lighter normal models.</p></details>
         </div>
@@ -316,6 +344,18 @@
             <button class="btn btn-ghost btn-sm" type="button" data-open-info="privacy">Privacy &amp; refunds</button>
             <button class="btn btn-ghost btn-sm" type="button" data-open-info="changelog">Changelog</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing call to action -->
+    <section id="start" class="section closing" aria-labelledby="startTitle">
+      <div class="wrap narrow">
+        <h2 id="startTitle">Try it on your own footage.</h2>
+        <p class="sec-lead">Windows 10 / 11 · NVIDIA GPU with 4 GB+ VRAM · cancel anytime.</p>
+        <div class="cta-row">
+          <a id="ctaBuyBtn" href="#pricing" class="btn btn-primary btn-lg">Start subscription</a>
+          <a id="ctaDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg">Download for Windows</a>
         </div>
       </div>
     </section>
@@ -411,6 +451,6 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=4.3.3"></script>
+  <script src="./app.js?v=4.3.4"></script>
 </body>
 </html>

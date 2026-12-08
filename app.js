@@ -126,9 +126,9 @@
 
   function bindLinks() {
     var p = plan();
-    wire(["navBuyBtn", "buyLicenseBtn"], String(p.buyUrl || links.buyUrl || "").trim(), "buy", "#pricing");
+    wire(["navBuyBtn", "buyLicenseBtn", "ctaBuyBtn"], String(p.buyUrl || links.buyUrl || "").trim(), "buy", "#pricing");
     wire(["heroBuyBtn"], String((pricing.monthly || {}).buyUrl || links.buyUrl || "").trim(), "buy", "#pricing");
-    wire(["heroDownloadBtn", "downloadInstallerBtn"], String(links.downloadInstallerUrl || "").trim(), "download", "#pricing");
+    wire(["heroDownloadBtn", "downloadInstallerBtn", "ctaDownloadBtn"], String(links.downloadInstallerUrl || "").trim(), "download", "#pricing");
   }
 
   function syncManifest() {
@@ -410,6 +410,11 @@
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      // the links sit before the button in the page, so move keyboard focus into the menu
+      if (open) { var first = nav.querySelector("a"); if (first) first.focus(); }
+    });
+    nav.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { close(); toggle.focus(); }
     });
     nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", close); });
     document.addEventListener("click", function (e) { if (nav.classList.contains("open") && header && !header.contains(e.target)) close(); });
