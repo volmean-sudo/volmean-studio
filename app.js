@@ -163,19 +163,63 @@
 
     function visibleTabs() { return tabs.filter(function (t) { return !t.hidden; }); }
 
+    // Two stacked videos: the next pass loads and seeks in the hidden one, and the two swap only once its frame at
+    // the current time is ready, so switching never flashes the first frame or a black picture.
+    var back = video.cloneNode(false);
+    back.removeAttribute("id");
+    back.removeAttribute("autoplay");
+    back.removeAttribute("poster");
+    back.removeAttribute("src");
+    back.classList.add("is-back");
+    back.setAttribute("aria-hidden", "true");
+    video.parentNode.insertBefore(back, video.nextSibling);
+    var front = video;
+    var loadId = 0;
+
+    function playQuiet(v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+
+    function whenFrameShown(v, cb) {
+      if (v.requestVideoFrameCallback) {
+        var done = false;
+        v.requestVideoFrameCallback(function () { if (!done) { done = true; cb(); } });
+        setTimeout(function () { if (!done) { done = true; cb(); } }, 250);  // paused videos may not report a frame
+      } else {
+        cb();
+      }
+    }
+
     function load(keepTime) {
       var c = CLIPS[clip];
       var key = current.getAttribute("data-pass");
       var file = key === "keyed" ? c.footage : key;
       if (label) label.textContent = key === "keyed" ? c.footageLabel : (PASS_LABELS[key] || key.toUpperCase());
-      var t0 = keepTime ? (video.currentTime || 0) : 0;
-      var wasPaused = video.paused && video.readyState > 0;
-      video.poster = c.dir + file + ".webp";
-      video.src = c.dir + file + ".mp4";
-      video.addEventListener("loadedmetadata", function once() {
-        video.removeEventListener("loadedmetadata", once);
-        try { video.currentTime = Math.min(t0, Math.max(0, (video.duration || 0) - 0.05)); } catch (e) {}
-        if (!wasPaused) { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      var id = ++loadId;
+      var next = back;
+      var wasPaused = front.paused && front.readyState > 0;
+      next.pause();
+      next.src = c.dir + file + ".mp4";
+      next.addEventListener("loadeddata", function onData() {
+        next.removeEventListener("loadeddata", onData);
+        if (id !== loadId) return;
+        // aim a little ahead while the old pass keeps playing, so the cut lands on the same moment
+        var t = keepTime ? (front.currentTime || 0) + (wasPaused ? 0 : 0.08) : 0;
+        if (next.duration) t = t % next.duration;
+        next.addEventListener("seeked", function onSeek() {
+          next.removeEventListener("seeked", onSeek);
+          if (id !== loadId) return;
+          if (!wasPaused) playQuiet(next);
+          whenFrameShown(next, function () {
+            if (id !== loadId) return;
+            next.classList.remove("is-back");
+            next.removeAttribute("aria-hidden");
+            front.classList.add("is-back");
+            front.setAttribute("aria-hidden", "true");
+            front.pause();
+            back = front;
+            front = next;
+          });
+        });
+        try { next.currentTime = t; } catch (e) { next.dispatchEvent(new Event("seeked")); }
       });
     }
 
@@ -226,8 +270,10 @@
     }
 
     // click the picture to pause / play
-    video.addEventListener("click", function () {
-      if (video.paused) { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); } else { video.pause(); }
+    [video, back].forEach(function (v) {
+      v.addEventListener("click", function () {
+        if (front.paused) playQuiet(front); else front.pause();
+      });
     });
   }
 
