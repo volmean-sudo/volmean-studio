@@ -278,7 +278,7 @@ p { margin: 0; }
 .modal-body { padding: 20px; overflow-y: auto; overscroll-behavior: contain; color: var(--tx-2); font-size: 0.9375rem; }
 .modal-body ul { padding-left: 20px; margin: 6px 0 16px; display: grid; gap: 6px; }
 .modal-body h4 { color: var(--tx-1); font-size: 0.8125rem; margin-top: 4px; }
-.modal-body a { color: var(--acc); }
+.modal-body a:not(.btn) { color: var(--acc); }
 .modal-tabs { display: flex; gap: 6px; padding: 10px 20px 0; }
 .mtab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 6px; color: var(--tx-2); cursor: pointer; font-size: 0.875rem; font-weight: 600; }
 .mtab[aria-selected="true"] { color: var(--tx-1); border-color: var(--acc); }
@@ -320,6 +320,11 @@ p { margin: 0; }
   .hero h1 { font-size: 2.125rem; }
   .lead { font-size: 1rem; margin-top: 14px; }
   .cta-row { margin-top: 20px; gap: 10px; }
+  /* the same passes are in the player tabs above, so the gallery goes two-up on a phone */
+  .pass-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pass-body { grid-template-columns: 1fr; padding: 8px 10px 10px; gap: 4px; }
+  .pass-body .tag { justify-self: start; }
+  .pass-body p { font-size: 0.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
