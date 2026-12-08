@@ -154,6 +154,18 @@
     live: { dir: "./assets/demo/live/", v: "?v=4", footage: "source", footageLabel: "SOURCE FOOTAGE", noPass: { "line-art": 1, "edge-matte": 1, "alpha": 1 } }
   };
 
+  // One control pauses every looping video on the page (WCAG 2.2.2). With reduced motion the page starts paused.
+  var motion = {
+    paused: !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches),
+    players: [],  // functions (paused) => void, one per video group
+    set: function (p) {
+      motion.paused = p;
+      var b = $("motionBtn");
+      if (b) { b.textContent = p ? "Play videos" : "Pause videos"; b.setAttribute("aria-pressed", p ? "true" : "false"); }
+      motion.players.forEach(function (fn) { fn(p); });
+    }
+  };
+
   function initPlayer() {
     var video = $("passPlayer");
     var label = $("playerLabel");
@@ -267,24 +279,25 @@
       });
     });
 
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    motion.players.push(function (p) { if (p) front.pause(); else playQuiet(front); });
+    if (motion.paused) {
       video.removeAttribute("autoplay");
       video.pause();
     }
 
-    // click the picture to pause / play
+    // click the picture, or the Pause videos button, to pause / play everything
     [video, back].forEach(function (v) {
-      v.addEventListener("click", function () {
-        if (front.paused) playQuiet(front); else front.pause();
-      });
+      v.addEventListener("click", function () { motion.set(!motion.paused); });
     });
+    var mb = $("motionBtn");
+    if (mb) mb.addEventListener("click", function () { motion.set(!motion.paused); });
+    motion.set(motion.paused);
   }
 
   /* ---------- gallery: load + play tiles only while visible ---------- */
   function initGallery() {
     var vids = Array.prototype.slice.call(document.querySelectorAll(".pass-card video[data-src]"));
     if (!vids.length) return;
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function load(v) {
       if (!v.getAttribute("src")) { v.preload = "auto"; v.src = v.getAttribute("data-src"); v.load(); }
     }
@@ -298,7 +311,13 @@
         });
       });
     }
-    if (!("IntersectionObserver" in window)) { vids.forEach(function (v) { v.dataset.visible = "1"; load(v); if (!reduce) play(v); }); return; }
+    motion.players.push(function (p) {
+      vids.forEach(function (v) {
+        if (p) v.pause();
+        else if (v.dataset.visible === "1") { load(v); play(v); }
+      });
+    });
+    if (!("IntersectionObserver" in window)) { vids.forEach(function (v) { v.dataset.visible = "1"; load(v); if (!motion.paused) play(v); }); return; }
     // with reduced motion nothing autoplays; a click on a tile plays / pauses it
     vids.forEach(function (v) {
       v.addEventListener("click", function () {
@@ -312,7 +331,7 @@
         v.dataset.visible = en.isIntersecting ? "1" : "0";
         if (en.isIntersecting) {
           load(v);
-          if (!reduce) play(v);
+          if (!motion.paused) play(v);
         } else if (!v.paused) {
           v.pause();
         }
@@ -322,22 +341,17 @@
   }
 
   /* ---------- modals ---------- */
-  var lastFocus = null;
+  // Native <dialog> + showModal(): the page behind is inert, Escape closes, focus returns to the opener.
   function modals() { return [$("eulaModal"), $("infoModal"), $("linkNoticeModal")]; }
   function openModal(m, focusEl) {
     if (!m) return;
-    modals().forEach(function (x) { if (x && x !== m) x.hidden = true; });
-    if (!document.body.classList.contains("modal-open")) lastFocus = document.activeElement;
-    m.hidden = false;
+    modals().forEach(function (x) { if (x && x !== m && x.open) x.close(); });
+    if (!m.open) m.showModal();
     document.body.classList.add("modal-open");
     if (focusEl) focusEl.focus();
   }
   function closeModals() {
-    var was = false;
-    modals().forEach(function (x) { if (x && !x.hidden) { x.hidden = true; was = true; } });
-    document.body.classList.remove("modal-open");
-    if (was && lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
-    lastFocus = null;
+    modals().forEach(function (x) { if (x && x.open) x.close(); });
   }
 
   function initModals() {
@@ -365,8 +379,13 @@
     });
     mtabs.forEach(function (t) { t.addEventListener("click", function () { infoTab(t.getAttribute("data-info-tab")); }); });
     ["closeEulaBtn", "closeInfoBtn", "closeNoticeBtn", "noticeDismissBtn"].forEach(function (id) { if ($(id)) $(id).addEventListener("click", closeModals); });
-    modals().forEach(function (m) { if (m) m.addEventListener("click", function (e) { if (e.target === m) closeModals(); }); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModals(); });
+    modals().forEach(function (m) {
+      if (!m) return;
+      m.addEventListener("click", function (e) { if (e.target === m) closeModals(); });
+      m.addEventListener("close", function () {
+        if (!modals().some(function (x) { return x && x.open; })) document.body.classList.remove("modal-open");
+      });
+    });
   }
 
   /* ---------- small bits ---------- */

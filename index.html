@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Volmean Studio — VFX passes from any video or photo, on your own GPU</title>
-  <meta name="description" content="Volmean Studio turns a video clip or a still image into editable VFX passes — base colour, shading, normals, depth, line art and more — locally on an NVIDIA GPU. No uploads, no credits. Ready for Blender, After Effects, Nuke and Fusion." />
+  <meta name="description" content="Volmean Studio turns a video clip or a still image into editable VFX passes — base color, shading, normals, depth, line art and more — locally on an NVIDIA GPU. No uploads, no credits. Ready for Blender, After Effects, Nuke and Fusion." />
   <link rel="canonical" href="https://volmean-sudo.github.io/volmean-studio/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:site_name" content="Volmean Studio" />
@@ -43,8 +43,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=4.3.2" />
-  <script src="./site-config.js?v=4.3.2"></script>
+  <link rel="stylesheet" href="./styles.css?v=4.3.3" />
+  <script src="./site-config.js?v=4.3.3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -79,7 +79,7 @@
       <div class="wrap">
         <p class="eyebrow mono">VOLMEAN STUDIO · <span id="heroVersionTag">v3.10.34</span> · WINDOWS · NVIDIA</p>
         <h1>Every pass you need,<br /><span class="grad-text">straight from video or photo.</span></h1>
-        <p class="lead">Drop in a clip or a single image. Get base colour, shading, normals, depth, line art and more as editable layers for Blender, After Effects, Nuke and Fusion. Everything runs on your own GPU: no uploads, no credits.</p>
+        <p class="lead">Drop in a clip or a single image. Get base color, shading, normals, depth, line art and more as editable layers for Blender, After Effects, Nuke and Fusion. Everything runs on your own GPU: no uploads, no credits.</p>
         <div class="cta-row">
           <a id="heroBuyBtn" href="#pricing" class="btn btn-primary btn-lg">Start subscription · <span id="heroPriceSpan">$7/mo</span></a>
           <a id="heroDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg">Download for Windows</a>
@@ -93,6 +93,7 @@
           <div class="player-stage">
             <video id="passPlayer" src="./assets/demo/keyed.mp4" poster="./assets/demo/keyed.webp" muted loop playsinline autoplay preload="auto"></video>
             <span id="playerLabel" class="player-label mono">KEYED FOOTAGE</span>
+            <button id="motionBtn" class="player-pause" type="button" aria-pressed="false">Pause videos</button>
           </div>
           <div class="player-tabs" role="tablist" aria-label="Choose a pass">
             <button type="button" role="tab" class="ptab" aria-selected="true" data-pass="keyed">Footage</button>
@@ -131,7 +132,7 @@
           <p class="sec-lead">Each tile below is the same export as above, looping. Nothing was painted over or retouched.</p>
         </div>
         <div class="pass-grid">
-          <article class="pass-card"><video data-src="./assets/demo/base-color.mp4" poster="./assets/demo/base-color.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Base Color</h3><span class="tag mono">16-bit / EXR</span><p>Flat colour with the lighting lifted out. Ink lines and dark paint stay untouched.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/base-color.mp4" poster="./assets/demo/base-color.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Base Color</h3><span class="tag mono">16-bit / EXR</span><p>Flat color with the lighting lifted out. Ink lines and dark paint stay untouched.</p></div></article>
           <article class="pass-card"><video data-src="./assets/demo/shading.mp4" poster="./assets/demo/shading.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Shading</h3><span class="tag mono">HDR</span><p>Light and shadow on their own. Base Color × Shading rebuilds the frame.</p></div></article>
           <article class="pass-card"><video data-src="./assets/demo/normal.mp4" poster="./assets/demo/normal.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Normal</h3><span class="tag mono">OpenGL / DirectX</span><p>Surface direction for every pixel, for relighting in your 3D or comp app.</p></div></article>
           <article class="pass-card"><video data-src="./assets/demo/depth.mp4" poster="./assets/demo/depth.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Depth</h3><span class="tag mono">16-bit / EXR</span><p>Distance from camera, held steady over time so it doesn't pulse between frames.</p></div></article>
@@ -203,7 +204,7 @@
             <li><span>Lotus-D v2.0 &amp; Normal v1.1 — video depth, light normals</span><span class="lic mono">Apache 2.0</span></li>
             <li><span>Depth Anything 3 Mono Large — optional depth</span><span class="lic mono">Apache 2.0</span></li>
             <li><span>StableNormal — optional high-detail normals (8 GB+)</span><span class="lic mono">Apache 2.0</span></li>
-            <li><span>Marigold v1.1 Appearance &amp; Lighting — base colour, roughness, metallic, shading</span><span class="lic mono">OpenRAIL++</span></li>
+            <li><span>Marigold v1.1 Appearance &amp; Lighting — base color, roughness, metallic, shading</span><span class="lic mono">OpenRAIL++</span></li>
             <li><span>Anime2Sketch &amp; LaMa — line art, clean plate</span><span class="lic mono">MIT / Apache 2.0</span></li>
             <li><span>BiRefNet HR-Matting &amp; SAM — subject cutout, click-to-mask</span><span class="lic mono">MIT / Apache 2.0</span></li>
           </ul>
@@ -334,15 +335,15 @@
   </footer>
 
   <!-- EULA -->
-  <div id="eulaModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="eulaTitle" hidden>
+  <dialog id="eulaModal" class="modal" aria-labelledby="eulaTitle">
     <div class="modal-card">
       <div class="modal-head"><h3 id="eulaTitle">Volmean Studio Commercial EULA</h3><button id="closeEulaBtn" class="modal-close" type="button" aria-label="Close">&times;</button></div>
       <div class="modal-body"><pre id="eulaBody" class="eula">Loading…</pre></div>
     </div>
-  </div>
+  </dialog>
 
   <!-- Changelog / privacy / refunds -->
-  <div id="infoModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden>
+  <dialog id="infoModal" class="modal" aria-labelledby="infoTitle">
     <div class="modal-card">
       <div class="modal-head"><h3 id="infoTitle">Release notes &amp; policies</h3><button id="closeInfoBtn" class="modal-close" type="button" aria-label="Close">&times;</button></div>
       <div class="modal-tabs" role="tablist">
@@ -394,10 +395,10 @@
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- Launch notice (shown while checkout / installer links are empty) -->
-  <div id="linkNoticeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" hidden>
+  <dialog id="linkNoticeModal" class="modal" aria-labelledby="noticeTitle">
     <div class="modal-card modal-sm">
       <div class="modal-head"><h3 id="noticeTitle">Launching soon</h3><button id="closeNoticeBtn" class="modal-close" type="button" aria-label="Close">&times;</button></div>
       <div class="modal-body">
@@ -408,8 +409,8 @@
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <script src="./app.js?v=4.3.2"></script>
+  <script src="./app.js?v=4.3.3"></script>
 </body>
 </html>
