@@ -130,19 +130,24 @@ corresponding License Key is automatically deactivated.
     The full text of Attachment A applies:
     https://huggingface.co/stabilityai/stable-diffusion-2/blob/main/LICENSE-MODEL
 
-6.4 FFmpeg (GPLv3 Separate Program). The Software uses FFmpeg, a separate
-    program licensed under the GNU General Public License, version 3 (GPLv3),
-    to read and write video files. FFmpeg is installed as a separate executable
-    and is run as a separate process; it is not part of the Software and this
-    Agreement does not apply to it. You may copy, modify, and redistribute
-    FFmpeg under the terms of the GPLv3. Its source code is available from
-    https://ffmpeg.org and https://www.gyan.dev/ffmpeg/builds/. Volmean Studio
+6.4 FFmpeg (LGPLv3 Separate Program). The Software uses FFmpeg, a separate
+    program licensed under the GNU Lesser General Public License, version 3
+    (LGPLv3), to read video files and to write ProRes 4444 files. The installer
+    downloads an unmodified LGPL build without GPL components (see
+    runtime\ffmpeg\LICENSE.txt and SOURCE.txt). FFmpeg is installed as a
+    separate executable and is run as a separate process; it is not part of
+    the Software and this Agreement does not apply to it. You may copy, modify,
+    and redistribute FFmpeg under the terms of the LGPLv3. Its source code is
+    available from https://github.com/FFmpeg/FFmpeg/tree/n9.1 and
+    https://github.com/FFmpeg-Builds/FFmpeg-Builds. Volmean Studio
     will also provide the corresponding source code of the FFmpeg build it
     distributes on request, for at least three (3) years from the date you
     received the Software (contact: volmean@gmail.com).
 
 6.5 Video Codec Patents. Video formats such as H.264 and H.265 (HEVC) may be
-    covered by patents in some countries. The Software does not include a
+    covered by patents in some countries. The Software only decodes them and
+    does not encode them (video output is ProRes 4444 or image sequences).
+    The Software does not include a
     patent license for these formats. You are responsible for obtaining any
     patent license your use requires.
 

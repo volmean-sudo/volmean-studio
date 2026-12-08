@@ -34,7 +34,7 @@
     "2. Online check every 7 days; up to 14 days offline grace within a paid term.",
     "3. All updates released while subscribed are included.",
     "4. AI weights download from their official repositories; Marigold carries CreativeML OpenRAIL++-M terms.",
-    "5. FFmpeg runs as a separate GPLv3 executable. Your exported passes, meshes and renders are yours.",
+    "5. FFmpeg runs as a separate LGPLv3 executable. Your exported passes, meshes and renders are yours.",
     "",
     "Open EULA.txt next to this page for the full text."
   ].join("\n");
