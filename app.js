@@ -115,8 +115,8 @@
       setText("noticeBody", "Checkout for the " + planDesc + " plan isn't live yet. Leave your email and we'll write the day it opens.");
       subject = "Volmean Studio " + verTag() + " subscription early access (" + planDesc + ")";
     } else {
-      setText("noticeTitle", "Installer coming soon");
-      setText("noticeBody", "The Windows installer for Volmean Studio " + verTag() + " is being packaged. Leave your email and we'll send you the link when it's ready.");
+      setText("noticeTitle", "Not released yet");
+      setText("noticeBody", "Volmean Studio isn't out yet, so there is nothing to download for now. Leave your email and we'll write the day it's released, or email us with any questions.");
       subject = "Volmean Studio " + verTag() + " installer";
     }
     if ($("noticeMailBtn")) $("noticeMailBtn").href = "mailto:" + mail + "?subject=" + encodeURIComponent(subject);
