@@ -17,6 +17,10 @@
   window.addEventListener("hashchange", function () {
     history.replaceState(null, "", location.pathname + location.search);
   });
+  // Safari and back/forward cache restores skip scrollRestoration, so reset on every show.
+  window.addEventListener("pageshow", function () {
+    if (!location.hash) window.scrollTo(0, 0);
+  });
 
   var PASS_LABELS = {
     "keyed": "KEYED FOOTAGE",
