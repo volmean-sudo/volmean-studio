@@ -29,6 +29,7 @@ body {
   background: var(--bg);
   color: var(--tx-1);
   font: 400 1rem/1.6 var(--font);
+  font-variant-ligatures: no-common-ligatures; /* Plus Jakarta Sans "fi" ligature drops the dot of the i */
   -webkit-font-smoothing: antialiased;
 }
 body.modal-open { overflow: hidden; }
@@ -284,6 +285,17 @@ p { margin: 0; }
 .mtab[aria-selected="true"] { color: var(--tx-1); border-color: var(--acc); }
 .eula { white-space: pre-wrap; font-family: var(--mono); font-size: 0.75rem; margin: 0; }
 .modal-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+.notify-form { margin-top: 16px; }
+.notify-form label { display: block; color: var(--tx-1); font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px; }
+.notify-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.notify-row input { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 1rem; color: var(--tx-1); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--tx-3); border-radius: var(--r-sm); padding: 8px 12px; }
+.notify-row input::placeholder { color: var(--tx-3); }
+.notify-row input[aria-invalid="true"] { border-color: #f3a0a0; }
+.notify-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.notify-error { color: #f3a0a0; font-size: 0.8125rem; margin: 6px 0 0; }
+.notify-status { color: var(--tx-1); margin: 8px 0 0; }
+.notify-status:empty { display: none; }
+.notify-alt { font-size: 0.8125rem; margin: 14px 0 0; }
 
 /* Responsive */
 @media (max-width: 980px) {

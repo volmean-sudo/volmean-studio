@@ -101,15 +101,70 @@
     var subject;
     if (kind === "buy") {
       setText("noticeTitle", "Subscriptions open soon");
-      setText("noticeBody", "Checkout for the " + planDesc + " plan isn't live yet. Email us and we'll reply the day it opens.");
+      setText("noticeBody", "Checkout for the " + planDesc + " plan isn't live yet. Leave your email and we'll write the day it opens.");
       subject = "Volmean Studio " + verTag() + " subscription early access (" + planDesc + ")";
     } else {
       setText("noticeTitle", "Installer coming soon");
-      setText("noticeBody", "The Windows installer for Volmean Studio " + verTag() + " is being packaged. Email us and we'll send you the link when it's ready.");
+      setText("noticeBody", "The Windows installer for Volmean Studio " + verTag() + " is being packaged. Leave your email and we'll send you the link when it's ready.");
       subject = "Volmean Studio " + verTag() + " installer";
     }
     if ($("noticeMailBtn")) $("noticeMailBtn").href = "mailto:" + mail + "?subject=" + encodeURIComponent(subject);
-    openModal($("linkNoticeModal"), $("closeNoticeBtn"));
+    notifySubject = subject;
+    resetNotify();
+    openModal($("linkNoticeModal"), $("notifyEmail") || $("closeNoticeBtn"));
+  }
+
+  // Launch list: the address goes to FormSubmit's AJAX endpoint, which mails it to the support address.
+  var notifySubject = "Volmean Studio launch";
+  function resetNotify() {
+    var f = $("notifyForm");
+    if (!f) return;
+    f.hidden = false;
+    $("notifyEmail").value = "";
+    $("notifyEmail").removeAttribute("aria-invalid");
+    $("notifyError").hidden = true;
+    setText("notifyStatus", "");
+    $("notifySubmit").disabled = false;
+    setText("notifySubmit", "Notify me");
+  }
+  function initNotify() {
+    var f = $("notifyForm");
+    if (!f) return;
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = $("notifyEmail"), err = $("notifyError"), btn = $("notifySubmit");
+      var email = String(input.value || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        input.setAttribute("aria-invalid", "true");
+        err.textContent = "Enter an email address like name@example.com.";
+        err.hidden = false;
+        input.focus();
+        return;
+      }
+      input.removeAttribute("aria-invalid");
+      err.hidden = true;
+      if (f.querySelector(".notify-honey").value) return;
+      btn.disabled = true;
+      setText("notifySubmit", "Sending…");
+      var mail = links.supportEmail || "volmean@gmail.com";
+      fetch("https://formsubmit.co/ajax/" + encodeURIComponent(mail), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ email: email, interest: notifySubject, _subject: notifySubject, _template: "table" })
+      })
+        .then(function (r) { return r.json().then(function (j) { return r.ok && String(j.success) === "true"; }); })
+        .then(function (ok) {
+          if (!ok) throw new Error("not sent");
+          f.hidden = true;
+          setText("notifyStatus", "Thanks. We'll email " + email + " when it opens.");
+        })
+        .catch(function () {
+          btn.disabled = false;
+          setText("notifySubmit", "Notify me");
+          err.textContent = "Couldn't send it. Check your connection and try again, or email us directly.";
+          err.hidden = false;
+        });
+    });
   }
 
   function wire(ids, url, kind, fallbackHash, planKey) {
@@ -161,8 +216,8 @@
   /* ---------- pass player ---------- */
   // Two sample clips. Each lists its folder, the file used for the "Footage" tab and the passes it has.
   var CLIPS = {
-    anime: { dir: "./assets/demo/", v: "?v=5", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: { "roughness": 1 } },
-    live: { dir: "./assets/demo/live/", v: "?v=5", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: { "line-art": 1 } }
+    anime: { dir: "./assets/demo/", v: "?v=6", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: { "roughness": 1 } },
+    live: { dir: "./assets/demo/live/", v: "?v=6", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: { "line-art": 1 } }
   };
 
   // One control pauses every looping video on the page (WCAG 2.2.2). With reduced motion the page starts paused.
@@ -454,6 +509,7 @@
     initBilling();
     initPlayer();
     initTabFade();
+    initNotify();
     initGallery();
     initModals();
     initCopy();

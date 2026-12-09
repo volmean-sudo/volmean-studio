@@ -12,13 +12,13 @@
   <meta property="og:title" content="Volmean Studio — VFX passes from any video or photo" />
   <meta property="og:description" content="Editable VFX passes from a video clip or a still image, computed locally on your NVIDIA GPU. No uploads, no credits." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://volmean-sudo.github.io/volmean-studio/assets/og-card.png?v=2" />
+  <meta property="og:image" content="https://volmean-sudo.github.io/volmean-studio/assets/og-card.png?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Volmean Studio — VFX passes from any video or photo" />
   <meta name="twitter:description" content="Editable VFX passes from a video clip or a still image, computed locally on your NVIDIA GPU." />
-  <meta name="twitter:image" content="https://volmean-sudo.github.io/volmean-studio/assets/og-card.png?v=2" />
+  <meta name="twitter:image" content="https://volmean-sudo.github.io/volmean-studio/assets/og-card.png?v=3" />
   <meta name="theme-color" content="#070b16" />
   <link rel="icon" type="image/png" sizes="256x256" href="./assets/app-icon.png" />
   <link rel="icon" href="./favicon.ico" sizes="any" />
@@ -32,7 +32,7 @@
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
     "softwareVersion": "3.10.34",
     "url": "https://volmean-sudo.github.io/volmean-studio/",
-    "image": "https://volmean-sudo.github.io/volmean-studio/assets/og-card.png?v=2",
+    "image": "https://volmean-sudo.github.io/volmean-studio/assets/og-card.png?v=3",
     "description": "Local Windows NVIDIA CUDA application that extracts editable VFX passes from video and still images for Blender, After Effects, Nuke and Fusion.",
     "offers": [
       { "@type": "Offer", "name": "Monthly subscription", "price": "7.00", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder" },
@@ -43,8 +43,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=4.3.7" />
-  <script src="./site-config.js?v=4.3.7"></script>
+  <link rel="stylesheet" href="./styles.css?v=4.3.9" />
+  <script src="./site-config.js?v=4.3.9"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -84,7 +84,7 @@
           <a id="heroBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch">Start subscription</span> · <span id="heroPriceSpan">$7/mo</span></a>
           <a id="heroDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg">Download for Windows</a>
         </div>
-        <p class="cta-note"><span class="soon-only">Subscriptions open soon · </span>Free download · the app needs an active subscription key to run</p>
+        <p class="cta-note"><span class="soon-only">Subscriptions open soon · </span>Free download · The app needs an active subscription key to run</p>
 
         <figure class="player" aria-label="Real export from Volmean Studio">
           <div class="clip-switch" role="group" aria-label="Choose a sample clip">
@@ -92,7 +92,7 @@
             <button type="button" class="clip-btn" aria-pressed="false" data-clip="live">Live action <span>· green screen</span></button>
           </div>
           <div class="player-stage">
-            <video id="passPlayer" src="./assets/demo/keyed.mp4?v=5" poster="./assets/demo/keyed.webp?v=5" muted loop playsinline autoplay preload="auto"></video>
+            <video id="passPlayer" src="./assets/demo/keyed.mp4?v=6" poster="./assets/demo/keyed.webp?v=6" muted loop playsinline autoplay preload="auto"></video>
             <span id="playerLabel" class="player-label mono">KEYED FOOTAGE</span>
             <button id="motionBtn" class="player-pause" type="button" aria-pressed="false">Pause videos</button>
           </div>
@@ -110,13 +110,13 @@
             <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="edge-matte">Edge Matte</button>
             <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="alpha">Alpha</button>
           </div>
-          <figcaption class="player-cap" data-clip="anime">Unedited output of Volmean Studio in Anime mode: a 3.0 s full-scene clip (72 frames), with the character cut out by the built-in subject cutout. All passes exported in about six minutes on a 16 GB RTX card. Stock footage from Artlist. Click any video to play or pause.</figcaption>
+          <figcaption class="player-cap" data-clip="anime">Unedited output of Volmean Studio in Anime mode: a 2.4 s full-scene clip (58 frames), with the character cut out by the built-in subject cutout. All passes exported in under five minutes on a 16 GB RTX card. Stock footage from Artlist. Click any video to play or pause.</figcaption>
           <figcaption class="player-cap" data-clip="live" hidden>Unedited output of Volmean Studio in Real Footage mode: a 3.0 s green-screen clip (75 frames), cut out by the built-in subject cutout. All passes exported in about eight minutes on a 16 GB RTX card. Stock footage from Artlist. Click any video to play or pause.</figcaption>
         </figure>
 
         <ul class="facts">
           <li><strong>100% local</strong><span>Your footage never leaves your PC</span></li>
-          <li><strong>4 GB+ VRAM</strong><span>Low-VRAM mode built in</span></li>
+          <li><strong>4 GB+ VRAM</strong><span>Low VRAM mode built in</span></li>
           <li><strong>16-bit PNG · EXR · ProRes</strong><span>Comp-ready layers</span></li>
           <li><strong>Anime &amp; live action</strong><span>Separate tuned modes</span></li>
         </ul>
@@ -133,16 +133,16 @@
           <p class="sec-lead">Each tile below is the same export as above, looping. Nothing was painted over or retouched.</p>
         </div>
         <div class="pass-grid">
-          <article class="pass-card"><video data-src="./assets/demo/base-color.mp4?v=5" poster="./assets/demo/base-color.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Base Color</h3><span class="tag mono">16-bit / EXR</span><p>The paint color with shadows lifted. Ink lines and flat paint stay as drawn; colored light such as neon stays in.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/shading.mp4?v=5" poster="./assets/demo/shading.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Shading</h3><span class="tag mono">HDR</span><p>Light and shadow on their own. Base Color × Shading rebuilds the frame.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/normal.mp4?v=5" poster="./assets/demo/normal.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Normal</h3><span class="tag mono">OpenGL / DirectX</span><p>Surface direction for every pixel, for relighting in your 3D or comp app.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/depth.mp4?v=5" poster="./assets/demo/depth.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Depth</h3><span class="tag mono">16-bit / EXR</span><p>Distance from camera, held steady over time so it doesn't pulse between frames.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/line-art.mp4?v=5" poster="./assets/demo/line-art.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Line Art</h3><span class="tag mono">Ink layer</span><p>The ink lines on a separate layer, with sensitivity and invert controls.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/curvature.mp4?v=5" poster="./assets/demo/curvature.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Curvature</h3><span class="tag mono">Ridges / creases</span><p>Raised edges and creases, for rim light, edge wear and stylised shading.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/ao.mp4?v=5" poster="./assets/demo/ao.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Ambient Occlusion</h3><span class="tag mono">From depth</span><p>Soft contact shadow in creases and corners, worked out in 3D from the depth, so walls behind a character get no dark halo.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/position.mp4?v=5" poster="./assets/demo/position.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Position</h3><span class="tag mono">XYZ</span><p>Camera-space coordinates for 3D masks, fog and depth falloff.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/edge-matte.mp4?v=5" poster="./assets/demo/edge-matte.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Edge Matte</h3><span class="tag mono">Rim matte</span><p>A thin outline matte for light wrap and edge clean-up.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/alpha.mp4?v=5" poster="./assets/demo/alpha.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Alpha</h3><span class="tag mono">Matte</span><p>The cutout. Taken from your clip's alpha, or made by the built-in subject cutout.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/base-color.mp4?v=6" poster="./assets/demo/base-color.webp?v=6" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Base Color</h3><span class="tag mono">16-bit / EXR</span><p>The paint color with shadows lifted. Ink lines and flat paint stay as drawn; colored light stays in.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/shading.mp4?v=6" poster="./assets/demo/shading.webp?v=6" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Shading</h3><span class="tag mono">HDR</span><p>Light and shadow on their own. Base Color × Shading rebuilds the frame.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/normal.mp4?v=6" poster="./assets/demo/normal.webp?v=6" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Normal</h3><span class="tag mono">OpenGL / DirectX</span><p>Surface direction for every pixel, for relighting in your 3D or comp app.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/depth.mp4?v=6" poster="./assets/demo/depth.webp?v=6" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Depth</h3><span class="tag mono">16-bit / EXR</span><p>Distance from camera, held steady over time so it doesn't pulse between frames.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/line-art.mp4?v=6" poster="./assets/demo/line-art.webp?v=6" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Line Art</h3><span class="tag mono">Ink layer</span><p>The ink lines on a separate layer, with sensitivity and invert controls.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/curvature.mp4?v=6" poster="./assets/demo/curvature.webp?v=6" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Curvature</h3><span class="tag mono">Ridges / creases</span><p>Raised edges and creases, for rim light, edge wear and stylized shading.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/ao.mp4?v=6" poster="./assets/demo/ao.webp?v=6" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Ambient Occlusion</h3><span class="tag mono">From depth</span><p>Soft contact shadow in creases and corners, worked out in 3D from the depth, so walls behind a character get no dark halo.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/position.mp4?v=6" poster="./assets/demo/position.webp?v=6" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Position</h3><span class="tag mono">XYZ</span><p>Camera-space coordinates for 3D masks, fog and depth falloff.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/edge-matte.mp4?v=6" poster="./assets/demo/edge-matte.webp?v=6" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Edge Matte</h3><span class="tag mono">Rim matte</span><p>A thin outline matte for light wrap and edge cleanup.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/alpha.mp4?v=6" poster="./assets/demo/alpha.webp?v=6" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Alpha</h3><span class="tag mono">Matte</span><p>The cutout. Taken from your clip's alpha, or made by the built-in subject cutout.</p></div></article>
         </div>
         <p class="also"><span class="mono">ALSO EXPORTS</span> Specular · Metallic · Motion Vectors · Clean Plate · Glow · 2.5D mesh (.GLB / .OBJ)</p>
         <p class="also"><span class="mono">LIVE ACTION ONLY</span> Roughness and Metallic describe real materials, so Anime mode leaves them out by default (a drawing has none). You can still switch them on; see Roughness on the live-action clip above.</p>
@@ -269,7 +269,7 @@
           </div>
           <ul class="limits-list">
             <li><strong>AI estimation, not measured geometry.</strong> Depth, normal and material passes are estimated from single 2D frames. Accuracy varies from shot to shot.</li>
-            <li><strong>Demanding footage.</strong> Heavy motion blur, glass, smoke and high-noise video may produce artefacts or minor temporal flicker that need clean-up in compositing.</li>
+            <li><strong>Demanding footage.</strong> Heavy motion blur, glass, smoke and high-noise video may produce artifacts or minor temporal flicker that need cleanup in compositing.</li>
             <li><strong>Source quality.</strong> Sharp, well-exposed footage and clips with a clean alpha channel give the most reliable results.</li>
             <li><strong>Windows and NVIDIA only.</strong> Volmean Studio requires Windows 10 or 11 and an NVIDIA GPU with CUDA. macOS, AMD and Intel graphics are not supported.</li>
           </ul>
@@ -331,7 +331,7 @@
         <div class="faq">
           <details><summary>How do the two PCs and the offline grace work?</summary><p>Activate on up to two Windows PCs (not used at the same time). The app checks your license every 7 days and keeps working offline for up to 14 days within your paid period.</p></details>
           <details><summary>Can I use what I export in client work?</summary><p>Yes. Passes, meshes and renders you make while subscribed are yours for personal and commercial work, permanently (EULA section 6.7), subject to the rights of your source footage and the Marigold OpenRAIL++ terms.</p></details>
-          <details><summary>How do billing, cancelling and refunds work?</summary><p>Payments, invoices, cancellations and refunds go through our Merchant of Record. Cancel any time and keep access until the end of the paid period. A refund deactivates the key.</p></details>
+          <details><summary>How do billing, canceling and refunds work?</summary><p>Payments, invoices, cancellations and refunds go through our Merchant of Record. Cancel any time and keep access until the end of the paid period. A refund deactivates the key.</p></details>
           <details><summary>Can it make passes from a single photo?</summary><p>Yes. Load a PNG, JPG, TIFF or WebP image and export the same passes as for a video frame. Only Motion Vectors need a moving clip.</p></details>
           <details><summary>Can I download before subscribing?</summary><p>Yes. The installer is free to download and checks your Windows version, GPU and free space first. The app needs an active subscription key to run.</p></details>
           <details><summary>Is my footage uploaded anywhere?</summary><p>No. Clips, passes, meshes and renders stay on your PC. The app goes online only to check your license and to download its AI models.</p></details>
@@ -390,7 +390,7 @@
       <div class="modal-tabs" role="tablist">
         <button class="mtab" type="button" role="tab" aria-selected="true" data-info-tab="changelog">Changelog</button>
         <button class="mtab" type="button" role="tab" aria-selected="false" data-info-tab="privacy">Privacy</button>
-        <button class="mtab" type="button" role="tab" aria-selected="false" data-info-tab="refund">Refunds &amp; cancelling</button>
+        <button class="mtab" type="button" role="tab" aria-selected="false" data-info-tab="refund">Refunds &amp; canceling</button>
       </div>
       <div class="modal-body">
         <div id="infoPanelChangelog" class="info-panel">
@@ -421,6 +421,7 @@
           <ul>
             <li><strong>Local processing.</strong> Your clips, passes, meshes and renders stay on your PC and are never uploaded to us.</li>
             <li><strong>No ad tracking.</strong> Neither this site nor the app uses advertising cookies or analytics trackers.</li>
+            <li><strong>Launch list.</strong> If you leave your email to hear about the launch, it reaches us through the FormSubmit form service and is used only for that.</li>
             <li><strong>License check.</strong> The app stores an encrypted local token and checks your license every 7 days.</li>
             <li><strong>Payments.</strong> Handled by the Merchant of Record shown at checkout.</li>
             <li><strong>Contact.</strong> <a href="mailto:volmean@gmail.com">volmean@gmail.com</a> (Volmean Studio, Republic of Turkey).</li>
@@ -428,8 +429,8 @@
         </div>
         <div id="infoPanelRefund" class="info-panel" hidden>
           <ul>
-            <li><strong>Cancel any time.</strong> Monthly ($7) and annual ($59) plans can be cancelled from your receipt or billing portal. Access stays until the end of the paid period.</li>
-            <li><strong>Your exports stay yours.</strong> Everything made while subscribed remains yours after cancelling (EULA section 6.7).</li>
+            <li><strong>Cancel any time.</strong> Monthly ($7) and annual ($59) plans can be canceled from your receipt or billing portal. Access stays until the end of the paid period.</li>
+            <li><strong>Your exports stay yours.</strong> Everything made while subscribed remains yours after canceling (EULA section 6.7).</li>
             <li><strong>Refunds &amp; invoices.</strong> Handled by our Merchant of Record under the policy shown at checkout. A refund or chargeback deactivates the key.</li>
             <li><strong>Help.</strong> Email <a href="mailto:volmean@gmail.com">volmean@gmail.com</a> with your receipt.</li>
           </ul>
@@ -443,15 +444,25 @@
     <div class="modal-card modal-sm">
       <div class="modal-head"><h3 id="noticeTitle">Launching soon</h3><button id="closeNoticeBtn" class="modal-close" type="button" aria-label="Close">&times;</button></div>
       <div class="modal-body">
-        <p id="noticeBody">Checkout and downloads open soon.</p>
+        <p id="noticeBody">Checkout opens soon.</p>
+        <form id="notifyForm" class="notify-form" novalidate>
+          <label for="notifyEmail">Your email</label>
+          <div class="notify-row">
+            <input id="notifyEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" aria-describedby="notifyError" required />
+            <button id="notifySubmit" class="btn btn-primary btn-sm" type="submit">Notify me</button>
+          </div>
+          <input class="notify-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p id="notifyError" class="notify-error" hidden></p>
+          <p id="notifyStatus" class="notify-status" role="status"></p>
+        </form>
+        <p class="notify-alt">We only use it to tell you when it opens. Or <a id="noticeMailBtn" href="mailto:volmean@gmail.com?subject=Volmean%20Studio%20launch">email us directly</a>.</p>
         <div class="modal-actions">
-          <a id="noticeMailBtn" class="btn btn-primary btn-sm" href="mailto:volmean@gmail.com?subject=Volmean%20Studio%20launch">Email us</a>
           <button id="noticeDismissBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
         </div>
       </div>
     </div>
   </dialog>
 
-  <script src="./app.js?v=4.3.7"></script>
+  <script src="./app.js?v=4.3.9"></script>
 </body>
 </html>
