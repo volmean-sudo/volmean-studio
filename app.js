@@ -223,7 +223,7 @@
   /* ---------- pass player ---------- */
   // Two sample clips. Each lists its folder, the file used for the "Footage" tab and the passes it has.
   var CLIPS = {
-    anime: { dir: "./assets/demo/", v: "?v=6", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: { "roughness": 1 } },
+    anime: { dir: "./assets/demo/", v: "?v=7", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: { "roughness": 1 } },
     live: { dir: "./assets/demo/live/", v: "?v=6", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: { "line-art": 1 } }
   };
 
