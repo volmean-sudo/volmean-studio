@@ -12,13 +12,13 @@
   <meta property="og:title" content="Volmean Studio — VFX passes from any video or photo" />
   <meta property="og:description" content="Editable VFX passes from a video clip or a still image, computed locally on your NVIDIA GPU. No uploads, no credits." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://volmean-sudo.github.io/volmean-studio/assets/og-card.png" />
+  <meta property="og:image" content="https://volmean-sudo.github.io/volmean-studio/assets/og-card.png?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Volmean Studio — VFX passes from any video or photo" />
   <meta name="twitter:description" content="Editable VFX passes from a video clip or a still image, computed locally on your NVIDIA GPU." />
-  <meta name="twitter:image" content="https://volmean-sudo.github.io/volmean-studio/assets/og-card.png" />
+  <meta name="twitter:image" content="https://volmean-sudo.github.io/volmean-studio/assets/og-card.png?v=2" />
   <meta name="theme-color" content="#070b16" />
   <link rel="icon" type="image/png" sizes="256x256" href="./assets/app-icon.png" />
   <link rel="icon" href="./favicon.ico" sizes="any" />
@@ -32,7 +32,7 @@
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
     "softwareVersion": "3.10.34",
     "url": "https://volmean-sudo.github.io/volmean-studio/",
-    "image": "https://volmean-sudo.github.io/volmean-studio/assets/og-card.png",
+    "image": "https://volmean-sudo.github.io/volmean-studio/assets/og-card.png?v=2",
     "description": "Local Windows NVIDIA CUDA application that extracts editable VFX passes from video and still images for Blender, After Effects, Nuke and Fusion.",
     "offers": [
       { "@type": "Offer", "name": "Monthly subscription", "price": "7.00", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder" },
@@ -43,8 +43,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=4.3.6" />
-  <script src="./site-config.js?v=4.3.6"></script>
+  <link rel="stylesheet" href="./styles.css?v=4.3.7" />
+  <script src="./site-config.js?v=4.3.7"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -88,11 +88,11 @@
 
         <figure class="player" aria-label="Real export from Volmean Studio">
           <div class="clip-switch" role="group" aria-label="Choose a sample clip">
-            <button type="button" class="clip-btn" aria-pressed="true" data-clip="anime">Anime <span>· green screen</span></button>
-            <button type="button" class="clip-btn" aria-pressed="false" data-clip="live">Live action <span>· film scene</span></button>
+            <button type="button" class="clip-btn" aria-pressed="true" data-clip="anime">Anime <span>· full scene</span></button>
+            <button type="button" class="clip-btn" aria-pressed="false" data-clip="live">Live action <span>· green screen</span></button>
           </div>
           <div class="player-stage">
-            <video id="passPlayer" src="./assets/demo/keyed.mp4" poster="./assets/demo/keyed.webp" muted loop playsinline autoplay preload="auto"></video>
+            <video id="passPlayer" src="./assets/demo/keyed.mp4?v=5" poster="./assets/demo/keyed.webp?v=5" muted loop playsinline autoplay preload="auto"></video>
             <span id="playerLabel" class="player-label mono">KEYED FOOTAGE</span>
             <button id="motionBtn" class="player-pause" type="button" aria-pressed="false">Pause videos</button>
           </div>
@@ -110,8 +110,8 @@
             <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="edge-matte">Edge Matte</button>
             <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="alpha">Alpha</button>
           </div>
-          <figcaption class="player-cap" data-clip="anime">Unedited output of Volmean Studio in Anime mode: a 3.5 s green-screen clip (105 frames), keyed and exported in about two minutes on a 16 GB RTX card. Sample clip shown for demonstration only. Click any video to play or pause.</figcaption>
-          <figcaption class="player-cap" data-clip="live" hidden>Unedited output of Volmean Studio in Real Footage mode: a 3.0 s film shot (75 frames, slightly zoomed in), exported on a 16 GB RTX card. Sample clip shown for demonstration only. Click any video to play or pause.</figcaption>
+          <figcaption class="player-cap" data-clip="anime">Unedited output of Volmean Studio in Anime mode: a 3.0 s full-scene clip (72 frames), with the character cut out by the built-in subject cutout. All passes exported in about six minutes on a 16 GB RTX card. Stock footage from Artlist. Click any video to play or pause.</figcaption>
+          <figcaption class="player-cap" data-clip="live" hidden>Unedited output of Volmean Studio in Real Footage mode: a 3.0 s green-screen clip (75 frames), cut out by the built-in subject cutout. All passes exported in about eight minutes on a 16 GB RTX card. Stock footage from Artlist. Click any video to play or pause.</figcaption>
         </figure>
 
         <ul class="facts">
@@ -133,19 +133,19 @@
           <p class="sec-lead">Each tile below is the same export as above, looping. Nothing was painted over or retouched.</p>
         </div>
         <div class="pass-grid">
-          <article class="pass-card"><video data-src="./assets/demo/base-color.mp4" poster="./assets/demo/base-color.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Base Color</h3><span class="tag mono">16-bit / EXR</span><p>Flat color with the lighting lifted out. Ink lines and dark paint stay untouched.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/shading.mp4" poster="./assets/demo/shading.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Shading</h3><span class="tag mono">HDR</span><p>Light and shadow on their own. Base Color × Shading rebuilds the frame.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/normal.mp4" poster="./assets/demo/normal.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Normal</h3><span class="tag mono">OpenGL / DirectX</span><p>Surface direction for every pixel, for relighting in your 3D or comp app.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/depth.mp4" poster="./assets/demo/depth.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Depth</h3><span class="tag mono">16-bit / EXR</span><p>Distance from camera, held steady over time so it doesn't pulse between frames.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/line-art.mp4" poster="./assets/demo/line-art.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Line Art</h3><span class="tag mono">Ink layer</span><p>The ink lines on a separate layer, with sensitivity and invert controls.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/curvature.mp4" poster="./assets/demo/curvature.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Curvature</h3><span class="tag mono">Ridges / creases</span><p>Raised edges and creases, for rim light, edge wear and stylised shading.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/ao.mp4" poster="./assets/demo/ao.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Ambient Occlusion</h3><span class="tag mono">From depth</span><p>Soft contact shadow in creases and corners, worked out in 3D from the depth, so walls behind a character get no dark halo.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/position.mp4" poster="./assets/demo/position.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Position</h3><span class="tag mono">XYZ</span><p>Camera-space coordinates for 3D masks, fog and depth falloff.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/edge-matte.mp4" poster="./assets/demo/edge-matte.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Edge Matte</h3><span class="tag mono">Rim matte</span><p>A thin outline matte for light wrap and edge clean-up.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/alpha.mp4" poster="./assets/demo/alpha.webp" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Alpha</h3><span class="tag mono">Matte</span><p>The cutout. Taken from your clip's alpha, or made by the built-in subject cutout.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/base-color.mp4?v=5" poster="./assets/demo/base-color.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Base Color</h3><span class="tag mono">16-bit / EXR</span><p>The paint color with shadows lifted. Ink lines and flat paint stay as drawn; colored light such as neon stays in.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/shading.mp4?v=5" poster="./assets/demo/shading.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Shading</h3><span class="tag mono">HDR</span><p>Light and shadow on their own. Base Color × Shading rebuilds the frame.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/normal.mp4?v=5" poster="./assets/demo/normal.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Normal</h3><span class="tag mono">OpenGL / DirectX</span><p>Surface direction for every pixel, for relighting in your 3D or comp app.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/depth.mp4?v=5" poster="./assets/demo/depth.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Depth</h3><span class="tag mono">16-bit / EXR</span><p>Distance from camera, held steady over time so it doesn't pulse between frames.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/line-art.mp4?v=5" poster="./assets/demo/line-art.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Line Art</h3><span class="tag mono">Ink layer</span><p>The ink lines on a separate layer, with sensitivity and invert controls.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/curvature.mp4?v=5" poster="./assets/demo/curvature.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Curvature</h3><span class="tag mono">Ridges / creases</span><p>Raised edges and creases, for rim light, edge wear and stylised shading.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/ao.mp4?v=5" poster="./assets/demo/ao.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Ambient Occlusion</h3><span class="tag mono">From depth</span><p>Soft contact shadow in creases and corners, worked out in 3D from the depth, so walls behind a character get no dark halo.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/position.mp4?v=5" poster="./assets/demo/position.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Position</h3><span class="tag mono">XYZ</span><p>Camera-space coordinates for 3D masks, fog and depth falloff.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/edge-matte.mp4?v=5" poster="./assets/demo/edge-matte.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Edge Matte</h3><span class="tag mono">Rim matte</span><p>A thin outline matte for light wrap and edge clean-up.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/alpha.mp4?v=5" poster="./assets/demo/alpha.webp?v=5" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Alpha</h3><span class="tag mono">Matte</span><p>The cutout. Taken from your clip's alpha, or made by the built-in subject cutout.</p></div></article>
         </div>
         <p class="also"><span class="mono">ALSO EXPORTS</span> Specular · Metallic · Motion Vectors · Clean Plate · Glow · 2.5D mesh (.GLB / .OBJ)</p>
-        <p class="also"><span class="mono">LIVE ACTION ONLY</span> Roughness and Metallic describe real materials, so Anime mode leaves them out by default (a drawing has none). You can still switch them on; see Roughness on the film clip above.</p>
+        <p class="also"><span class="mono">LIVE ACTION ONLY</span> Roughness and Metallic describe real materials, so Anime mode leaves them out by default (a drawing has none). You can still switch them on; see Roughness on the live-action clip above.</p>
       </div>
     </section>
 
@@ -452,6 +452,6 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=4.3.6"></script>
+  <script src="./app.js?v=4.3.7"></script>
 </body>
 </html>
