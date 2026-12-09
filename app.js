@@ -11,6 +11,13 @@
   var installer = cfg.installer || {};
   var billing = pricing.defaultBilling === "monthly" ? "monthly" : "annual";
 
+  // Open at the top: no restored scroll position on reload, and in-page links leave no #section in the address,
+  // so reopening the page doesn't jump down. A link that arrives with a #section still goes there.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.addEventListener("hashchange", function () {
+    history.replaceState(null, "", location.pathname + location.search);
+  });
+
   var PASS_LABELS = {
     "keyed": "KEYED FOOTAGE",
     "base-color": "BASE COLOR",
