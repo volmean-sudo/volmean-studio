@@ -43,8 +43,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=4.3.13" />
-  <script src="./site-config.js?v=4.3.13"></script>
+  <link rel="stylesheet" href="./styles.css?v=4.3.15" />
+  <script src="./site-config.js?v=4.3.15"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -82,9 +82,9 @@
         <p class="lead">Drop in a clip or a single image. Get base color, shading, normals, depth, line art and more as editable layers for Blender, After Effects, Nuke and Fusion. Everything runs on your own GPU: no uploads, no credits.</p>
         <div class="cta-row">
           <a id="heroBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch">Start subscription</span> · <span id="heroPriceSpan">$7/mo</span></a>
-          <a id="heroDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg">Download for Windows</a>
+          <a id="heroDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg dl-only">Download for Windows</a>
         </div>
-        <p class="cta-note"><span class="soon-only">Subscriptions open soon · </span>Free download · The app needs an active subscription key to run</p>
+        <p class="cta-note"><span class="pre-dl">Launching soon · Windows 10 / 11 with an NVIDIA GPU</span><span class="dl-only"><span class="soon-only">Subscriptions open soon · </span>Free download · The app needs an active subscription key to run</span></p>
 
         <figure class="player" aria-label="Real export from Volmean Studio">
           <div class="clip-switch" role="group" aria-label="Choose a sample clip">
@@ -308,13 +308,14 @@
           </div>
           <div class="card">
             <div class="card-head"><h3>Windows installer</h3><span id="installerVersion" class="tag mono">v3.10.35</span></div>
-            <p class="muted"><span id="installerFilename" class="mono">Volmean_Studio_v3.10.35_Setup.exe</span> · <span id="installerDate" class="mono">2026-12-09</span></p>
+            <p class="muted pre-dl">Available at launch. We'll email you when you can download it.</p>
+            <p class="muted dl-only"><span id="installerFilename" class="mono">Volmean_Studio_v3.10.35_Setup.exe</span> · <span id="installerDate" class="mono">2026-12-09</span></p>
             <ul class="checks">
               <li>Checks Windows, GPU and free space before installing</li>
               <li>Downloads models with automatic resume</li>
               <li>Clean uninstall, optionally keeping the model cache</li>
             </ul>
-            <a id="downloadInstallerBtn" href="#pricing" class="btn btn-ghost btn-lg btn-block">Download Setup.exe</a>
+            <a id="downloadInstallerBtn" href="#pricing" class="btn btn-ghost btn-lg btn-block"><span class="buy-label" data-soon="Notify me when it's out">Download Setup.exe</span></a>
             <div id="shaBox" class="sha" hidden><span class="mono"><span class="muted">SHA-256</span> <span id="installerSha"></span></span><button id="copyShaBtn" class="copy-btn" type="button">Copy</button></div>
           </div>
         </div>
@@ -333,17 +334,17 @@
           <details><summary>Can I use what I export in client work?</summary><p>Yes. Passes, meshes and renders you make while subscribed are yours for personal and commercial work, permanently (EULA section 6.7), subject to the rights of your source footage and the Marigold OpenRAIL++ terms.</p></details>
           <details><summary>How do billing, canceling and refunds work?</summary><p>Payments, invoices, cancellations and refunds go through our Merchant of Record. Cancel any time and keep access until the end of the paid period. A refund deactivates the key.</p></details>
           <details><summary>Can it make passes from a single photo?</summary><p>Yes. Load a PNG, JPG, TIFF or WebP image and export the same passes as for a video frame. Only Motion Vectors need a moving clip.</p></details>
-          <details><summary>Can I download before subscribing?</summary><p>Yes. The installer is free to download and checks your Windows version, GPU and free space first. The app needs an active subscription key to run.</p></details>
+          <details><summary>Can I download before subscribing?</summary><p><span class="pre-dl">Yes, once it launches. </span><span class="dl-only">Yes. </span>The installer is free to download and checks your Windows version, GPU and free space first. The app needs an active subscription key to run.</p></details>
           <details><summary>Is my footage uploaded anywhere?</summary><p>No. Clips, passes, meshes and renders stay on your PC. The app goes online only to check your license and to download its AI models.</p></details>
           <details><summary>What if my connection drops during install?</summary><p>The installer and the built-in updater both resume from where they stopped.</p></details>
           <details><summary>Will a 4–8 GB GPU really work?</summary><p>Yes. Below 10 GB, Low VRAM mode turns on automatically. 6–8 GB runs every pass; 4–6 GB works with the lighter normal models.</p></details>
         </div>
         <div class="legal">
-          <span class="muted">License, privacy, refunds and release notes</span>
+          <span class="muted"><span class="pre-dl">License, privacy and refunds</span><span class="dl-only">License, privacy, refunds and release notes</span></span>
           <div class="legal-actions">
             <button id="openEulaBtn" class="btn btn-ghost btn-sm" type="button">EULA</button>
             <button class="btn btn-ghost btn-sm" type="button" data-open-info="privacy">Privacy &amp; refunds</button>
-            <button class="btn btn-ghost btn-sm" type="button" data-open-info="changelog">Changelog</button>
+            <button class="btn btn-ghost btn-sm dl-only" type="button" data-open-info="changelog">Changelog</button>
           </div>
         </div>
       </div>
@@ -356,7 +357,7 @@
         <p class="sec-lead">Windows 10 / 11 · NVIDIA GPU with 4 GB+ VRAM · cancel anytime.</p>
         <div class="cta-row">
           <a id="ctaBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch">Start subscription</span></a>
-          <a id="ctaDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg">Download for Windows</a>
+          <a id="ctaDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg dl-only">Download for Windows</a>
         </div>
       </div>
     </section>
@@ -366,7 +367,7 @@
     <div class="wrap footer-inner">
       <span class="footer-brand"><img src="./assets/app-icon-56.png" alt="" width="18" height="18" /> © 2026 Volmean Studio · Republic of Turkey · <span id="footerVersion" class="mono">v3.10.35</span></span>
       <span class="footer-links">
-        <button type="button" data-open-info="changelog">Changelog</button>
+        <button class="dl-only" type="button" data-open-info="changelog">Changelog</button>
         <button type="button" data-open-info="privacy">Privacy</button>
         <button type="button" data-open-info="refund">Refunds</button>
         <button id="footerEulaBtn" type="button">EULA</button>
@@ -386,9 +387,9 @@
   <!-- Changelog / privacy / refunds -->
   <dialog id="infoModal" class="modal" aria-labelledby="infoTitle">
     <div class="modal-card">
-      <div class="modal-head"><h3 id="infoTitle">Release notes &amp; policies</h3><button id="closeInfoBtn" class="modal-close" type="button" aria-label="Close">&times;</button></div>
+      <div class="modal-head"><h3 id="infoTitle"><span class="dl-only">Release notes &amp; policies</span><span class="pre-dl">Policies</span></h3><button id="closeInfoBtn" class="modal-close" type="button" aria-label="Close">&times;</button></div>
       <div class="modal-tabs" role="tablist">
-        <button class="mtab" type="button" role="tab" aria-selected="true" data-info-tab="changelog">Changelog</button>
+        <button class="mtab dl-only" type="button" role="tab" aria-selected="true" data-info-tab="changelog">Changelog</button>
         <button class="mtab" type="button" role="tab" aria-selected="false" data-info-tab="privacy">Privacy</button>
         <button class="mtab" type="button" role="tab" aria-selected="false" data-info-tab="refund">Refunds &amp; canceling</button>
       </div>
@@ -465,6 +466,6 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=4.3.13"></script>
+  <script src="./app.js?v=4.3.15"></script>
 </body>
 </html>

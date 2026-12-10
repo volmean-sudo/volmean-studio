@@ -205,7 +205,12 @@
     // "Opening soon" notes show only while no plan can be bought
     var live = !!(heroUrl || String((pricing.annual || {}).buyUrl || "").trim());
     document.querySelectorAll(".soon-only").forEach(function (n) { n.hidden = live; });
-    wire(["heroDownloadBtn", "downloadInstallerBtn", "ctaDownloadBtn"], String(links.downloadInstallerUrl || "").trim(), "download", "#pricing");
+    var dlUrl = String(links.downloadInstallerUrl || "").trim();
+    wire(["heroDownloadBtn", "downloadInstallerBtn", "ctaDownloadBtn"], dlUrl, "download", "#pricing");
+    // Until the installer is out, nothing promises a file: no download buttons beside the main action, no file
+    // name or changelog; the installer card offers a launch email instead
+    document.querySelectorAll(".dl-only").forEach(function (n) { n.hidden = !dlUrl; });
+    document.querySelectorAll(".pre-dl").forEach(function (n) { n.hidden = !!dlUrl; });
   }
 
   function syncManifest() {
@@ -450,6 +455,7 @@
 
     function infoTab(key) {
       if (!panels[key]) key = "changelog";
+      if (key === "changelog" && !String(links.downloadInstallerUrl || "").trim()) key = "privacy";  // no changelog before launch
       mtabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-info-tab") === key ? "true" : "false"); });
       Object.keys(panels).forEach(function (k) { if (panels[k]) panels[k].hidden = k !== key; });
     }
