@@ -51,6 +51,13 @@
   ].join("\n");
 
   function $(id) { return document.getElementById(id); }
+  function safeUrl(raw, httpsOnly) {
+    var s = String(raw || "").trim();
+    if (!s) return "";
+    if (/^https:\/\//i.test(s)) return s;
+    if (!httpsOnly && (/^\.\//.test(s) || /^#[A-Za-z0-9_-]+$/.test(s))) return s;
+    return "";
+  }
   function verTag() {
     var s = String(cfg.version || "").trim();
     return s ? (s.charAt(0).toLowerCase() === "v" ? s : "v" + s) : "";
@@ -97,8 +104,10 @@
     if ($("shaBox")) $("shaBox").hidden = !ok;
     if (ok) setText("installerSha", sha);
 
-    if ($("downloadBlenderBtn") && links.blenderPluginUrl) $("downloadBlenderBtn").href = links.blenderPluginUrl;
-    if ($("downloadAeBtn") && links.afterEffectsPluginUrl) $("downloadAeBtn").href = links.afterEffectsPluginUrl;
+    var blUrl = safeUrl(links.blenderPluginUrl, false);
+    if ($("downloadBlenderBtn") && blUrl) $("downloadBlenderBtn").href = blUrl;
+    var aeUrl = safeUrl(links.afterEffectsPluginUrl, false);
+    if ($("downloadAeBtn") && aeUrl) $("downloadAeBtn").href = aeUrl;
     var mail = links.supportEmail || "volmean@gmail.com";
     if ($("footerSupportLink")) $("footerSupportLink").href = "mailto:" + mail;
     applyBilling();
@@ -179,6 +188,7 @@
   }
 
   function wire(ids, url, kind, fallbackHash, planKey) {
+    var cleanUrl = safeUrl(url, false);
     ids.forEach(function (id) {
       var el = $(id);
       if (!el) return;
@@ -186,10 +196,10 @@
       var label = el.querySelector(".buy-label");
       if (label) {
         if (!label.hasAttribute("data-live")) label.setAttribute("data-live", label.textContent);
-        label.textContent = url ? label.getAttribute("data-live") : label.getAttribute("data-soon");
+        label.textContent = cleanUrl ? label.getAttribute("data-live") : label.getAttribute("data-soon");
       }
-      if (url) {
-        el.href = url; el.target = "_blank"; el.rel = "noopener noreferrer"; el.onclick = null;
+      if (cleanUrl) {
+        el.href = cleanUrl; el.target = "_blank"; el.rel = "noopener noreferrer"; el.onclick = null;
       } else {
         el.removeAttribute("target"); el.removeAttribute("rel"); el.href = fallbackHash;
         el.onclick = function (e) { e.preventDefault(); notice(kind, planKey); };
@@ -199,13 +209,13 @@
 
   function bindLinks() {
     var p = plan();
-    wire(["navBuyBtn", "buyLicenseBtn", "ctaBuyBtn"], String(p.buyUrl || links.buyUrl || "").trim(), "buy", "#pricing");
-    var heroUrl = String((pricing.monthly || {}).buyUrl || links.buyUrl || "").trim();
+    wire(["navBuyBtn", "buyLicenseBtn", "ctaBuyBtn"], safeUrl(p.buyUrl || links.buyUrl || "", true), "buy", "#pricing");
+    var heroUrl = safeUrl((pricing.monthly || {}).buyUrl || links.buyUrl || "", true);
     wire(["heroBuyBtn"], heroUrl, "buy", "#pricing", "monthly");
     // "Opening soon" notes show only while no plan can be bought
-    var live = !!(heroUrl || String((pricing.annual || {}).buyUrl || "").trim());
+    var live = !!(heroUrl || safeUrl((pricing.annual || {}).buyUrl || "", true));
     document.querySelectorAll(".soon-only").forEach(function (n) { n.hidden = live; });
-    var dlUrl = String(links.downloadInstallerUrl || "").trim();
+    var dlUrl = safeUrl(links.downloadInstallerUrl || "", true);
     wire(["heroDownloadBtn", "downloadInstallerBtn", "ctaDownloadBtn"], dlUrl, "download", "#pricing");
     // Until the installer is out, nothing promises a file: no download buttons beside the main action, no file
     // name or changelog; the installer card offers a launch email instead
@@ -214,7 +224,7 @@
   }
 
   function syncManifest() {
-    var url = String(links.manifestUrl || "").trim();
+    var url = safeUrl(links.manifestUrl || "", true);
     if (!url || !window.fetch) return;
     fetch(url, { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -223,7 +233,8 @@
         if (d.version) cfg.version = d.version;
         if (d.released) cfg.released = d.released;
         if (d.installer_sha256) installer.sha256 = d.installer_sha256;
-        if (d.installer_url && !links.downloadInstallerUrl) links.downloadInstallerUrl = d.installer_url;
+        var instUrl = safeUrl(d.installer_url, true);
+        if (instUrl && !links.downloadInstallerUrl) links.downloadInstallerUrl = instUrl;
         hydrate();
       })
       .catch(function () {});
