@@ -1,5 +1,5 @@
 VOLMEAN STUDIO (COMMERCIAL EDITION) - END-USER LICENSE AGREEMENT (EULA)
-Version 1.0 - Seller: Volmean Studio | Contact: volmean@gmail.com | Republic of Turkey
+Version 2.0 - Seller: Volmean Studio | Contact: volmean@gmail.com | Republic of Turkey
 
 IMPORTANT - READ CAREFULLY:
 By installing, copying, activating, or using Volmean Studio ("the Software"),
@@ -8,21 +8,20 @@ terms of this End-User License Agreement ("Agreement"). If you do not agree to
 these terms, cancel installation and do not install or use the Software.
 
 ================================================================================
-1. GRANT OF SUBSCRIPTION LICENSE
+1. GRANT OF LICENSE (ONE-TIME PURCHASE)
 ================================================================================
-Subject to an active paid Monthly or Annual subscription and compliance with
-this Agreement, Seller grants you a limited, non-exclusive, non-transferable,
-non-sublicensable, revocable subscription license to install and run the
-Software on up to two (2) compatible Windows computers owned or controlled by
-you, provided the Software is not used concurrently on more than one device
-under a single-user subscription.
+Volmean Studio is sold as numbered versions ("Studio Versions"), for example
+"Volmean Studio 01". Upon a one-time payment for a Studio Version and subject to
+compliance with this Agreement, Seller grants you a perpetual, limited,
+non-exclusive, non-transferable, non-sublicensable license to install and run
+that Studio Version on one (1) compatible Windows computer owned or controlled
+by you at a time. You may move it to another computer by deactivating it on the
+first one. There is no subscription and no recurring charge.
 
 You may use the Software for both personal and commercial VFX, compositing, 3D,
-film, animation, and video production work while your subscription is active,
-subject to the Third-Party Component terms in Section 6. When your subscription
-expires, lapses, is refunded, or is terminated, your right to run the Software
-ends and access to the Software locks automatically; files previously exported by
-you under Section 6.7 remain yours.
+film, animation, and video production work, subject to the Third-Party
+Component terms in Section 6. Your license to the Studio Version you bought
+does not expire; it ends only as described in Sections 3.3 and 9.
 
 ================================================================================
 2. LICENSE RESTRICTIONS
@@ -33,53 +32,65 @@ You may NOT:
 (b) share, publish, transfer, or sell your License Key to any other person or
     organization;
 (c) bypass, disable, spoof, patch, or tamper with license verification,
-    subscription expiry checks, machine activation limits, offline grace
-    controls, or compiled binary integrity checks;
+    Studio Version checks, machine activation limits, offline grace controls, or
+    compiled binary integrity checks;
 (d) decompile, disassemble, or reverse engineer the compiled binaries of the
     Software, except strictly to the extent expressly permitted by applicable
     mandatory law.
 
 ================================================================================
-3. SUBSCRIPTION KEYS, ACTIVATION & VERIFICATION
+3. LICENSE KEYS, ACTIVATION & VERIFICATION
 ================================================================================
-3.1 Online Activation. The Commercial Edition requires an active subscription
-    License Key upon first launch (no unactivated trial mode). Activation
-    checks your key against Seller's designated licensing provider (such as
-    Gumroad or Polar) and binds an activation count or device identifier for
-    your workstation.
+3.1 Activation. The Commercial Edition requires a License Key upon first
+    launch (no unactivated trial mode). A License Key is valid only for the
+    Studio Version it was sold for. Activation checks your key with Seller's
+    licensing server, which records an anonymous identifier of each computer
+    (a one-way hash, not your hardware details) to enforce the one-computer
+    limit. You can move the license with "Deactivate This PC".
 
-3.2 Periodic Verification & Offline Grace Period. The Software periodically
-    re-verifies your subscription status online (typically every 7 days and when
-    a billing period expires) and allows up to 14 days of offline grace use
-    within your active paid subscription term when an internet connection is
-    unavailable, provided system time has not been manipulated. Offline grace
-    never extends past an expired subscription end date.
+3.2 Verification & Offline Use. The Software re-checks your key with the
+    licensing server when it starts and about once a day while it runs. When
+    no internet connection is available it keeps working for up to 7 days
+    since the last successful check, provided system time has not been
+    manipulated; after that it asks to connect once to check the key again.
 
-3.3 Cancellation, Expiration & Revocation. You may cancel auto-renewal at any
-    time via our Merchant of Record; your subscription remains active through
-    the end of the current paid billing period, after which the Software stops
-    opening until renewed. Seller may revoke or deactivate a License Key
-    immediately if the underlying payment fails or is refunded, disputed, or
-    charged back, if device activation limits are abused, or if you breach this
-    Agreement.
+3.3 Revocation. Seller may revoke a License Key if the underlying payment is
+    refunded, disputed, or charged back, if the key is shared or device limits
+    are abused, or if you breach this Agreement. A revoked key is no longer
+    licensed for use, and Seller may block it in later updates.
 
 ================================================================================
 4. UPDATES & SUPPORT
 ================================================================================
-All software updates, feature releases, bug fixes, and compatibility patches
-released during your active subscription term are included at no additional
-charge through the built-in updater or installer. Support requests may include
-an optional diagnostic support file generated by the Software (which excludes
-footage, exports, and access keys).
+4.1 Feature Updates. Your purchase includes all updates for your Studio
+    Version (new features, improvements, bug fixes, and compatibility patches)
+    that Seller releases until the next Studio Version (for example "Volmean
+    Studio 02") is released, at no additional charge, through the built-in
+    updater or the installer. There is no time limit.
+
+4.2 Maintenance After the Next Studio Version. Once the next Studio Version is
+    released, your Studio Version receives maintenance updates only (bug fixes
+    and compatibility patches, no new features) for as long as Seller provides
+    them. Your Studio Version keeps working without time limit with every
+    update released for it.
+
+4.3 New Studio Versions. A new Studio Version is a separate product sold
+    separately; a License Key for an earlier Studio Version does not unlock it
+    and the built-in updater does not install it. Seller is not obliged to
+    release new versions or updates.
+
+4.4 Support. Support is provided by email (volmean@gmail.com) for your Studio
+    Version. Support requests may include an optional diagnostic support file
+    generated by the Software (which excludes footage, exports, and access
+    keys).
 
 ================================================================================
-5. BILLING, TAXES & REFUNDS (MERCHANT OF RECORD)
+5. PAYMENT, TAXES & REFUNDS
 ================================================================================
-Recurring monthly or annual billing, sales tax / VAT collection, invoicing,
-cancellations, and refund requests are processed by Seller's designated Merchant
-of Record (e.g., Gumroad). Refunds are governed by the Merchant of Record's
-stated refund policy; upon refund, non-payment, dispute, or chargeback, the
-corresponding License Key is automatically deactivated.
+The one-time payment, invoicing, and refund requests are processed by Seller
+or by the store or platform through which you buy the Software, under the
+refund policy shown at purchase. Upon refund, dispute, or chargeback, the
+corresponding License Key is revoked under Section 3.3.
 
 ================================================================================
 6. THIRD-PARTY COMPONENTS & AI MODELS
@@ -139,7 +150,7 @@ corresponding License Key is automatically deactivated.
     the Software and this Agreement does not apply to it. You may copy, modify,
     and redistribute FFmpeg under the terms of the LGPLv3. Its source code is
     available from
-    https://github.com/volmean-sudo/volmean-studio/releases/tag/ffmpeg-lgpl-9.1.
+    https://github.com/volmean/volmean-studio/releases/tag/ffmpeg-lgpl-9.1.
     Volmean Studio
     will also provide the corresponding source code of the FFmpeg build it
     distributes on request, for at least three (3) years from the date you
@@ -179,8 +190,8 @@ LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES
 OR LOSS OF PROFITS, DATA, OR BUSINESS INTERRUPTION ARISING OUT OF USE OF OR
 INABILITY TO USE THE SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
 DAMAGES. SELLER'S TOTAL AGGREGATE LIABILITY UNDER THIS AGREEMENT SHALL NOT EXCEED
-THE AMOUNT ACTUALLY PAID BY YOU FOR THE SOFTWARE LICENSE IN THE TWELVE (12)
-MONTHS PRECEDING THE CLAIM.
+THE AMOUNT ACTUALLY PAID BY YOU FOR THE STUDIO VERSION TO WHICH THE CLAIM
+RELATES.
 
 ================================================================================
 9. TERMINATION & GOVERNING LAW

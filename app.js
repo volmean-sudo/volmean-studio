@@ -9,7 +9,6 @@
   var links = cfg.links || {};
   var pricing = cfg.pricing || {};
   var installer = cfg.installer || {};
-  var billing = pricing.defaultBilling === "monthly" ? "monthly" : "annual";
 
   // Open at the top: no restored scroll position on reload, and in-page links leave no #section in the address,
   // so reopening the page doesn't jump down. A link that arrives with a #section still goes there.
@@ -41,9 +40,9 @@
     "VOLMEAN STUDIO (COMMERCIAL EDITION) - END-USER LICENSE AGREEMENT",
     "Seller: Volmean Studio | volmean@gmail.com | Republic of Turkey",
     "",
-    "1. Subscription license on up to two Windows PCs (not used at the same time).",
-    "2. Online check every 7 days; up to 14 days offline grace within a paid term.",
-    "3. All updates released while subscribed are included.",
+    "1. One-time purchase of a numbered Studio Version, on one Windows PC at a time (movable).",
+    "2. Key check at start and once a day; up to 7 days of offline use between checks.",
+    "3. Every update of your Studio Version until the next one comes out, then maintenance updates.",
     "4. AI weights download from their official repositories; Marigold carries CreativeML OpenRAIL++-M terms.",
     "5. FFmpeg runs as a separate LGPLv3 executable. Your exported passes, meshes and renders are yours.",
     "",
@@ -63,28 +62,25 @@
     return s ? (s.charAt(0).toLowerCase() === "v" ? s : "v" + s) : "";
   }
   function plan() {
-    var p = pricing[billing];
-    return p && typeof p === "object" ? p : { amount: "", period: "", badge: "", note: "", buyUrl: "" };
+    return {
+      product: pricing.product || "Volmean Studio", amount: pricing.amount || "", period: pricing.period || "",
+      badge: pricing.badge || "", note: pricing.note || "", buyUrl: pricing.buyUrl || ""
+    };
   }
   function setText(id, txt) { var el = $(id); if (el && txt) el.textContent = txt; }
 
   /* ---------- config ---------- */
-  function applyBilling() {
+  function applyPrice() {
     var p = plan();
-    var m = $("billingMonthlyBtn"), a = $("billingAnnualBtn");
-    if (m) m.setAttribute("aria-pressed", billing === "monthly" ? "true" : "false");
-    if (a) a.setAttribute("aria-pressed", billing === "annual" ? "true" : "false");
     if (pricing.showPrice === false) {
       if ($("priceRow")) $("priceRow").style.display = "none";
-      if ($("heroBuyBtn")) $("heroBuyBtn").textContent = "Start subscription";
+      if ($("heroPriceSpan")) $("heroPriceSpan").textContent = "";
     } else {
       setText("priceAmount", p.amount);
       if ($("pricePeriod")) $("pricePeriod").textContent = p.period || "";
       var badge = $("priceBadge");
       if (badge) { badge.hidden = !p.badge; if (p.badge) badge.textContent = p.badge; }
-      // The hero always quotes the monthly price (its button buys the monthly plan)
-      var mo = pricing.monthly || {};
-      setText("heroPriceSpan", mo.amount ? mo.amount + "/mo" : "");
+      setText("heroPriceSpan", p.amount);
     }
     setText("priceLabel", p.note);
     bindLinks();
@@ -110,19 +106,18 @@
     if ($("downloadAeBtn") && aeUrl) $("downloadAeBtn").href = aeUrl;
     var mail = links.supportEmail || "volmean@gmail.com";
     if ($("footerSupportLink")) $("footerSupportLink").href = "mailto:" + mail;
-    applyBilling();
+    applyPrice();
   }
 
-  function notice(kind, planKey) {
+  function notice(kind) {
     var mail = links.supportEmail || "volmean@gmail.com";
-    var key = planKey || billing;
-    var p = pricing[key] || {};
-    var planDesc = key + (p.amount ? " (" + p.amount + ")" : "");
+    var p = plan();
+    var desc = p.product + (p.amount ? " (" + p.amount + ")" : "");
     var subject;
     if (kind === "buy") {
-      setText("noticeTitle", "Subscriptions open soon");
-      setText("noticeBody", "Checkout for the " + planDesc + " plan isn't live yet. Leave your email and we'll write the day it opens.");
-      subject = "Volmean Studio " + verTag() + " subscription early access (" + planDesc + ")";
+      setText("noticeTitle", "Sales open soon");
+      setText("noticeBody", "Checkout for " + desc + " isn't live yet. Leave your email and we'll write the day it opens.");
+      subject = p.product + " " + verTag() + " early access";
     } else {
       setText("noticeTitle", "Not released yet");
       setText("noticeBody", "Volmean Studio isn't out yet, so there is nothing to download for now. Leave your email and we'll write the day it's released, or email us with any questions.");
@@ -187,12 +182,12 @@
     });
   }
 
-  function wire(ids, url, kind, fallbackHash, planKey) {
+  function wire(ids, url, kind, fallbackHash) {
     var cleanUrl = safeUrl(url, false);
     ids.forEach(function (id) {
       var el = $(id);
       if (!el) return;
-      // Before checkout exists, buy buttons say "Get notified" instead of promising a subscription
+      // Before checkout exists, buy buttons say "Get notified" instead of promising a purchase
       var label = el.querySelector(".buy-label");
       if (label) {
         if (!label.hasAttribute("data-live")) label.setAttribute("data-live", label.textContent);
@@ -202,18 +197,16 @@
         el.href = cleanUrl; el.target = "_blank"; el.rel = "noopener noreferrer"; el.onclick = null;
       } else {
         el.removeAttribute("target"); el.removeAttribute("rel"); el.href = fallbackHash;
-        el.onclick = function (e) { e.preventDefault(); notice(kind, planKey); };
+        el.onclick = function (e) { e.preventDefault(); notice(kind); };
       }
     });
   }
 
   function bindLinks() {
-    var p = plan();
-    wire(["navBuyBtn", "buyLicenseBtn", "ctaBuyBtn"], safeUrl(p.buyUrl || links.buyUrl || "", true), "buy", "#pricing");
-    var heroUrl = safeUrl((pricing.monthly || {}).buyUrl || links.buyUrl || "", true);
-    wire(["heroBuyBtn"], heroUrl, "buy", "#pricing", "monthly");
-    // "Opening soon" notes show only while no plan can be bought
-    var live = !!(heroUrl || safeUrl((pricing.annual || {}).buyUrl || "", true));
+    var buyUrl = safeUrl(plan().buyUrl || links.buyUrl || "", true);
+    wire(["navBuyBtn", "heroBuyBtn", "buyLicenseBtn", "ctaBuyBtn"], buyUrl, "buy", "#pricing");
+    // "Opening soon" notes show only while nothing can be bought
+    var live = !!buyUrl;
     document.querySelectorAll(".soon-only").forEach(function (n) { n.hidden = live; });
     var dlUrl = safeUrl(links.downloadInstallerUrl || "", true);
     wire(["heroDownloadBtn", "downloadInstallerBtn", "ctaDownloadBtn"], dlUrl, "download", "#pricing");
@@ -526,15 +519,8 @@
     document.addEventListener("click", function (e) { if (nav.classList.contains("open") && header && !header.contains(e.target)) close(); });
   }
 
-  function initBilling() {
-    document.querySelectorAll("[data-billing]").forEach(function (b) {
-      b.addEventListener("click", function () { billing = b.getAttribute("data-billing") === "monthly" ? "monthly" : "annual"; applyBilling(); });
-    });
-  }
-
   function boot() {
     hydrate();
-    initBilling();
     initPlayer();
     initTabFade();
     initNotify();

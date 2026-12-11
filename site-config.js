@@ -11,27 +11,19 @@ window.VOLMEAN_SITE_CONFIG = {
   released: "2026-12-09",
   edition: "Commercial Edition",
 
+  // One-time purchase per numbered version: Studio 01 gets every update until Studio 02, then bug fixes.
   pricing: {
     showPrice: true,
-    defaultBilling: "monthly", // "annual" | "monthly"
-    currency: "USD",
-    monthly: {
-      amount: "$7",
-      period: "/ month",
-      badge: "",
-      note: "Billed monthly \u00b7 cancel anytime",
-      buyUrl: ""
-    },
-    annual: {
-      amount: "$59",
-      period: "/ year",
-      badge: "Save 30%",
-      note: "Billed annually (~$4.92/mo) \u00b7 cancel anytime",
-      buyUrl: ""
-    },
-    seats: "Up to 2 Windows PCs (non-concurrent)",
-    offlineGrace: "14-day offline grace within your active subscription",
-    updates: "All updates (3.x, 4.x+) included while subscribed"
+    product: "Volmean Studio 01",
+    amount: "$10",
+    period: "one-time",
+    badge: "Studio 01",
+    note: "One payment. No subscription, nothing to cancel.",
+    // Checkout page of the store you sell through (https only). Empty = "Get notified" until sales open.
+    buyUrl: "",
+    seats: "1 Windows PC at a time, move it whenever you like",
+    offlineGrace: "Works offline for up to 7 days between license checks",
+    updates: "Every Studio 01 update until Studio 02 comes out, then bug-fix updates"
   },
 
   links: {
