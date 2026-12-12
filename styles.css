@@ -33,6 +33,20 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 body.modal-open { overflow: hidden; }
+body { position: relative; }
+
+/* Background logos: blurred, faint, different sizes, spread down the page */
+.bg-logos { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+.bg-logos img { position: absolute; width: var(--s); height: var(--s); max-width: none; opacity: var(--o); filter: blur(var(--b)); rotate: var(--r); }
+.bg-logos img:nth-child(1) { --s: 300px; --o: 0.42; --b: 5px;  --r: -12deg; top: 2%;  left: -70px; }
+.bg-logos img:nth-child(2) { --s: 140px; --o: 0.55; --b: 2px;  --r: 10deg;  top: 9%;  right: 7%; }
+.bg-logos img:nth-child(3) { --s: 380px; --o: 0.36; --b: 8px;  --r: 8deg;   top: 21%; right: -110px; }
+.bg-logos img:nth-child(4) { --s: 170px; --o: 0.5; --b: 3px;  --r: 14deg;  top: 34%; left: 4%; }
+.bg-logos img:nth-child(5) { --s: 420px; --o: 0.34; --b: 9px; --r: -6deg;  top: 49%; left: -130px; }
+.bg-logos img:nth-child(6) { --s: 200px; --o: 0.5; --b: 3px;  --r: -14deg; top: 61%; right: 8%; }
+.bg-logos img:nth-child(7) { --s: 320px; --o: 0.38; --b: 6px;  --r: 12deg;  top: 75%; right: -90px; }
+.bg-logos img:nth-child(8) { --s: 150px; --o: 0.52; --b: 2px;  --r: -8deg;  top: 88%; left: 9%; }
+@media (max-width: 760px) { .bg-logos img { width: calc(var(--s) * 0.6); height: calc(var(--s) * 0.6); } }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
